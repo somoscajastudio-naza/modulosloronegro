@@ -543,7 +543,18 @@ nav{gap:24px}.nav-links{display:flex;align-items:center;justify-content:flex-end
 .nodo-launch-cta{display:inline-flex;align-items:center;gap:24px;margin-top:28px;padding:15px 24px;border:1px solid white;color:white;text-decoration:none;font-weight:700;letter-spacing:.06em;font-size:.85rem;background:transparent}
 .nodo-launch-cta:hover{background:white;color:#34392e}
 @media(max-width:700px){.hero-banner .nodo-launch>img{height:clamp(490px,115vw,650px);object-position:58% center}.nodo-launch::after{background:linear-gradient(0deg,rgba(15,19,14,.76),rgba(15,19,14,.25) 72%,transparent)}.nodo-launch-content{left:20px;right:20px;top:auto;bottom:30px;transform:none;width:auto}.hero-banner .nodo-launch-content h1{font-size:clamp(2.8rem,11vw,5rem)}.nodo-launch-description{margin-top:15px;font-size:.96rem}.nodo-launch-cta{margin-top:20px;padding:12px 18px}}
+
+/* Composición editorial de lanzamiento: referencia de jerarquía y alineación */
+.hero-banner .nodo-launch>img{height:clamp(500px,54vw,780px);object-position:center}
+.nodo-launch::after{background:linear-gradient(90deg,rgba(15,19,14,.54),rgba(15,19,14,.27) 60%,rgba(15,19,14,.08))}
+.nodo-launch-content{left:clamp(22px,3vw,48px);top:50%;width:min(920px,88%);transform:translateY(-50%)}
+.hero-banner .nodo-launch-content h1{font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;font-stretch:condensed;font-weight:800;font-size:clamp(4rem,8vw,8rem);line-height:.99;letter-spacing:.005em;color:white}
+.nodo-launch-rule{height:2px;width:clamp(55px,9vw,125px);background:white;margin:clamp(20px,3vw,36px) 0 22px}
+.nodo-launch-description{font-size:clamp(1.1rem,2vw,1.65rem);line-height:1.5;max-width:850px;margin:0;color:white}
+.nodo-launch-cta{border-radius:0;justify-content:center;min-width:clamp(190px,28vw,340px);padding:clamp(14px,2.2vw,30px) 22px;font-size:clamp(.9rem,1.4vw,1.15rem);margin-top:clamp(20px,3vw,40px)}
+@media(max-width:700px){.hero-banner .nodo-launch>img{height:clamp(510px,125vw,650px);object-position:58% center}.nodo-launch::after{background:linear-gradient(0deg,rgba(15,19,14,.72),rgba(15,19,14,.27) 72%,rgba(15,19,14,.08))}.nodo-launch-content{left:18px;right:18px;top:auto;bottom:30px;width:auto;transform:none}.hero-banner .nodo-launch-content h1{font-size:clamp(3rem,12vw,5rem)}.nodo-launch-rule{margin:18px 0 14px}.nodo-launch-description{font-size:1rem}.nodo-launch-cta{margin-top:20px;padding:14px 22px}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap">
 </head>
 <body>
 
@@ -561,10 +572,10 @@ nav{gap:24px}.nav-links{display:flex;align-items:center;justify-content:flex-end
   <div class="nodo-launch">
     <img src="/nodo/assets/tiny.webp" alt="Tiny House NODO en el campo cordobés" width="1536" height="1024" fetchpriority="high">
     <div class="nodo-launch-content">
-      <p class="nodo-launch-kicker">LORO NEGRO PRESENTA</p>
       <h1>SI ES TINY,<br>ES NODO.</h1>
-      <p class="nodo-launch-description">Conocé nuestra nueva línea de Tiny House y espacios con muchas posibilidades. Diseñados para habitar, trabajar, crear y disfrutar a tu manera.</p>
-      <a class="nodo-launch-cta" href="/nodo/index.html">CONOCÉ NODO <span aria-hidden="true">→</span></a>
+      <div class="nodo-launch-rule" aria-hidden="true"></div>
+      <p class="nodo-launch-description">Conocé nuestra <strong>nueva línea de Tiny House</strong> y espacios con muchas posibilidades. Diseñados para habitar, trabajar y crear a tu manera.</p>
+      <a class="nodo-launch-cta" href="/nodo/index.html">CONOCÉ NODO</a>
     </div>
   </div>
 </div>

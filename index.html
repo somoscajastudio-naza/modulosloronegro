@@ -525,6 +525,12 @@ nav{gap:24px}.nav-links{display:flex;align-items:center;justify-content:flex-end
 .hero-banner .nodo-single-cover{display:block;width:100%;text-decoration:none}
 .hero-banner .nodo-single-cover img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border:0;border-radius:0}
 @media(max-width:700px){.hero-banner .nodo-title-band{padding:20px 10px}.hero-banner .nodo-title-band h1{font-size:clamp(2rem,8vw,3.8rem)}}
+
+/* Slogan directamente sobre la fotografía, sin recuadro */
+.hero-banner .nodo-overlay-cover{position:relative;isolation:isolate}
+.hero-banner .nodo-overlay-cover h1{position:absolute;z-index:2;top:7%;left:0;width:100%;max-width:none;margin:0;padding:0 16px;text-align:center;color:#fff;font-size:clamp(2.5rem,7vw,7rem);line-height:1.04;letter-spacing:-.065em;text-shadow:0 2px 12px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.6);pointer-events:none}
+.hero-banner .nodo-overlay-cover h1 em{color:inherit}
+@media(max-width:700px){.hero-banner .nodo-overlay-cover h1{top:6%;font-size:clamp(1.7rem,7.5vw,3.6rem);padding:0 8px}}
 </style>
 </head>
 <body>
@@ -540,8 +546,10 @@ nav{gap:24px}.nav-links{display:flex;align-items:center;justify-content:flex-end
 
   <section class="hero hero-banner">
     <div class="wrap hero-grid">
-      <div class="nodo-title-band"><h1>Si es Tiny, es <em>NODO.</em></h1></div>
-      <a class="nodo-single-cover" href="/nodo/index.html" aria-label="Conocé NODO"><img src="/nodo/assets/tiny.webp" alt="Tiny House NODO en el campo cordobés" width="1536" height="1024" fetchpriority="high"></a>
+      <a class="nodo-single-cover nodo-overlay-cover" href="/nodo/index.html" aria-label="Conocé NODO">
+        <img src="/nodo/assets/tiny.webp" alt="Tiny House NODO en el campo cordobés" width="1536" height="1024" fetchpriority="high">
+        <h1>Si es Tiny, es <em>NODO.</em></h1>
+      </a>
     </div>
   </section>
   <section class="alt" id="modulos">

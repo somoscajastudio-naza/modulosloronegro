@@ -517,6 +517,14 @@ nav{gap:24px}.nav-links{display:flex;align-items:center;justify-content:flex-end
 .hero-banner .nodo-title-band h1{font-size:clamp(2.55rem,7vw,7rem);line-height:1.04;max-width:none;margin:0 auto;letter-spacing:-.065em}
 .hero-banner .hero-visual{position:relative;inset:auto;order:1;width:100%;height:clamp(420px,57vw,800px);min-height:0}
 @media(max-width:700px){.hero-banner .hero-copy.nodo-title-band{padding:22px 12px}.hero-banner .nodo-title-band h1{font-size:clamp(2rem,8vw,3.8rem);white-space:normal}.hero-banner .hero-visual{height:clamp(280px,64vw,430px)}}
+
+/* NODO: fotografía original completa, sin recuadro ni imágenes secundarias */
+.hero-banner .hero-grid{display:flex;flex-direction:column;gap:0;min-height:0}
+.hero-banner .nodo-title-band{width:100%;padding:clamp(20px,3vw,48px) 16px;text-align:center;background:transparent;border:0;box-shadow:none}
+.hero-banner .nodo-title-band h1{font-size:clamp(2.2rem,7vw,7rem);max-width:none;margin:0;line-height:1.05}
+.hero-banner .nodo-single-cover{display:block;width:100%;text-decoration:none}
+.hero-banner .nodo-single-cover img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border:0;border-radius:0}
+@media(max-width:700px){.hero-banner .nodo-title-band{padding:20px 10px}.hero-banner .nodo-title-band h1{font-size:clamp(2rem,8vw,3.8rem)}}
 </style>
 </head>
 <body>
@@ -532,9 +540,8 @@ nav{gap:24px}.nav-links{display:flex;align-items:center;justify-content:flex-end
 
   <section class="hero hero-banner">
     <div class="wrap hero-grid">
-      <div class="hero-copy nodo-title-band"><h1>Si es Tiny, es <em>NODO.</em></h1></div>
-      <div class="hero-visual"><a class="nodo-cover-link" href="/nodo/index.html" aria-label="Conocé NODO"><img class="nodo-cover" src="/nodo/assets/tiny.webp" alt="Tiny House NODO en el campo cordobés" width="1536" height="1024" fetchpriority="high"></a><div class="nodo-preview-stack"><a class="nodo-preview-card" href="/nodo/index.html"><img src="/nodo/assets/oficina.webp" alt="Oficina NODO" width="1536" height="1024"><span>Oficina</span></a><a class="nodo-preview-card" href="/nodo/index.html"><img src="/nodo/assets/local.webp" alt="Local comercial NODO" width="1536" height="1024"><span>Local comercial</span></a><a class="nodo-preview-card" href="/nodo/index.html"><img src="/nodo/assets/taller.webp" alt="Taller NODO" width="1536" height="1024"><span>Taller</span></a></div></div>
-      <div class="hero-bottomline"><span>Construcción en Wood Frame</span><span>Córdoba, Argentina</span><span>Modelos estándar y proyectos a medida</span></div>
+      <div class="nodo-title-band"><h1>Si es Tiny, es <em>NODO.</em></h1></div>
+      <a class="nodo-single-cover" href="/nodo/index.html" aria-label="Conocé NODO"><img src="/nodo/assets/tiny.webp" alt="Tiny House NODO en el campo cordobés" width="1536" height="1024" fetchpriority="high"></a>
     </div>
   </section>
   <section class="alt" id="modulos">

@@ -564,6 +564,11 @@ header .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line);font-si
 header .nav-links a:last-child{border-bottom:0}
 html{scroll-padding-top:100px}
 @media(max-width:1000px){header nav{padding:10px 14px}.hero.hero-banner{padding-top:78px}header .nav-links{right:14px}.ln-menu-toggle{width:52px;height:42px}html{scroll-padding-top:80px}}
+
+/* Gorro navideño sobre la última O del logotipo, sin modificar el archivo original */
+header .brand{position:relative;overflow:visible}
+header .brand .ln-logo-hat{position:absolute;width:19px;height:17px;left:calc(50% + 55px);top:calc(50% - 23px);transform:rotate(12deg);pointer-events:none;filter:drop-shadow(0 1px 1px #0002)}
+@media(max-width:1000px){header .brand .ln-logo-hat{width:14px;height:12px;left:calc(50% + 39px);top:calc(50% - 16px)}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap">
 </head>
@@ -571,7 +576,7 @@ html{scroll-padding-top:100px}
 
 <header>
   <nav>
-    <a class="brand" href="#" aria-label="Loro Negro — inicio"><img class="header-banner" src="./assets/branding/BANNER.png-2-removebg-preview.png?v=20261014-logo2" alt="Loro Negro — módulos habitacionales" width="245" height="68"></a>
+    <a class="brand" href="#" aria-label="Loro Negro — inicio"><img class="header-banner" src="./assets/branding/BANNER.png-2-removebg-preview.png?v=20261014-logo2" alt="Loro Negro — módulos habitacionales" width="245" height="68"><svg class="ln-logo-hat" viewBox="0 0 48 42" aria-hidden="true"><path d="M7 32C10 20 16 5 27 5c8 0 12 9 15 16l-9 3-6-8-4 17Z" fill="#a65348"/><path d="M7 29Q19 26 32 30L33 36Q20 40 6 36Z" fill="#fffdf9"/><circle cx="41" cy="23" r="5" fill="#fffdf9"/></svg></a>
     <button class="ln-menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="ln-section-menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><div class="nav-links" id="ln-section-menu" aria-label="Secciones de Loro Negro" hidden><a href="#modulos">Explorá los módulos</a><a href="#proyectos">Espacios</a><a href="#wood-frame">Wood Frame</a><a href="#sistema">Proceso</a><a href="#nosotros">Quiénes somos</a><a href="#contacto">Contacto</a></div>
   </nav>
 </header>

@@ -580,6 +580,26 @@ header .brand .ln-logo-hat{width:24px;height:21px;left:calc(50% + 58px);top:calc
 /* Gorro anclado a la última O: ala por encima de las letras y pompón hacia fuera */
 header .brand .ln-logo-hat{width:24px;height:21px;left:calc(50% + 60px);top:calc(50% - 36px);transform:rotate(12deg);transform-origin:50% 80%;pointer-events:none}
 @media(max-width:1000px){header .brand .ln-logo-hat{width:19px;height:17px;left:calc(50% + 43px);top:calc(50% - 28px)}}
+ 
+/* Visor de modelos en la misma página, estilo NODO */
+#modulos .ln-model-open{display:block;position:relative;width:100%;border:0;padding:0;background:none;cursor:pointer;overflow:hidden}
+#modulos .ln-model-open .module-photo{cursor:pointer;transition:filter .2s,transform .2s}
+#modulos .ln-model-open:hover .module-photo{filter:brightness(.93);transform:scale(1.025)}
+#modulos .ln-model-open:focus-visible{outline:3px solid #a4482a;outline-offset:3px}
+#ln-model-dialog{width:min(1100px,96vw);max-height:92vh;max-height:92dvh;overflow:auto;padding:0;border:1px solid #d5d5c9;background:#f5f3ed;color:#292c25;box-shadow:0 20px 70px #0004}
+#ln-model-dialog::backdrop{background:rgba(29,34,24,.8)}
+#ln-model-dialog .ln-dialog-head{position:sticky;top:0;z-index:3;background:#f5f3ed;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:20px 30px;border-bottom:1px solid #d5d5c9}
+#ln-model-title{margin:0;font-size:clamp(1.3rem,3vw,2rem);line-height:1.2}
+#ln-model-close{border:1px solid #d5d5c9;border-radius:50%;background:transparent;color:#292c25;width:44px;height:44px;font:24px sans-serif;cursor:pointer;flex-shrink:0}
+#ln-model-close:focus-visible{outline:3px solid #a4482a;outline-offset:3px}
+.ln-dialog-body{padding:26px 30px}.ln-model-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.ln-model-tabs button{background:transparent;border:1px solid #d5d5c9;border-radius:40px;padding:10px 18px;color:#292c25;font:inherit;cursor:pointer}
+.ln-model-tabs button[aria-pressed="true"]{background:#292c25;color:#fff}
+#ln-model-image{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain;background:#eae8df}
+#ln-model-caption{margin:14px 0;color:#686b60}
+#ln-model-details{border-top:1px solid #d5d5c9;padding-top:20px;margin-top:20px}
+#ln-model-details h3{font-size:1.2rem;margin:0 0 12px}#ln-model-details ul{padding-left:20px;line-height:1.7}#ln-model-details p{margin:8px 0}
+@media(max-width:600px){#ln-model-dialog .ln-dialog-head{padding:14px 16px}.ln-dialog-body{padding:16px}.ln-model-tabs button{padding:8px 13px;font-size:.85rem}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap">
 </head>
@@ -616,7 +636,7 @@ header .brand .ln-logo-hat{width:24px;height:21px;left:calc(50% + 60px);top:calc
 
       <div class="modules-grid">
         <article class="module-card">
-          <img class="module-photo" src="./assets/modelos/miniaturas/refugio-20261125.webp" alt="Modelo Refugio de 18 metros cuadrados" loading="lazy">
+          <button type="button" class="ln-model-open" data-model="refugio" aria-label="Ampliar modelo refugio"><img class="module-photo" src="./assets/modelos/miniaturas/refugio-20261125.webp" alt="Modelo Refugio de 18 metros cuadrados" loading="lazy"></button>
           <div class="module-body">
             <h3>Refugio</h3>
             <p class="module-meta">18 m² · Monoambiente + baño</p>
@@ -625,7 +645,7 @@ header .brand .ln-logo-hat{width:24px;height:21px;left:calc(50% + 60px);top:calc
           </div>
         </article>
         <article class="module-card">
-          <img class="module-photo" src="./assets/modelos/miniaturas/sierra-20261125.webp" alt="Modelo Sierra de 24 metros cuadrados" loading="lazy">
+          <button type="button" class="ln-model-open" data-model="sierra" aria-label="Ampliar modelo sierra"><img class="module-photo" src="./assets/modelos/miniaturas/sierra-20261125.webp" alt="Modelo Sierra de 24 metros cuadrados" loading="lazy"></button>
           <div class="module-body">
             <h3>Sierra</h3>
             <p class="module-meta">24 m² · 1 dorm + estar/cocina + baño</p>
@@ -634,7 +654,7 @@ header .brand .ln-logo-hat{width:24px;height:21px;left:calc(50% + 60px);top:calc
           </div>
         </article>
         <article class="module-card">
-          <a href="/cumbre/index.html" aria-label="Conocé el modelo Cumbre"><img class="module-photo" src="./assets/modelos/miniaturas/cumbre-20261125.webp" alt="Modelo Cumbre de 30 metros cuadrados con deck y alero" loading="lazy"></a>
+          <button type="button" class="ln-model-open" data-model="cumbre" aria-label="Ampliar modelo cumbre"><img class="module-photo" src="./assets/modelos/miniaturas/cumbre-20261125.webp" alt="Modelo Cumbre de 30 metros cuadrados con deck y alero" loading="lazy"></button>
           <div class="module-body">
             <h3>Cumbre</h3>
             <p class="module-meta">30 m² · 1 dorm + estar/cocina + baño + deck</p>
@@ -1000,5 +1020,11 @@ header .brand .ln-logo-hat{width:24px;height:21px;left:calc(50% + 60px);top:calc
 </script>
 <script>
 (()=>{const button=document.querySelector('.ln-menu-toggle'),menu=document.getElementById('ln-section-menu');if(!button||!menu)return;function setOpen(open){menu.hidden=!open;button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');}button.addEventListener('click',()=>setOpen(menu.hidden));menu.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!button.contains(e.target))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setOpen(false);button.focus()}})})();
+</script><dialog id="ln-model-dialog" aria-labelledby="ln-model-title"><div class="ln-dialog-head"><h2 id="ln-model-title"></h2><button id="ln-model-close" type="button" aria-label="Cerrar ficha">×</button></div><div class="ln-dialog-body"><div class="ln-model-tabs" role="group" aria-label="Vistas del modelo"></div><img id="ln-model-image" alt=""><p id="ln-model-caption"></p><div id="ln-model-details"></div></div></dialog>
+<script>
+(()=>{const dialog=document.getElementById('ln-model-dialog'),title=document.getElementById('ln-model-title'),tabs=dialog.querySelector('.ln-model-tabs'),img=document.getElementById('ln-model-image'),caption=document.getElementById('ln-model-caption'),details=document.getElementById('ln-model-details');let trigger;
+const data={refugio:{title:'Refugio · 18 m²',views:[['Exterior','/assets/modelos/miniaturas/refugio-20261125.webp','Exterior de Refugio']],details:'<h3>Distribución</h3><p>Monoambiente con baño, cocina e instalaciones interiores.</p>'},sierra:{title:'Sierra · 24 m²',views:[['Exterior','/assets/modelos/miniaturas/sierra-20261125.webp','Exterior de Sierra']],details:'<h3>Distribución</h3><p>Estar, cocina, sector de descanso y baño.</p>'},cumbre:{title:'Cumbre · 30 m²',views:[['Exterior','/assets/modelos/miniaturas/cumbre-20261125.webp','Exterior de Cumbre'],['Living y cocina','/Recessed%20eucalyptus%20bedroom%20door%20hallway.png','Estar y cocina integrada'],['Dormitorio','/Sunlit%20Eucalyptus%20Bedroom%20and%20Built-In%20Wardrobe.png','Dormitorio independiente con mueble de eucalipto']],details:'<h3>Medidas exteriores</h3><p>10,00 × 3,00 m · 30 m² · cubierta a un agua.</p><h3>Qué incluye</h3><ul><li>Estar y cocina integrados, dormitorio independiente y baño completo.</li><li>Cocina: mesada, bacha, grifería y bajo mesada.</li><li>Baño: vanitory, plato de ducha, inodoro y bidet.</li><li>Instalación eléctrica.</li><li>Mueble de eucalipto de 2 m.</li><li>Chapa ondulada, zinguería y aberturas de aluminio negro.</li><li>Deck de roble oscuro de 3 × 1 m con alero (3 m² adicionales).</li></ul><p>Renders ilustrativos: mobiliario y electrodomésticos no incluidos salvo lo detallado.</p>'}};
+function open(key){const m=data[key];title.textContent=m.title;details.innerHTML=m.details;tabs.replaceChildren();function select(i){const v=m.views[i];img.src=v[1];img.alt=v[2];caption.textContent=v[2];Array.from(tabs.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}m.views.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=v[0];b.addEventListener('click',()=>select(i));tabs.appendChild(b)});select(0);dialog.showModal();document.body.style.overflow='hidden';document.getElementById('ln-model-close').focus()}
+document.querySelectorAll('.ln-model-open').forEach(b=>b.addEventListener('click',()=>{trigger=b;open(b.dataset.model)}));document.getElementById('ln-model-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});dialog.addEventListener('close',()=>{document.body.style.overflow='';if(trigger)trigger.focus({preventScroll:true})})})();
 </script></body>
 </html>

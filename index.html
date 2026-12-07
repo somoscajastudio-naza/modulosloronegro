@@ -489,6 +489,16 @@
 .module-cta.ln-xmas-cta{margin-top:22px}
 .ln-xmas-tree{display:inline-block;width:.85em;height:1em;vertical-align:-.08em;margin-right:.24em}
 @media(max-width:520px){.hero-banner .hero-copy{padding-top:clamp(47px,15vw,78px)}.hero-banner .hero-copy>.xmas-garland{height:auto}.ln-xmas-cta>.santa-hat{width:28px;height:25px;top:-18px;left:5px}}
+
+/* Campaña NODO y navegación por secciones */
+nav{gap:24px}.nav-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2vw,24px);font-size:.85rem;flex:1;min-width:0}.nav-links a{white-space:nowrap}
+.hero-banner .hero-visual{max-width:none}
+.hero-banner .nodo-cover-link{display:block;width:100%;height:100%}
+.hero-banner .hero-visual .nodo-cover{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0}
+.hero-banner .hero-copy{left:clamp(28px,5vw,80px);top:50%;transform:translateY(-50%);width:min(540px,calc(100% - 56px));background:rgba(247,245,237,.83);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.hero-banner h1{font-size:clamp(3rem,6vw,5.5rem);max-width:11ch}
+@media(max-width:1000px){nav{flex-wrap:wrap;justify-content:center;gap:5px;padding:8px 14px}.brand{flex:0 0 auto;width:170px;height:48px}.header-banner{width:170px;height:48px}.nav-links{width:100%;flex:0 0 100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:20px;padding:8px 6px 10px;font-size:.82rem}.nav-links::-webkit-scrollbar{display:none}html{scroll-padding-top:110px}.hero.hero-banner{padding-top:106px}}
+@media(max-width:700px){.hero-banner .hero-grid{min-height:620px}.hero-banner .hero-copy{left:50%;top:auto;bottom:18px;transform:translateX(-50%);width:calc(100% - 32px);background:rgba(247,245,237,.89);padding-top:clamp(47px,15vw,78px)}.hero-banner .hero-visual .nodo-cover{object-position:50% 34%}.hero-banner h1{font-size:clamp(2.45rem,9vw,3.65rem)}}
 </style>
 </head>
 <body>
@@ -496,13 +506,7 @@
 <header>
   <nav>
     <a class="brand" href="#" aria-label="Loro Negro — inicio"><img class="header-banner" src="./assets/branding/BANNER.png-2-removebg-preview.png?v=20261014-logo2" alt="Loro Negro — módulos habitacionales" width="245" height="68"></a>
-    <div class="nav-links">
-      <a href="#wood-frame">Wood Frame</a>
-      <a href="#sistema">Proceso</a>
-      <a href="#modulos">Módulos</a>
-      <a href="#nosotros">Nosotros</a>
-    </div>
-    <a class="nav-cta" href="/nodo/index.html">TINYS NODO</a>
+    <div class="nav-links" aria-label="Secciones de Loro Negro"><a href="#modulos">Explorá los módulos</a><a href="#proyectos">Espacios</a><a href="#wood-frame">Wood Frame</a><a href="#sistema">Proceso</a><a href="#nosotros">Quiénes somos</a><a href="#contacto">Contacto</a></div>
   </nav>
 </header>
 
@@ -511,19 +515,15 @@
   <section class="hero hero-banner">
     <div class="wrap hero-grid">
       <div class="hero-copy"><svg class="xmas-garland" viewBox="0 0 400 52" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M0 5Q200 64 400 5" fill="none" stroke="#647253" stroke-width="2"/><g transform="translate(0 5) rotate(-20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="5" r="2.5" fill="#a65348"/><circle cx="10" cy="2" r="2" fill="#b69a62"/></g><g transform="translate(21 10.8697625) rotate(20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/></g><g transform="translate(42 16.08905) rotate(-20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/></g><g transform="translate(63 20.6578625) rotate(20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="5" r="2.5" fill="#a65348"/><circle cx="10" cy="2" r="2" fill="#b69a62"/></g><g transform="translate(84 24.5762) rotate(-20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/></g><g transform="translate(105 27.844062500000003) rotate(20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/></g><g transform="translate(126 30.461450000000003) rotate(-20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="5" r="2.5" fill="#a65348"/><circle cx="10" cy="2" r="2" fill="#b69a62"/></g><g transform="translate(147 32.428362500000006) rotate(20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/></g><g transform="translate(168 33.7448) rotate(-20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/></g><g transform="translate(189 34.410762500000004) rotate(20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="5" r="2.5" fill="#a65348"/><circle cx="10" cy="2" r="2" fill="#b69a62"/></g><g transform="translate(210 34.426249999999996) rotate(-20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/></g><g transform="translate(231 33.7912625) rotate(20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/></g><g transform="translate(252 32.5058) rotate(-20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="5" r="2.5" fill="#a65348"/><circle cx="10" cy="2" r="2" fill="#b69a62"/></g><g transform="translate(273 30.5698625) rotate(20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/></g><g transform="translate(294 27.98345) rotate(-20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/></g><g transform="translate(315 24.746562500000003) rotate(20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="5" r="2.5" fill="#a65348"/><circle cx="10" cy="2" r="2" fill="#b69a62"/></g><g transform="translate(336 20.8592) rotate(-20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/></g><g transform="translate(357 16.321362500000006) rotate(20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/></g><g transform="translate(378 11.133050000000004) rotate(-20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="5" r="2.5" fill="#a65348"/><circle cx="10" cy="2" r="2" fill="#b69a62"/></g><g transform="translate(399 5.294262499999994) rotate(20)"><path d="M-12 -9L12 9M-6 -5L-8 8M0 0L0 13M5 4L13 -4M-5 -4L5 -12" fill="none" stroke="#647253" stroke-width="1.5" stroke-linecap="round"/></g></svg>
-        <p class="eyebrow-plain">Loro Negro · Módulos habitacionales</p>
-        <h1>Una forma distinta de <em>habitar.</em></h1>
-        <p class="lead"><span class="hero-lead-desktop">Diseñamos, fabricamos y montamos módulos habitacionales con sistema Wood Frame. Un proceso claro, desde la primera idea hasta la entrega.</span><span class="hero-lead-mobile">Diseños fabricados con sistema Wood Frame. Un proceso claro, desde la primera idea.</span></p>
+        <p class="eyebrow-plain">Loro Negro presenta · NODO</p>
+        <h1>Si es tiny, <em>es NODO.</em></h1>
+        <p class="lead">Pequeños espacios. Nuevas posibilidades. Un lugar para habitar, trabajar, crear o simplemente estar.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary ln-xmas-cta" href="https://wa.me/5493548611303?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20m%C3%B3dulos%20habitacionales" target="_blank" rel="noopener"><svg class="santa-hat" viewBox="0 0 48 42" aria-hidden="true"><path d="M7 32C10 20 16 5 27 5c8 0 12 9 15 16l-9 3-6-8-4 17Z" fill="#a65348"/><path d="M7 29Q19 26 32 30L33 36Q20 40 6 36Z" fill="#fffdf9"/><circle cx="41" cy="23" r="5" fill="#fffdf9"/></svg>Hablemos de tu proyecto </a>
+          <a class="btn btn-primary ln-xmas-cta" href="/nodo/index.html"><svg class="santa-hat" viewBox="0 0 48 42" aria-hidden="true"><path d="M7 32C10 20 16 5 27 5c8 0 12 9 15 16l-9 3-6-8-4 17Z" fill="#a65348"/><path d="M7 29Q19 26 32 30L33 36Q20 40 6 36Z" fill="#fffdf9"/><circle cx="41" cy="23" r="5" fill="#fffdf9"/></svg>CONOCÉ NODO</a>
           <a class="hero-text-link" href="#modulos">Explorar los módulos</a>
         </div>
       </div>
-      <div class="hero-visual" aria-label="Módulo habitacional de Loro Negro">
-        <video autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen" tabindex="-1" aria-label="Video de fondo de Loro Negro"><source src="./assets/videos/IMG_4795.mp4?v=20261016-hero-mp4-3" type="video/mp4">Tu navegador no admite video HTML5.</video>
-        <img class="hero-mobile-animation" src="./assets/videos/hero-mobile.webp?v=20261016-mobile-webp-2" alt="" aria-hidden="true" decoding="async">
-        <div class="hero-stamp"><span class="stamp-number">01 / 03</span><strong>Diseño · Fabricación · Montaje</strong></div>
-      </div>
+      <div class="hero-visual"><a class="nodo-cover-link" href="/nodo/index.html" aria-label="Conocé NODO"><img class="nodo-cover" src="/nodo/assets/tiny.webp" alt="Tiny House NODO en el campo cordobés" width="1536" height="1024" fetchpriority="high"></a></div>
       <div class="hero-bottomline"><span>Construcción en Wood Frame</span><span>Córdoba, Argentina</span><span>Modelos estándar y proyectos a medida</span></div>
     </div>
   </section>

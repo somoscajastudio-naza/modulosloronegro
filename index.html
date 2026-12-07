@@ -553,6 +553,17 @@ nav{gap:24px}.nav-links{display:flex;align-items:center;justify-content:flex-end
 .nodo-launch-description{font-size:clamp(1.1rem,2vw,1.65rem);line-height:1.5;max-width:850px;margin:0;color:white}
 .nodo-launch-cta{border-radius:0;justify-content:center;min-width:clamp(190px,28vw,340px);padding:clamp(14px,2.2vw,30px) 22px;font-size:clamp(.9rem,1.4vw,1.15rem);margin-top:clamp(20px,3vw,40px)}
 @media(max-width:700px){.hero-banner .nodo-launch>img{height:clamp(510px,125vw,650px);object-position:58% center}.nodo-launch::after{background:linear-gradient(0deg,rgba(15,19,14,.72),rgba(15,19,14,.27) 72%,rgba(15,19,14,.08))}.nodo-launch-content{left:18px;right:18px;top:auto;bottom:30px;width:auto;transform:none}.hero-banner .nodo-launch-content h1{font-size:clamp(3rem,12vw,5rem)}.nodo-launch-rule{margin:18px 0 14px}.nodo-launch-description{font-size:1rem}.nodo-launch-cta{margin-top:20px;padding:14px 22px}}
+
+/* Menú hamburguesa en escritorio y celular */
+header nav{position:relative;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px}
+.ln-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:60px;height:46px;padding:8px;background:transparent;border:1px solid currentColor;color:var(--cream);cursor:pointer;flex-shrink:0}
+.ln-menu-toggle:hover,.ln-menu-toggle:focus-visible{background:rgba(128,128,128,.12)}
+header .nav-links[hidden]{display:none!important}
+header .nav-links{position:absolute;top:100%;right:24px;display:flex;flex-direction:column;align-items:stretch;gap:0;width:min(310px,calc(100vw - 32px));padding:8px 18px;background:var(--charcoal);color:var(--cream);border:1px solid var(--line);box-shadow:0 12px 30px #0003;z-index:100;overflow:auto;max-height:70vh}
+header .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:.95rem;white-space:normal}
+header .nav-links a:last-child{border-bottom:0}
+html{scroll-padding-top:100px}
+@media(max-width:1000px){header nav{padding:10px 14px}.hero.hero-banner{padding-top:78px}header .nav-links{right:14px}.ln-menu-toggle{width:52px;height:42px}html{scroll-padding-top:80px}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap">
 </head>
@@ -561,7 +572,7 @@ nav{gap:24px}.nav-links{display:flex;align-items:center;justify-content:flex-end
 <header>
   <nav>
     <a class="brand" href="#" aria-label="Loro Negro — inicio"><img class="header-banner" src="./assets/branding/BANNER.png-2-removebg-preview.png?v=20261014-logo2" alt="Loro Negro — módulos habitacionales" width="245" height="68"></a>
-    <div class="nav-links" aria-label="Secciones de Loro Negro"><a href="#modulos">Explorá los módulos</a><a href="#proyectos">Espacios</a><a href="#wood-frame">Wood Frame</a><a href="#sistema">Proceso</a><a href="#nosotros">Quiénes somos</a><a href="#contacto">Contacto</a></div>
+    <button class="ln-menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="ln-section-menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><div class="nav-links" id="ln-section-menu" aria-label="Secciones de Loro Negro" hidden><a href="#modulos">Explorá los módulos</a><a href="#proyectos">Espacios</a><a href="#wood-frame">Wood Frame</a><a href="#sistema">Proceso</a><a href="#nosotros">Quiénes somos</a><a href="#contacto">Contacto</a></div>
   </nav>
 </header>
 
@@ -971,5 +982,7 @@ nav{gap:24px}.nav-links{display:flex;align-items:center;justify-content:flex-end
     }
   })();
 </script>
-</body>
+<script>
+(()=>{const button=document.querySelector('.ln-menu-toggle'),menu=document.getElementById('ln-section-menu');if(!button||!menu)return;function setOpen(open){menu.hidden=!open;button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');}button.addEventListener('click',()=>setOpen(menu.hidden));menu.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!button.contains(e.target))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setOpen(false);button.focus()}})})();
+</script></body>
 </html>

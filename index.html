@@ -663,6 +663,25 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
   #instagram .reel-cta{position:absolute;bottom:18px;left:64px;right:8px;line-height:42px;font-size:clamp(.75rem,1.3vw,.95rem);font-weight:700;text-shadow:0 1px 5px #000;}
   #instagram .reel-thumb:focus-visible{outline:3px solid white;outline-offset:3px;}
   @media(max-width:700px){#instagram .reels-grid{grid-template-columns:1fr;}}
+
+/* Loro Negro — independent Reel viewer */
+#instagram .ln-reels-open{display:block;margin:24px auto 0;padding:12px 22px;border:1px solid #fff;border-radius:999px;background:transparent;color:#fff;font:inherit;cursor:pointer}
+#ln-reels-viewer{border:0;padding:0;margin:auto;width:min(100%,760px);max-width:100%;height:min(94dvh,900px);max-height:100%;background:#252522;color:#fff;border-radius:18px;overflow:hidden}
+#ln-reels-viewer::backdrop{background:rgba(15,15,14,.88)}
+#ln-reels-viewer .ln-rv-shell{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:12px}
+#ln-reels-viewer .ln-rv-head,#ln-reels-viewer .ln-rv-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#ln-reels-viewer .ln-rv-head strong{letter-spacing:.08em;font-size:.95rem}
+#ln-reels-viewer button,#ln-reels-viewer a{color:#fff;background:transparent;border:1px solid #777;border-radius:999px;padding:9px 13px;text-decoration:none;font:inherit;cursor:pointer}
+#ln-reels-viewer button:disabled{opacity:.35;cursor:default}
+#ln-reels-viewer .ln-rv-main{display:grid;grid-template-columns:minmax(0,1fr) 54px;min-height:0;gap:8px;align-items:stretch}
+#ln-reels-viewer .ln-rv-stage{min-height:0;display:flex;justify-content:center;align-items:center;overflow:hidden;background:#161614;border-radius:12px}
+#ln-reels-viewer iframe{display:block;border:0;width:min(100%,400px);height:100%;background:white}
+#ln-reels-viewer .ln-rv-controls{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;touch-action:none}
+#ln-reels-viewer .ln-rv-controls button,#ln-reels-viewer .ln-rv-controls a{display:grid;place-items:center;width:42px;height:42px;padding:0;font-size:22px}
+#ln-reels-viewer .ln-rv-foot{flex-wrap:wrap;font-size:.8rem}
+#ln-reels-viewer .ln-rv-foot a{white-space:nowrap}
+#ln-reels-viewer .ln-rv-count{color:#ddd}
+@media(max-width:700px){#ln-reels-viewer{width:100%;height:100dvh;border-radius:0}#ln-reels-viewer .ln-rv-shell{padding:8px}#ln-reels-viewer .ln-rv-main{grid-template-columns:minmax(0,1fr) 44px;gap:4px}#ln-reels-viewer .ln-rv-controls button,#ln-reels-viewer .ln-rv-controls a{width:38px;height:38px}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap">
 </head>
@@ -854,10 +873,11 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
         <p class="instagram-intro">Ideas, procesos y espacios reales desde nuestro taller. Seguinos para ver cómo toman forma.</p>
       </div>
       <div class="reels-grid" aria-label="Reels de Loro Negro">
-        <article class="reel-card"><a class="reel-thumb" href="https://www.instagram.com/reel/DbYbpBJqio8/" target="_blank" rel="noopener" aria-label="Ver Atardeceres distintos en Instagram"><img src="./portada%20atardecer.webp" alt="Atardeceres distintos" loading="lazy" decoding="async" width="864" height="1536"><span class="reel-play" aria-hidden="true">▶</span><span class="reel-cta">Ver en Instagram</span></a></article>
-        <article class="reel-card"><a class="reel-thumb" href="https://www.instagram.com/reel/DRGE7SqDSdA/" target="_blank" rel="noopener" aria-label="Ver Restauramos aberturas vintage en Instagram"><img src="./portada%20aberturas.webp" alt="Restauramos aberturas vintage" loading="lazy" decoding="async" width="864" height="1536"><span class="reel-play" aria-hidden="true">▶</span><span class="reel-cta">Ver en Instagram</span></a></article>
-        <article class="reel-card"><a class="reel-thumb" href="https://www.instagram.com/reel/DIATzjiJwQt/" target="_blank" rel="noopener" aria-label="Ver Logística distinta en Instagram"><img src="./portada%20logistica.webp" alt="Logística distinta" loading="lazy" decoding="async" width="864" height="1536"><span class="reel-play" aria-hidden="true">▶</span><span class="reel-cta">Ver en Instagram</span></a></article>
+        <article class="reel-card"><a class="reel-thumb" href="https://www.instagram.com/reel/DbYbpBJqio8/" target="_blank" rel="noopener" aria-label="Ver Atardeceres distintos"><img src="./portada%20atardecer.webp" alt="Atardeceres distintos" loading="lazy" decoding="async" width="864" height="1536"><span class="reel-play" aria-hidden="true">▶</span><span class="reel-cta">Ver Reel</span></a></article>
+        <article class="reel-card"><a class="reel-thumb" href="https://www.instagram.com/reel/DRGE7SqDSdA/" target="_blank" rel="noopener" aria-label="Ver Restauramos aberturas vintage"><img src="./portada%20aberturas.webp" alt="Restauramos aberturas vintage" loading="lazy" decoding="async" width="864" height="1536"><span class="reel-play" aria-hidden="true">▶</span><span class="reel-cta">Ver Reel</span></a></article>
+        <article class="reel-card"><a class="reel-thumb" href="https://www.instagram.com/reel/DIATzjiJwQt/" target="_blank" rel="noopener" aria-label="Ver Logística distinta"><img src="./portada%20logistica.webp" alt="Logística distinta" loading="lazy" decoding="async" width="864" height="1536"><span class="reel-play" aria-hidden="true">▶</span><span class="reel-cta">Ver Reel</span></a></article>
       </div>
+      <button type="button" class="ln-reels-open">Explorá nuestros Reels</button>
     </div>
   </section>
 
@@ -1080,5 +1100,65 @@ document.getElementById('ln-model-share').addEventListener('click',async()=>{if(
 const direct=new URL(location.href).searchParams.get('modelo')||location.pathname.match(/^\/(refugio|sierra|cumbre)(?:\/index\.html|\/)?$/)?.[1];if(valid(direct)){trigger=document.querySelector('.ln-model-open[data-model="'+direct+'"]');if(trigger)trigger.scrollIntoView({block:'center',behavior:'instant'});history.replaceState(null,'','/'+direct);open(direct)}})();
 </script><dialog id="ln-share-popup" aria-labelledby="ln-share-popup-title"><h3 id="ln-share-popup-title">Compartir modelo</h3><div class="ln-share-options"><a id="ln-share-whatsapp" target="_blank" rel="noopener">Compartir por WhatsApp</a><button type="button" id="ln-share-copy">Copiar enlace</button><button type="button" id="ln-share-dismiss">Cerrar</button></div><input id="ln-share-url" readonly aria-label="Enlace del modelo"><p id="ln-share-feedback" role="status"></p></dialog><script>
 (()=>{const popup=document.getElementById('ln-share-popup'),field=document.getElementById('ln-share-url'),feedback=document.getElementById('ln-share-feedback');const labels={refugio:'Refugio · 18 m²',sierra:'Sierra · 24 m²',cumbre:'Cumbre · 30 m²'};document.querySelectorAll('[data-share-model]').forEach(b=>b.addEventListener('click',async()=>{const key=b.dataset.shareModel,url='https://www.modulosloronegro.com/'+key,title=labels[key]+' | Loro Negro';if(navigator.share){try{await navigator.share({title,url});return}catch(e){if(e.name==='AbortError')return}}field.value=url;feedback.textContent='';document.getElementById('ln-share-popup-title').textContent='Compartir '+labels[key];document.getElementById('ln-share-whatsapp').href='https://wa.me/?text='+encodeURIComponent(title+' '+url);popup.showModal()}));document.getElementById('ln-share-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(field.value);feedback.textContent='Enlace copiado.'}catch(e){field.focus();field.select();feedback.textContent='Seleccioná y copiá el enlace.'}});document.getElementById('ln-share-dismiss').onclick=()=>popup.close()})();
-</script></body>
+</script>
+<dialog id="ln-reels-viewer" aria-label="Reels de Loro Negro">
+  <div class="ln-rv-shell">
+    <div class="ln-rv-head"><strong>LORO NEGRO · REELS</strong><button type="button" data-rv-close aria-label="Cerrar visor">✕</button></div>
+    <div class="ln-rv-main">
+      <div class="ln-rv-stage" data-rv-stage></div>
+      <div class="ln-rv-controls" aria-label="Navegación de Reels">
+        <button type="button" data-rv-prev aria-label="Reel anterior">↑</button>
+        <a data-rv-like target="_blank" rel="noopener" aria-label="Me gusta en Instagram" title="Me gusta en Instagram">♡</a>
+        <a data-rv-comment target="_blank" rel="noopener" aria-label="Comentar en Instagram" title="Comentar en Instagram">☏</a>
+        <button type="button" data-rv-next aria-label="Siguiente Reel">↓</button>
+      </div>
+    </div>
+    <div class="ln-rv-foot"><span data-rv-count class="ln-rv-count" aria-live="polite"></span><span>Usá las flechas para navegar</span><a data-rv-link target="_blank" rel="noopener">Abrir en Instagram ↗</a></div>
+  </div>
+</dialog>
+<script>
+(function(){
+  const section=document.getElementById('instagram'), dialog=document.getElementById('ln-reels-viewer');
+  if(!section||!dialog||!dialog.showModal)return;
+  // Add new public Instagram Reel links here; the first three come from the existing covers.
+  const extraReels=[];
+  const covers=Array.from(section.querySelectorAll('.reel-thumb'));
+  const reels=[...covers.map(a=>a.href),...extraReels].filter((url,i,all)=>all.indexOf(url)===i);
+  const stage=dialog.querySelector('[data-rv-stage]'),prev=dialog.querySelector('[data-rv-prev]'),next=dialog.querySelector('[data-rv-next]');
+  let index=0, lastWheel=0, touchStart=null, oldOverflow='', opener=null;
+  function render(i){
+    if(i<0||i>=reels.length)return;
+    index=i;
+    const url=new URL(reels[index]);
+    if(url.hostname!=='www.instagram.com'&&url.hostname!=='instagram.com')return;
+    const match=url.pathname.match(/^\/(?:reel|p)\/([A-Za-z0-9_-]+)\/?$/);
+    if(!match)return;
+    const permalink='https://www.instagram.com'+url.pathname.replace(/\/?$/,'/');
+    const frame=document.createElement('iframe');
+    frame.title='Reel '+(index+1)+' de Loro Negro';
+    frame.src=permalink+'embed/';
+    frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen=true;
+    stage.replaceChildren(frame);
+    dialog.querySelectorAll('[data-rv-like],[data-rv-comment],[data-rv-link]').forEach(a=>a.href=permalink);
+    dialog.querySelector('[data-rv-count]').textContent=(index+1)+' / '+reels.length;
+    prev.disabled=index===0;next.disabled=index===reels.length-1;
+  }
+  function open(i,trigger){
+    opener=trigger;oldOverflow=document.body.style.overflow;
+    dialog.showModal();document.body.style.overflow='hidden';render(i);
+  }
+  covers.forEach((a,i)=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();open(i,a)}));
+  section.querySelector('.ln-reels-open').addEventListener('click',e=>open(0,e.currentTarget));
+  dialog.querySelector('[data-rv-close]').onclick=()=>dialog.close();
+  prev.onclick=()=>render(index-1);next.onclick=()=>render(index+1);
+  dialog.addEventListener('close',()=>{stage.replaceChildren();document.body.style.overflow=oldOverflow;opener?.focus()});
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+  dialog.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();render(index+(e.key==='ArrowDown'?1:-1))}});
+  dialog.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<20)return;e.preventDefault();if(Date.now()-lastWheel<650)return;lastWheel=Date.now();render(index+(e.deltaY>0?1:-1))},{passive:false});
+  dialog.addEventListener('touchstart',e=>{touchStart=e.changedTouches[0].clientY},{passive:true});
+  dialog.addEventListener('touchend',e=>{if(touchStart===null)return;const delta=touchStart-e.changedTouches[0].clientY;touchStart=null;if(Math.abs(delta)>55)render(index+(delta>0?1:-1))},{passive:true});
+})();
+</script>
+</body>
 </html>

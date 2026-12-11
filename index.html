@@ -703,10 +703,16 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 .ln-video-promo-covers img:nth-child(2){position:relative;z-index:1}
 .ln-video-promo-covers img:last-child{transform:rotate(4deg)}
 @media(max-width:700px){
-  .ln-video-promo{width:100%;border-radius:0;grid-template-columns:1fr;gap:20px;padding:30px max(20px,env(safe-area-inset-right)) 26px max(20px,env(safe-area-inset-left))}
+  .ln-video-promo{
+    width:100%;border-radius:0;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);
+    gap:clamp(10px,3.2vw,23px);padding:clamp(22px,5.4vw,38px) max(14px,env(safe-area-inset-right)) clamp(22px,5.4vw,38px) max(14px,env(safe-area-inset-left));
+  }
   .ln-video-promo:focus-visible{outline-offset:-4px;outline-color:#fbf6ef}
-  .ln-video-promo-covers{width:min(100%,420px);justify-self:center}
-  .ln-video-promo-cta{margin-top:16px}
+  .ln-video-promo h2{font-size:clamp(1.18rem,5.2vw,2.2rem)}
+  .ln-video-promo p{font-size:clamp(.75rem,2.85vw,1rem);margin-top:8px;line-height:1.35}
+  .ln-video-promo-covers{gap:clamp(3px,1.2vw,7px)}
+  .ln-video-promo-cta{margin-top:12px;padding:8px clamp(9px,2.7vw,16px);gap:6px;font-size:clamp(.76rem,3vw,.96rem);white-space:nowrap}
+  .ln-video-promo-cta::before{border-top-width:4px;border-bottom-width:4px;border-left-width:7px}
 }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap">

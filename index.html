@@ -654,18 +654,17 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
   @media(max-width:540px){#sistema .process-grid{grid-template-columns:1fr;}#sistema .process-step{border-right:0;border-bottom:1px solid var(--line);padding:24px 18px;}#sistema .process-step:last-child{border-bottom:0;}}
 
 
-  /* Instagram: retain the embed's native width; scale both axes together on narrow cards. */
-  #instagram .reels-grid{justify-items:center;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));}
-  #instagram .reel-card{width:100%;max-width:380px;min-width:0;align-self:start;}
-  #instagram .reel-card>blockquote.instagram-media{display:block;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;}
-  #instagram .reel-card iframe{display:block;border:0;transform-origin:top left;}
-  #instagram .reel-preview-fallback{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;width:100%;aspect-ratio:4/5;background:#f5f3ed;color:#40302F;text-decoration:none;font-size:.9rem;text-align:center;padding:14px;}
-  #instagram .reel-preview-fallback span{font-size:2rem;color:var(--rust);}
-  @media(max-width:700px){#instagram .reel-card{max-width:380px;}}
+  /* Original Reel covers: native 9:16, no external embed. */
+  #instagram .reels-grid{grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;align-items:start;}
+  #instagram .reel-card{width:100%;max-width:380px;min-width:0;}
+  #instagram .reel-thumb{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;border-radius:12px;text-decoration:none;color:#fff;}
+  #instagram .reel-thumb img{display:block;width:100%;height:100%;object-fit:contain;}
+  #instagram .reel-play{position:absolute;bottom:18px;left:14px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.94);color:#40302F;font-size:18px;}
+  #instagram .reel-cta{position:absolute;bottom:18px;left:64px;right:8px;line-height:42px;font-size:clamp(.75rem,1.3vw,.95rem);font-weight:700;text-shadow:0 1px 5px #000;}
+  #instagram .reel-thumb:focus-visible{outline:3px solid white;outline-offset:3px;}
+  @media(max-width:700px){#instagram .reels-grid{grid-template-columns:1fr;}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap">
-<link rel="preconnect" href="https://www.instagram.com">
-<link rel="preconnect" href="https://static.cdninstagram.com" crossorigin>
 </head>
 <body>
 
@@ -855,15 +854,9 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
         <p class="instagram-intro">Ideas, procesos y espacios reales desde nuestro taller. Seguinos para ver cómo toman forma.</p>
       </div>
       <div class="reels-grid" aria-label="Reels de Loro Negro">
-        <article class="reel-card">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DbYbpBJqio8/" data-instgrm-version="14"><a class="reel-preview-fallback" href="https://www.instagram.com/reel/DbYbpBJqio8/" target="_blank" rel="noopener" aria-label="Ver Reel de Loro Negro en Instagram"><span aria-hidden="true">▶</span>Ver Reel en Instagram</a></blockquote>
-        </article>
-        <article class="reel-card">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DRGE7SqDSdA/" data-instgrm-version="14"><a class="reel-preview-fallback" href="https://www.instagram.com/reel/DRGE7SqDSdA/" target="_blank" rel="noopener" aria-label="Ver Reel de Loro Negro en Instagram"><span aria-hidden="true">▶</span>Ver Reel en Instagram</a></blockquote>
-        </article>
-        <article class="reel-card">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DIATzjiJwQt/" data-instgrm-version="14"><a class="reel-preview-fallback" href="https://www.instagram.com/reel/DIATzjiJwQt/" target="_blank" rel="noopener" aria-label="Ver Reel de Loro Negro en Instagram"><span aria-hidden="true">▶</span>Ver Reel en Instagram</a></blockquote>
-        </article>
+        <article class="reel-card"><a class="reel-thumb" href="https://www.instagram.com/reel/DbYbpBJqio8/" target="_blank" rel="noopener" aria-label="Ver Atardeceres distintos en Instagram"><img src="./portada%20atardecer.webp" alt="Atardeceres distintos" loading="lazy" decoding="async" width="864" height="1536"><span class="reel-play" aria-hidden="true">▶</span><span class="reel-cta">Ver en Instagram</span></a></article>
+        <article class="reel-card"><a class="reel-thumb" href="https://www.instagram.com/reel/DRGE7SqDSdA/" target="_blank" rel="noopener" aria-label="Ver Restauramos aberturas vintage en Instagram"><img src="./portada%20aberturas.webp" alt="Restauramos aberturas vintage" loading="lazy" decoding="async" width="864" height="1536"><span class="reel-play" aria-hidden="true">▶</span><span class="reel-cta">Ver en Instagram</span></a></article>
+        <article class="reel-card"><a class="reel-thumb" href="https://www.instagram.com/reel/DIATzjiJwQt/" target="_blank" rel="noopener" aria-label="Ver Logística distinta en Instagram"><img src="./portada%20logistica.webp" alt="Logística distinta" loading="lazy" decoding="async" width="864" height="1536"><span class="reel-play" aria-hidden="true">▶</span><span class="reel-cta">Ver en Instagram</span></a></article>
       </div>
     </div>
   </section>
@@ -1007,53 +1000,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 </script>
 
 
-<script>
-  // Start Instagram loading after the initial document is ready, rather than on scroll.
-  (function(){
-    const section=document.getElementById('instagram');
-    if(!section)return;
-    const cards=Array.from(section.querySelectorAll('.reel-card'));
-    function fit(card){
-      const frame=card.querySelector('iframe');
-      if(!frame)return;
-      const available=card.clientWidth-16;
-      const nativeWidth=Math.max(326,available);
-      const scale=Math.min(1,available/nativeWidth);
-      frame.style.setProperty('width',nativeWidth+'px','important');
-      frame.style.setProperty('min-width',nativeWidth+'px','important');
-      frame.style.setProperty('max-width','none','important');
-      frame.style.transform='scale('+scale+')';
-      frame.style.margin='0';
-      if(!frame.dataset.lnFitObserved && 'ResizeObserver' in window){frame.dataset.lnFitObserved='1';new ResizeObserver(()=>fit(card)).observe(frame);}
-      const height=frame.offsetHeight;
-      if(height)card.style.height=(height*scale+18)+'px';
-    }
-    cards.forEach(card=>{
-      new MutationObserver(()=>fit(card)).observe(card,{childList:true,subtree:true});
-      if('ResizeObserver' in window)new ResizeObserver(()=>fit(card)).observe(card);
-    });
-    section.addEventListener('load',event=>{if(event.target.tagName==='IFRAME')fit(event.target.closest('.reel-card'));},true);
-    let loaded=false;
-    function loadInstagramEmbeds(){
-      if(loaded)return;loaded=true;
-      const script=document.createElement('script');
-      script.async=true;
-      script.src='https://www.instagram.com/embed.js';
-      script.onload=function(){
-        if(window.instgrm&&window.instgrm.Embeds)window.instgrm.Embeds.process();
-      };
-      document.body.appendChild(script);
-    }
-    if('requestIdleCallback' in window){requestIdleCallback(loadInstagramEmbeds,{timeout:1200});}
-    else{setTimeout(loadInstagramEmbeds,350);}
-    if('IntersectionObserver' in window){
-      const observer=new IntersectionObserver(entries=>{
-        if(entries.some(entry=>entry.isIntersecting)){loadInstagramEmbeds();observer.disconnect();}
-      },{rootMargin:'1600px 0px'});
-      observer.observe(section);
-    }
-  })();
-</script>
+
 
 <script>
   (function(){

@@ -654,22 +654,30 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
   @media(max-width:540px){#sistema .process-grid{grid-template-columns:1fr;}#sistema .process-step{border-right:0;border-bottom:1px solid var(--line);padding:24px 18px;}#sistema .process-step:last-child{border-bottom:0;}}
 
 
-/* Inline Reel viewer: original proportions and single active embed. */
+/* Vertical video player */
 #ln-inline-reels{max-width:520px;margin:0 auto;color:#fff}
-#ln-inline-reels .ln-ir-main{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:14px;align-items:center}
-#ln-inline-reels .ln-ir-stage{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:9/16;max-height:680px;background:#252522;border:1px solid rgba(255,255,255,.4);border-radius:18px;overflow:hidden;min-width:0}
-#ln-inline-reels .ln-ir-cover{position:absolute;inset:0;display:grid;place-items:center;width:100%;padding:0;border:0;color:#fff;background:#252522;font:inherit;cursor:pointer}
-#ln-inline-reels .ln-ir-cover:focus-visible{outline:3px solid #fff;outline-offset:-5px}
-#ln-inline-reels .ln-ir-cover img{display:block;width:100%;height:100%;object-fit:contain}
-#ln-inline-reels .ln-ir-cover span{position:absolute;bottom:20px;left:16px;padding:12px 18px;background:rgba(37,37,34,.85);border-radius:999px;font-weight:700}
+#ln-inline-reels .ln-ir-main{display:grid;grid-template-columns:minmax(0,384px) 48px;gap:14px;align-items:center;justify-content:center}
+#ln-inline-reels .ln-ir-stage{position:relative;isolation:isolate;aspect-ratio:9/16;background:#181815;border:1px solid rgba(255,255,255,.32);border-radius:18px;overflow:hidden;min-width:0}
 #ln-inline-reels [hidden]{display:none!important}
-#ln-inline-reels iframe{display:block;width:100%;height:100%;border:0;background:#fff}
-#ln-inline-reels .ln-ir-controls{display:flex;flex-direction:column;align-items:center;gap:14px;touch-action:pan-x}
-#ln-inline-reels .ln-ir-controls button,#ln-inline-reels .ln-ir-controls a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.7);color:#fff;background:transparent;font-size:24px;cursor:pointer;text-decoration:none}
+#ln-inline-reels .ln-ir-cover,#ln-inline-reels video{display:block;width:100%;height:100%;object-fit:contain;background:#181815}
+#ln-inline-reels .ln-ir-cover{position:absolute;inset:0;padding:0;border:0;cursor:pointer}
+#ln-inline-reels .ln-ir-cover img{width:100%;height:100%;object-fit:contain}
+#ln-inline-reels .ln-ir-cover span{position:absolute;inset:auto auto 18px 16px;display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;color:#fff;background:rgba(25,25,21,.88);font:600 .875rem var(--font-body)}
+#ln-inline-reels .ln-ir-controls{display:flex;flex-direction:column;align-items:center;gap:12px}
+#ln-inline-reels .ln-ir-controls button,#ln-inline-reels .ln-ir-bar button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.55);color:#fff;background:transparent;font:inherit;cursor:pointer}
+#ln-inline-reels .ln-ir-controls button{font-size:23px}
+#ln-inline-reels button:focus-visible,#ln-inline-reels input:focus-visible,#ln-inline-reels a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#ln-inline-reels .ln-ir-cover:focus-visible{outline-offset:-5px}
+#ln-inline-reels .ln-ir-bar{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:26px 8px 8px;background:linear-gradient(transparent,rgba(18,18,15,.88))}
+#ln-inline-reels .ln-ir-bar button{border:0;background:rgba(24,24,21,.76)}
+#ln-inline-reels svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ln-inline-reels .ln-ir-bar input{width:100%;margin:0;accent-color:#fff;cursor:pointer}
 #ln-inline-reels [data-ir-count]{font-size:.75rem;white-space:nowrap}
-#ln-inline-reels .ln-ir-foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:14px 0 0;font-size:.85rem}
+#ln-inline-reels .ln-ir-foot{display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:space-between;margin:14px auto 0;max-width:446px;font-size:.875rem}
 #ln-inline-reels .ln-ir-foot a{color:#fff;text-decoration:underline}
-@media(max-width:700px){#ln-inline-reels .ln-ir-main{gap:8px;grid-template-columns:minmax(0,1fr) 42px}#ln-inline-reels .ln-ir-controls button,#ln-inline-reels .ln-ir-controls a{width:38px;height:38px}}
+#ln-inline-reels .ln-ir-error{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:20px;background:#252522}
+#ln-inline-reels .ln-ir-error button{justify-self:center;color:#fff;background:transparent;border:1px solid currentColor;border-radius:999px;padding:8px 14px;cursor:pointer}
+@media(max-width:700px){#ln-inline-reels .ln-ir-main{grid-template-columns:minmax(0,384px) 44px;gap:8px}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap">
 </head>
@@ -863,20 +871,26 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
       <div id="ln-inline-reels" aria-label="Reels de Loro Negro">
         <div class="ln-ir-main">
           <div class="ln-ir-stage" data-ir-stage>
-            <button class="ln-ir-cover" type="button" aria-label="Abrir video: Preparate, que estamos llegando">
+            <button class="ln-ir-cover" type="button" aria-label="Reproducir: Preparate, que estamos llegando">
               <img src="./portada%20estamos-llegando.webp" alt="" width="864" height="1536" loading="lazy">
-              <span>▶ Abrir video</span>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg> Reproducir</span>
             </button>
+            <video playsinline preload="none" hidden></video>
+            <div class="ln-ir-bar" aria-label="Controles del video" hidden>
+              <button type="button" data-ir-toggle aria-label="Reproducir"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+              <input type="range" aria-label="Posición del video" min="0" max="100" step="0.1" value="0" disabled>
+              <button type="button" data-ir-mute aria-label="Silenciar"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+              <button type="button" data-ir-full aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m-5 11h5v-5m-11 5H4v-5"/></svg></button>
+            </div>
+            <div class="ln-ir-error" hidden><p role="status">El video no se pudo cargar.</p><button type="button" data-ir-retry>Volver a intentar</button></div>
           </div>
           <div class="ln-ir-controls" aria-label="Navegación de Reels">
             <button type="button" data-ir-prev aria-label="Reel anterior">↑</button>
-            <a hidden data-ir-like href="https://www.instagram.com/reel/DSF4wX8j29t/" target="_blank" rel="noopener" aria-label="Me gusta en Instagram" title="Me gusta en Instagram">♡</a>
-            <a hidden data-ir-comment href="https://www.instagram.com/reel/DSF4wX8j29t/" target="_blank" rel="noopener" aria-label="Comentar en Instagram" title="Comentar en Instagram"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 11.5a8 8 0 0 1-8 8 8.6 8.6 0 0 1-3.4-.7L4 20l1.3-4.4A8 8 0 1 1 20 11.5Z"/></svg></a>
             <button type="button" data-ir-next aria-label="Siguiente Reel">↓</button>
-            <span data-ir-count aria-live="polite">1 / 21</span>
+            <span data-ir-count aria-live="polite">1 / 16</span>
           </div>
         </div>
-        <div class="ln-ir-foot"><span data-ir-note aria-live="polite"></span><a data-ir-link href="https://www.instagram.com/reel/DSF4wX8j29t/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div>
+        <div class="ln-ir-foot"><span data-ir-title aria-live="polite">Preparate, que estamos llegando</span><a data-ir-link href="https://www.instagram.com/reel/DSF4wX8j29t/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div>
       </div>
     </div>
   </section>
@@ -1108,72 +1122,126 @@ const viewer = document.getElementById('ln-inline-reels');
 if (!viewer) return;
 const reels = [
   {"id": "DSF4wX8j29t", "title": "Preparate, que estamos llegando", "cover": "estamos-llegando"},
-  {"id": "DbYbpBJqio8", "title": "Restauramos aberturas vintage", "cover": "aberturas", "instagramOnly": true},
-  {"id": "DayjHSDiI5H", "title": "Refugio serrano con galerías", "cover": "refugio-serrano", "instagramOnly": true},
-  {"id": "DaEhc2wMJ16", "title": "Nuestro sitio web", "cover": "sitio-web", "instagramOnly": true},
-  {"id": "DYNXXQHCHNB", "title": "Módulo Cumbre de 30 m²", "cover": "modulo-cumbre-30m2", "instagramOnly": true},
-  {"id": "DXSL6h7Ak_A", "title": "Eucalipto y hogar", "cover": "eucalipto-hogar", "instagramOnly": true},
-  {"id": "DVbwWycglAE", "title": "Cuánto tardamos en hacer una entrega", "cover": "may-tiempo-entrega", "instagramOnly": true},
-  {"id": "DRGE7SqDSdA", "title": "Atardeceres distintos", "cover": "atardecer", "instagramOnly": true, "instagramOnly": true},
+  {"id": "DbYbpBJqio8", "title": "Restauramos aberturas vintage", "cover": "aberturas"},
+  {"id": "DayjHSDiI5H", "title": "Refugio serrano con galerías", "cover": "refugio-serrano"},
+  {"id": "DRGE7SqDSdA", "title": "Atardeceres distintos", "cover": "atardecer"},
   {"id": "DOHrQczjN5M", "title": "Un interior desde el taller", "cover": "may-interior-taller"},
   {"id": "DOGzaORjTiv", "title": "Preparando un envío", "cover": "preparando-envio"},
-  {"id": "DNMWCQ6JCN1", "title": "Terminaciones a pedido", "cover": "terminaciones-a-pedido", "instagramOnly": true},
-  {"id": "DMJdVQBpS3t", "title": "Montaje", "cover": "montaje", "instagramOnly": true},
+  {"id": "DNMWCQ6JCN1", "title": "Terminaciones a pedido", "cover": "terminaciones-a-pedido"},
+  {"id": "DMJdVQBpS3t", "title": "Montaje", "cover": "montaje"},
   {"id": "DK3QleGsUQH", "title": "Módulo Ceniza", "cover": "modulo-ceniza"},
-  {"id": "DJ2dwyYplx7", "title": "Las sierras de fondo", "cover": "sierras-de-fondo", "instagramOnly": true},
+  {"id": "DJ2dwyYplx7", "title": "Las sierras de fondo", "cover": "sierras-de-fondo"},
   {"id": "DJAhCX8J8PM", "title": "Para contactarte con nosotros", "cover": "contacto"},
-  {"id": "DIATzjiJwQt", "title": "Logística distinta", "cover": "logistica", "instagramOnly": true},
   {"id": "DGTjXY7plOa", "title": "Colores para perderse en la naturaleza", "cover": "colores-naturaleza"},
   {"id": "DFQil9ApQxt", "title": "Studio de 94 m²", "cover": "studio-94m2"},
-  {"id": "DFQgo6hpTBz", "title": "Y vienen con galería", "cover": "galeria", "instagramOnly": true},
+  {"id": "DFQgo6hpTBz", "title": "Y vienen con galería", "cover": "galeria"},
   {"id": "DEkXGNXJEl4", "title": "Cada detalle cuenta", "cover": "cada-detalle-cuenta"},
   {"id": "C-YekS6J21Z", "title": "Módulos transportables", "cover": "modulos-transportables"}
 ];
 const stage = viewer.querySelector('[data-ir-stage]');
 const cover = stage.querySelector('.ln-ir-cover');
 const image = cover.querySelector('img');
+const video = stage.querySelector('video');
+const bar = stage.querySelector('.ln-ir-bar');
+const error = stage.querySelector('.ln-ir-error');
+const retry = stage.querySelector('[data-ir-retry]');
+const toggle = stage.querySelector('[data-ir-toggle]');
+const mute = stage.querySelector('[data-ir-mute]');
+const full = stage.querySelector('[data-ir-full]');
+const progress = bar.querySelector('input');
 const prev = viewer.querySelector('[data-ir-prev]');
 const next = viewer.querySelector('[data-ir-next]');
 const counter = viewer.querySelector('[data-ir-count]');
-const note = viewer.querySelector('[data-ir-note]');
-const links = viewer.querySelectorAll('[data-ir-link],[data-ir-like],[data-ir-comment]');
+const title = viewer.querySelector('[data-ir-title]');
+const link = viewer.querySelector('[data-ir-link]');
 let index = 0;
 
-function reelUrl(reel) {
-  return 'https://www.instagram.com/reel/' + reel.id + '/';
+function updateControls() {
+  const playing = !video.paused && !video.ended;
+  const silent = video.muted || video.volume === 0;
+  toggle.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
+  toggle.querySelector('path').setAttribute('d', playing ? 'M9 5v14m6-14v14' : 'm8 5 12 7-12 7z');
+  mute.setAttribute('aria-label', silent ? 'Activar sonido' : 'Silenciar');
+  mute.querySelector('path').setAttribute('d', 'M3 9v6h4l5 4V5L7 9H3' + (silent ? 'm13 1 5 5m0-5-5 5' : 'm3 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12'));
 }
 
 function showCover(i) {
+  const restoreFocus = stage.contains(document.activeElement);
   index = (i + reels.length) % reels.length;
   const reel = reels[index];
-  const focusWillBeLost = stage.contains(document.activeElement);
-  cover.setAttribute('aria-label', 'Abrir video: ' + reel.title);
+  video.pause();
+  if (video.hasAttribute('src')) {
+    video.removeAttribute('src');
+    video.load();
+  }
+  video.hidden = bar.hidden = error.hidden = true;
+  cover.hidden = false;
+  progress.disabled = true;
+  progress.value = 0;
   image.src = './portada%20' + reel.cover + '.webp';
-  if (stage.firstElementChild !== cover) stage.replaceChildren(cover);
-  links.forEach(link => { link.href = reelUrl(reel); });
+  cover.setAttribute('aria-label', 'Reproducir: ' + reel.title);
+  video.setAttribute('aria-label', reel.title);
+  title.textContent = reel.title;
   counter.textContent = (index + 1) + ' / ' + reels.length;
-  note.textContent = reel.instagramOnly ? 'Instagram abre este video en su plataforma.' : '';
-  if (focusWillBeLost) cover.focus({preventScroll:true});
+  link.href = 'https://www.instagram.com/reel/' + reel.id + '/';
+  if (restoreFocus) cover.focus({preventScroll:true});
 }
 
-cover.addEventListener('click', () => {
+function startVideo() {
   const reel = reels[index];
-  const frame = document.createElement('iframe');
-  frame.src = reelUrl(reel) + 'embed/';
-  frame.title = reel.title + ' · Instagram';
-  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  frame.allowFullscreen = true;
-  stage.replaceChildren(frame);
-  frame.focus({preventScroll:true});
+  cover.hidden = error.hidden = true;
+  video.hidden = bar.hidden = false;
+  video.poster = image.src;
+  video.src = './reel-' + reel.cover + '.mp4';
+  video.play().catch(() => {});
+  toggle.focus({preventScroll:true});
+}
+
+function togglePlayback() {
+  if (video.paused || video.ended) video.play().catch(() => {});
+  else video.pause();
+}
+
+cover.addEventListener('click', startVideo);
+retry.addEventListener('click', startVideo);
+toggle.addEventListener('click', togglePlayback);
+video.addEventListener('click', togglePlayback);
+mute.addEventListener('click', () => {
+  if (video.volume === 0) video.volume = 1;
+  video.muted = !video.muted;
+});
+full.hidden = !(document.fullscreenEnabled && stage.requestFullscreen) && !video.webkitEnterFullscreen;
+full.addEventListener('click', () => {
+  if (document.fullscreenElement === stage) document.exitFullscreen().catch(() => {});
+  else if (document.fullscreenEnabled && stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+  else if (video.webkitEnterFullscreen && video.readyState > 0) video.webkitEnterFullscreen();
+});
+document.addEventListener('fullscreenchange', () => {
+  full.setAttribute('aria-label', document.fullscreenElement === stage ? 'Salir de pantalla completa' : 'Pantalla completa');
+});
+['play','pause','ended','volumechange'].forEach(event => video.addEventListener(event, updateControls));
+['loadedmetadata','durationchange','timeupdate'].forEach(event => video.addEventListener(event, () => {
+  progress.disabled = !Number.isFinite(video.duration) || video.duration <= 0;
+  if (!progress.disabled) progress.value = 100 * video.currentTime / video.duration;
+}));
+progress.addEventListener('input', () => {
+  if (!progress.disabled) video.currentTime = Number(progress.value) * video.duration / 100;
+});
+video.addEventListener('error', () => {
+  if (!video.hasAttribute('src')) return;
+  video.hidden = bar.hidden = true;
+  error.hidden = false;
+  retry.focus({preventScroll:true});
 });
 prev.addEventListener('click', () => showCover(index - 1));
 next.addEventListener('click', () => showCover(index + 1));
 viewer.addEventListener('keydown', event => {
-  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.target === progress || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
   event.preventDefault();
   showCover(index + (event.key === 'ArrowDown' ? 1 : -1));
 });
+updateControls();
 showCover(0);
 })();
 </script>

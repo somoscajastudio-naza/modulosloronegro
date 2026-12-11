@@ -654,24 +654,15 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
   @media(max-width:540px){#sistema .process-grid{grid-template-columns:1fr;}#sistema .process-step{border-right:0;border-bottom:1px solid var(--line);padding:24px 18px;}#sistema .process-step:last-child{border-bottom:0;}}
 
 
-  /* Original Reel covers: native 9:16, no external embed. */
-  #instagram .reels-grid{grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;align-items:start;}
-  #instagram .reel-card{width:100%;max-width:380px;min-width:0;}
-  #instagram .reel-thumb{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;border-radius:12px;text-decoration:none;color:#fff;}
-  #instagram .reel-thumb img{display:block;width:100%;height:100%;object-fit:contain;}
-  #instagram .reel-play{position:absolute;bottom:18px;left:14px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.94);color:#40302F;font-size:18px;}
-  #instagram .reel-cta{position:absolute;bottom:18px;left:64px;right:8px;line-height:42px;font-size:clamp(.75rem,1.3vw,.95rem);font-weight:700;text-shadow:0 1px 5px #000;}
-  #instagram .reel-thumb:focus-visible{outline:3px solid white;outline-offset:3px;}
-  @media(max-width:700px){#instagram .reels-grid{grid-template-columns:1fr;}}
-
 /* Inline Reel viewer: original proportions and single active embed. */
 #ln-inline-reels{max-width:520px;margin:0 auto;color:#fff}
 #ln-inline-reels .ln-ir-main{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:14px;align-items:center}
 #ln-inline-reels .ln-ir-stage{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:9/16;max-height:680px;background:#252522;border:1px solid rgba(255,255,255,.4);border-radius:18px;overflow:hidden;min-width:0}
-#ln-inline-reels .ln-ir-cover{position:absolute;inset:0;display:block;color:#fff;text-decoration:none;background:#252522}
+#ln-inline-reels .ln-ir-cover{position:absolute;inset:0;display:grid;place-items:center;width:100%;padding:0;border:0;color:#fff;background:#252522;font:inherit;cursor:pointer}
+#ln-inline-reels .ln-ir-cover:focus-visible{outline:3px solid #fff;outline-offset:-5px}
 #ln-inline-reels .ln-ir-cover img{display:block;width:100%;height:100%;object-fit:contain}
 #ln-inline-reels .ln-ir-cover span{position:absolute;bottom:20px;left:16px;padding:12px 18px;background:rgba(37,37,34,.85);border-radius:999px;font-weight:700}
-#ln-inline-reels video{display:block;width:100%;height:100%;object-fit:contain;background:#161614} #ln-inline-reels [hidden]{display:none!important}
+#ln-inline-reels [hidden]{display:none!important}
 #ln-inline-reels iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 #ln-inline-reels .ln-ir-controls{display:flex;flex-direction:column;align-items:center;gap:14px;touch-action:pan-x}
 #ln-inline-reels .ln-ir-controls button,#ln-inline-reels .ln-ir-controls a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.7);color:#fff;background:transparent;font-size:24px;cursor:pointer;text-decoration:none}
@@ -873,17 +864,20 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
       <div id="ln-inline-reels" aria-label="Reels de Loro Negro">
         <div class="ln-ir-main">
           <div class="ln-ir-stage" data-ir-stage>
-            <a class="ln-ir-cover" href="https://www.instagram.com/reel/DbYbpBJqio8/" target="_blank" rel="noopener"><img src="./portada%20atardecer.webp" alt="Atardeceres distintos" width="864" height="1536" loading="lazy"><span>▶ Probar video</span></a>
+            <button class="ln-ir-cover" type="button" aria-label="Abrir video: Preparate, que estamos llegando">
+              <img src="./portada%20estamos-llegando.webp" alt="" width="864" height="1536" loading="lazy">
+              <span>▶ Abrir video</span>
+            </button>
           </div>
           <div class="ln-ir-controls" aria-label="Navegación de Reels">
             <button type="button" data-ir-prev aria-label="Reel anterior" disabled>↑</button>
-            <a hidden data-ir-like href="https://www.instagram.com/reel/DbYbpBJqio8/" target="_blank" rel="noopener" aria-label="Me gusta en Instagram" title="Me gusta en Instagram">♡</a>
-            <a hidden data-ir-comment href="https://www.instagram.com/reel/DbYbpBJqio8/" target="_blank" rel="noopener" aria-label="Comentar en Instagram" title="Comentar en Instagram"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 11.5a8 8 0 0 1-8 8 8.6 8.6 0 0 1-3.4-.7L4 20l1.3-4.4A8 8 0 1 1 20 11.5Z"/></svg></a>
+            <a hidden data-ir-like href="https://www.instagram.com/reel/DSF4wX8j29t/" target="_blank" rel="noopener" aria-label="Me gusta en Instagram" title="Me gusta en Instagram">♡</a>
+            <a hidden data-ir-comment href="https://www.instagram.com/reel/DSF4wX8j29t/" target="_blank" rel="noopener" aria-label="Comentar en Instagram" title="Comentar en Instagram"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 11.5a8 8 0 0 1-8 8 8.6 8.6 0 0 1-3.4-.7L4 20l1.3-4.4A8 8 0 1 1 20 11.5Z"/></svg></a>
             <button type="button" data-ir-next aria-label="Siguiente Reel">↓</button>
             <span data-ir-count aria-live="polite">1 / 27</span>
           </div>
         </div>
-        <div class="ln-ir-foot"><span data-ir-note>Prueba de reproducción propia · video del sitio</span><a hidden data-ir-link href="https://www.instagram.com/reel/DbYbpBJqio8/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div>
+        <div class="ln-ir-foot"><span data-ir-note aria-live="polite"></span><a data-ir-link href="https://www.instagram.com/reel/DSF4wX8j29t/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div>
       </div>
     </div>
   </section>
@@ -1111,60 +1105,91 @@ const direct=new URL(location.href).searchParams.get('modelo')||location.pathnam
 
 <script>
 (function(){
-const viewer=document.getElementById('ln-inline-reels');if(!viewer)return;
-const reels=[
-  "https://www.instagram.com/reel/DbYbpBJqio8/",
-  "https://www.instagram.com/reel/DayjHSDiI5H/",
-  "https://www.instagram.com/reel/DaEhc2wMJ16/",
-  "https://www.instagram.com/reel/DYNXXQHCHNB/",
-  "https://www.instagram.com/reel/DXSL6h7Ak_A/",
-  "https://www.instagram.com/reel/DVbwWycglAE/",
-  "https://www.instagram.com/reel/DSF4wX8j29t/",
-  "https://www.instagram.com/reel/DRGE7SqDSdA/",
-  "https://www.instagram.com/reel/DOHrQczjN5M/",
-  "https://www.instagram.com/reel/DOGzaORjTiv/",
-  "https://www.instagram.com/reel/DNMWCQ6JCN1/",
-  "https://www.instagram.com/reel/DMJdVQBpS3t/",
-  "https://www.instagram.com/reel/DK3QleGsUQH/",
-  "https://www.instagram.com/reel/DJ2dwyYplx7/",
-  "https://www.instagram.com/reel/DJAhCX8J8PM/",
-  "https://www.instagram.com/reel/DIATzjiJwQt/",
-  "https://www.instagram.com/reel/DGTjXY7plOa/",
-  "https://www.instagram.com/reel/DFQil9ApQxt/",
-  "https://www.instagram.com/reel/DFQgo6hpTBz/",
-  "https://www.instagram.com/reel/DFGQaPtpemC/",
-  "https://www.instagram.com/reel/DEkXGNXJEl4/",
-  "https://www.instagram.com/reel/C-YekS6J21Z/",
-  "https://www.instagram.com/reel/C8f_lGZstz6/",
-  "https://www.instagram.com/reel/CpizLKhIfq1/",
-  "https://www.instagram.com/reel/CpfsJUbjYzK/",
-  "https://www.instagram.com/reel/Cpfr-9ZjI9I/",
-  "https://www.instagram.com/reel/CpfrkpoDp1o/"
+const viewer = document.getElementById('ln-inline-reels');
+if (!viewer) return;
+const reels = [
+  {"id": "DSF4wX8j29t", "title": "Preparate, que estamos llegando", "cover": "estamos-llegando"},
+  {"id": "DbYbpBJqio8", "title": "Restauramos aberturas vintage", "cover": "aberturas", "instagramOnly": true},
+  {"id": "DayjHSDiI5H", "title": "Refugio serrano con galerías", "cover": "refugio-serrano", "instagramOnly": true},
+  {"id": "DaEhc2wMJ16", "title": "Nuestro sitio web", "cover": "sitio-web", "instagramOnly": true},
+  {"id": "DYNXXQHCHNB", "title": "Módulo Cumbre de 30 m²", "cover": "modulo-cumbre-30m2", "instagramOnly": true},
+  {"id": "DXSL6h7Ak_A", "title": "Eucalipto y hogar", "cover": "eucalipto-hogar", "instagramOnly": true},
+  {"id": "DVbwWycglAE", "title": "Cuánto tardamos en hacer una entrega", "cover": "may-tiempo-entrega", "instagramOnly": true},
+  {"id": "DRGE7SqDSdA", "title": "Atardeceres distintos", "cover": "atardecer", "instagramOnly": true, "instagramOnly": true},
+  {"id": "DOHrQczjN5M", "title": "Un interior desde el taller", "cover": "may-interior-taller"},
+  {"id": "DOGzaORjTiv", "title": "Preparando un envío", "cover": "preparando-envio"},
+  {"id": "DNMWCQ6JCN1", "title": "Terminaciones a pedido", "cover": "terminaciones-a-pedido", "instagramOnly": true},
+  {"id": "DMJdVQBpS3t", "title": "Montaje", "cover": "montaje", "instagramOnly": true},
+  {"id": "DK3QleGsUQH", "title": "Módulo Ceniza", "cover": "modulo-ceniza"},
+  {"id": "DJ2dwyYplx7", "title": "Las sierras de fondo", "cover": "sierras-de-fondo", "instagramOnly": true},
+  {"id": "DJAhCX8J8PM", "title": "Para contactarte con nosotros", "cover": "contacto"},
+  {"id": "DIATzjiJwQt", "title": "Logística distinta", "cover": "logistica", "instagramOnly": true},
+  {"id": "DGTjXY7plOa", "title": "Colores para perderse en la naturaleza", "cover": "colores-naturaleza"},
+  {"id": "DFQil9ApQxt", "title": "Studio de 94 m²", "cover": "studio-94m2"},
+  {"id": "DFQgo6hpTBz", "title": "Y vienen con galería", "cover": "galeria", "instagramOnly": true},
+  {"id": "DFGQaPtpemC", "title": "Traslado de un módulo"},
+  {"id": "DEkXGNXJEl4", "title": "Cada detalle cuenta", "cover": "cada-detalle-cuenta"},
+  {"id": "C-YekS6J21Z", "title": "Módulos transportables", "cover": "modulos-transportables"},
+  {"id": "C8f_lGZstz6", "title": "Reel 23 de Loro Negro"},
+  {"id": "CpizLKhIfq1", "title": "Reel 24 de Loro Negro"},
+  {"id": "CpfsJUbjYzK", "title": "Reel 25 de Loro Negro"},
+  {"id": "Cpfr-9ZjI9I", "title": "Reel 26 de Loro Negro"},
+  {"id": "CpfrkpoDp1o", "title": "Reel 27 de Loro Negro"}
 ];
-const stage=viewer.querySelector('[data-ir-stage]'),prev=viewer.querySelector('[data-ir-prev]'),next=viewer.querySelector('[data-ir-next]');
-let index=0,touch=null;
-const demoPath='./assets/videos/IMG_4795.mp4';
-function render(i){
- if(i<0||i>=reels.length)return;
- index=i;const url=reels[i];
- if(i===0){
-  const video=document.createElement('video');
-  video.src=demoPath;video.controls=true;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-label','Video de prueba de Loro Negro');
-  stage.replaceChildren(video);video.play().catch(()=>{});
- }else{
-  const frame=document.createElement('iframe');frame.src=url+'embed/';frame.title='Reel '+(i+1)+' de Loro Negro';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;stage.replaceChildren(frame);
- }
- viewer.querySelectorAll('[data-ir-link],[data-ir-like],[data-ir-comment]').forEach(a=>{if(i===0){a.hidden=true;a.removeAttribute('href')}else{a.hidden=false;a.href=url}});
- viewer.querySelector('[data-ir-count]').textContent=(i+1)+' / '+reels.length;
- viewer.querySelector('[data-ir-note]').textContent=i===0?'Prueba de reproducción propia · video del sitio, no asociado al Reel original':'Explorá nuestros Reels con las flechas';
- prev.disabled=i===0;next.disabled=i===reels.length-1;
+const stage = viewer.querySelector('[data-ir-stage]');
+const cover = stage.querySelector('.ln-ir-cover');
+const image = cover.querySelector('img');
+const prev = viewer.querySelector('[data-ir-prev]');
+const next = viewer.querySelector('[data-ir-next]');
+const counter = viewer.querySelector('[data-ir-count]');
+const note = viewer.querySelector('[data-ir-note]');
+const links = viewer.querySelectorAll('[data-ir-link],[data-ir-like],[data-ir-comment]');
+let index = 0;
+
+function reelUrl(reel) {
+  return 'https://www.instagram.com/reel/' + reel.id + '/';
 }
-stage.querySelector('a').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();render(0)});
-prev.onclick=()=>render(index-1);next.onclick=()=>render(index+1);
-viewer.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();render(index+(e.key==='ArrowDown'?1:-1))}});
-const controls=viewer.querySelector('.ln-ir-controls');
-controls.addEventListener('touchstart',e=>{touch=e.changedTouches[0].clientY},{passive:true});
-controls.addEventListener('touchend',e=>{if(touch===null)return;const delta=touch-e.changedTouches[0].clientY;touch=null;if(Math.abs(delta)>55)render(index+(delta>0?1:-1))},{passive:true});
+
+function showCover(i) {
+  if (i < 0 || i >= reels.length) return;
+  index = i;
+  const reel = reels[index];
+  const focusWillBeLost = stage.contains(document.activeElement) ||
+    (i === 0 && document.activeElement === prev) ||
+    (i === reels.length - 1 && document.activeElement === next);
+  cover.setAttribute('aria-label', 'Abrir video: ' + reel.title);
+  image.hidden = !reel.cover;
+  if (reel.cover) image.src = './portada%20' + reel.cover + '.webp';
+  else image.removeAttribute('src');
+  cover.querySelector('span').textContent = reel.cover ? '▶ Abrir video' : '▶ ' + reel.title;
+  if (stage.firstElementChild !== cover) stage.replaceChildren(cover);
+  links.forEach(link => { link.href = reelUrl(reel); });
+  counter.textContent = (i + 1) + ' / ' + reels.length;
+  note.textContent = reel.instagramOnly ? 'Instagram abre este video en su plataforma.' : '';
+  prev.disabled = i === 0;
+  next.disabled = i === reels.length - 1;
+  if (focusWillBeLost) cover.focus({preventScroll:true});
+}
+
+cover.addEventListener('click', () => {
+  const reel = reels[index];
+  const frame = document.createElement('iframe');
+  frame.src = reelUrl(reel) + 'embed/';
+  frame.title = reel.title + ' · Instagram';
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen = true;
+  stage.replaceChildren(frame);
+  frame.focus({preventScroll:true});
+});
+prev.addEventListener('click', () => showCover(index - 1));
+next.addEventListener('click', () => showCover(index + 1));
+viewer.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+  event.preventDefault();
+  showCover(index + (event.key === 'ArrowDown' ? 1 : -1));
+});
+showCover(0);
 })();
 </script>
 </body>

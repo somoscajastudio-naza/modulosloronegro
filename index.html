@@ -653,8 +653,19 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
   #sistema .process-faq details p{font-size:.86rem;line-height:1.55;margin:0;padding:0 18px 14px 0;}
   @media(max-width:540px){#sistema .process-grid{grid-template-columns:1fr;}#sistema .process-step{border-right:0;border-bottom:1px solid var(--line);padding:24px 18px;}#sistema .process-step:last-child{border-bottom:0;}}
 
+
+  /* Instagram: keep native embed proportions, cap card width and reserve preview space. */
+  #instagram .reels-grid{justify-items:center;align-items:start;}
+  #instagram .reel-card{width:100%;max-width:380px;min-width:0;align-self:start;}
+  #instagram .reel-card>.instagram-media{display:block;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;}
+  #instagram .reel-card>iframe{display:block;width:100%!important;max-width:100%!important;min-width:0!important;border:0;}
+  #instagram .reel-preview-fallback{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;width:100%;aspect-ratio:4/5;background:#f5f3ed;color:#40302F;text-decoration:none;font-size:.9rem;text-align:center;padding:14px;}
+  #instagram .reel-preview-fallback span{font-size:2rem;color:var(--rust);}
+  @media(max-width:700px){#instagram .reel-card{max-width:340px;}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap">
+<link rel="preconnect" href="https://www.instagram.com">
+<link rel="preconnect" href="https://static.cdninstagram.com" crossorigin>
 </head>
 <body>
 
@@ -845,13 +856,13 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
       </div>
       <div class="reels-grid" aria-label="Reels de Loro Negro">
         <article class="reel-card">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DbYbpBJqio8/" data-instgrm-version="14" style="background:#fff; border:0; margin:0 auto; max-width:540px; width:100%;"></blockquote>
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DbYbpBJqio8/" data-instgrm-version="14"><a class="reel-preview-fallback" href="https://www.instagram.com/reel/DbYbpBJqio8/" target="_blank" rel="noopener" aria-label="Ver Reel de Loro Negro en Instagram"><span aria-hidden="true">▶</span>Ver Reel en Instagram</a></blockquote>
         </article>
         <article class="reel-card">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DRGE7SqDSdA/" data-instgrm-version="14" style="background:#fff; border:0; margin:0 auto; max-width:540px; width:100%;"></blockquote>
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DRGE7SqDSdA/" data-instgrm-version="14"><a class="reel-preview-fallback" href="https://www.instagram.com/reel/DRGE7SqDSdA/" target="_blank" rel="noopener" aria-label="Ver Reel de Loro Negro en Instagram"><span aria-hidden="true">▶</span>Ver Reel en Instagram</a></blockquote>
         </article>
         <article class="reel-card">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DIATzjiJwQt/" data-instgrm-version="14" style="background:#fff; border:0; margin:0 auto; max-width:540px; width:100%;"></blockquote>
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DIATzjiJwQt/" data-instgrm-version="14"><a class="reel-preview-fallback" href="https://www.instagram.com/reel/DIATzjiJwQt/" target="_blank" rel="noopener" aria-label="Ver Reel de Loro Negro en Instagram"><span aria-hidden="true">▶</span>Ver Reel en Instagram</a></blockquote>
         </article>
       </div>
     </div>
@@ -997,32 +1008,28 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 
 
 <script>
-  // Cargar el embed oficial de Instagram solo cuando la sección se acerca a la pantalla.
+  // Start Instagram loading after the initial document is ready, rather than on scroll.
   (function(){
-    const section = document.getElementById('instagram');
-    if (!section) return;
-    let loaded = false;
+    const section=document.getElementById('instagram');
+    if(!section)return;
+    let loaded=false;
     function loadInstagramEmbeds(){
-      if (loaded) return;
-      loaded = true;
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://www.instagram.com/embed.js';
-      script.onload = function(){
-        if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
+      if(loaded)return;loaded=true;
+      const script=document.createElement('script');
+      script.async=true;
+      script.src='https://www.instagram.com/embed.js';
+      script.onload=function(){
+        if(window.instgrm&&window.instgrm.Embeds)window.instgrm.Embeds.process();
       };
       document.body.appendChild(script);
     }
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(function(entries){
-        if (entries.some(function(entry){return entry.isIntersecting;})) {
-          loadInstagramEmbeds();
-          observer.disconnect();
-        }
-      }, {rootMargin:'300px 0px'});
+    if('requestIdleCallback' in window){requestIdleCallback(loadInstagramEmbeds,{timeout:1200});}
+    else{setTimeout(loadInstagramEmbeds,350);}
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting)){loadInstagramEmbeds();observer.disconnect();}
+      },{rootMargin:'1600px 0px'});
       observer.observe(section);
-    } else {
-      loadInstagramEmbeds();
     }
   })();
 </script>

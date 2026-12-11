@@ -1121,22 +1121,22 @@ const direct=new URL(location.href).searchParams.get('modelo')||location.pathnam
 const viewer = document.getElementById('ln-inline-reels');
 if (!viewer) return;
 const reels = [
-  {"id": "DSF4wX8j29t", "title": "Preparate, que estamos llegando", "cover": "estamos-llegando"},
-  {"id": "DbYbpBJqio8", "title": "Restauramos aberturas vintage", "cover": "aberturas"},
-  {"id": "DayjHSDiI5H", "title": "Refugio serrano con galerías", "cover": "refugio-serrano"},
-  {"id": "DRGE7SqDSdA", "title": "Atardeceres distintos", "cover": "atardecer"},
-  {"id": "DOHrQczjN5M", "title": "Un interior desde el taller", "cover": "may-interior-taller"},
-  {"id": "DOGzaORjTiv", "title": "Preparando un envío", "cover": "preparando-envio"},
-  {"id": "DNMWCQ6JCN1", "title": "Terminaciones a pedido", "cover": "terminaciones-a-pedido"},
-  {"id": "DMJdVQBpS3t", "title": "Montaje", "cover": "montaje"},
-  {"id": "DK3QleGsUQH", "title": "Módulo Ceniza", "cover": "modulo-ceniza"},
-  {"id": "DJ2dwyYplx7", "title": "Las sierras de fondo", "cover": "sierras-de-fondo"},
-  {"id": "DJAhCX8J8PM", "title": "Para contactarte con nosotros", "cover": "contacto"},
-  {"id": "DGTjXY7plOa", "title": "Colores para perderse en la naturaleza", "cover": "colores-naturaleza"},
-  {"id": "DFQil9ApQxt", "title": "Studio de 94 m²", "cover": "studio-94m2"},
-  {"id": "DFQgo6hpTBz", "title": "Y vienen con galería", "cover": "galeria"},
-  {"id": "DEkXGNXJEl4", "title": "Cada detalle cuenta", "cover": "cada-detalle-cuenta"},
-  {"id": "C-YekS6J21Z", "title": "Módulos transportables", "cover": "modulos-transportables"}
+  {"id": "DSF4wX8j29t", "title": "Preparate, que estamos llegando", "cover": "estamos-llegando", "endAt": 7.3},
+  {"id": "DbYbpBJqio8", "title": "Restauramos aberturas vintage", "cover": "aberturas", "endAt": 53.4},
+  {"id": "DayjHSDiI5H", "title": "Refugio serrano con galerías", "cover": "refugio-serrano", "endAt": 42.2},
+  {"id": "DRGE7SqDSdA", "title": "Atardeceres distintos", "cover": "atardecer", "endAt": 17.0},
+  {"id": "DOHrQczjN5M", "title": "Un interior desde el taller", "cover": "may-interior-taller", "endAt": 41.4},
+  {"id": "DOGzaORjTiv", "title": "Preparando un envío", "cover": "preparando-envio", "endAt": 3.57},
+  {"id": "DNMWCQ6JCN1", "title": "Terminaciones a pedido", "cover": "terminaciones-a-pedido", "endAt": 25.2},
+  {"id": "DMJdVQBpS3t", "title": "Montaje", "cover": "montaje", "endAt": 45.83},
+  {"id": "DK3QleGsUQH", "title": "Módulo Ceniza", "cover": "modulo-ceniza", "endAt": 41.57},
+  {"id": "DJ2dwyYplx7", "title": "Las sierras de fondo", "cover": "sierras-de-fondo", "endAt": 21.5},
+  {"id": "DJAhCX8J8PM", "title": "Para contactarte con nosotros", "cover": "contacto", "endAt": 34.25},
+  {"id": "DGTjXY7plOa", "title": "Colores para perderse en la naturaleza", "cover": "colores-naturaleza", "endAt": 43.23},
+  {"id": "DFQil9ApQxt", "title": "Studio de 94 m²", "cover": "studio-94m2", "endAt": 32.7},
+  {"id": "DFQgo6hpTBz", "title": "Y vienen con galería", "cover": "galeria", "endAt": 23.03},
+  {"id": "DEkXGNXJEl4", "title": "Cada detalle cuenta", "cover": "cada-detalle-cuenta", "endAt": 4.93},
+  {"id": "C-YekS6J21Z", "title": "Módulos transportables", "cover": "modulos-transportables", "endAt": 33.2}
 ];
 const stage = viewer.querySelector('[data-ir-stage]');
 const cover = stage.querySelector('.ln-ir-cover');
@@ -1155,6 +1155,32 @@ const counter = viewer.querySelector('[data-ir-count]');
 const title = viewer.querySelector('[data-ir-title]');
 const link = viewer.querySelector('[data-ir-link]');
 let index = 0;
+let endTimer;
+let advancing = false;
+
+function endTime() {
+  return Math.min(video.duration, reels[index].endAt);
+}
+
+function advanceFromPlayback() {
+  if (advancing || video.hidden) return;
+  advancing = true;
+  const preserveFocus = stage.contains(document.activeElement);
+  showCover(index + 1, false);
+  startVideo(preserveFocus);
+}
+
+function checkPlaybackEnd() {
+  clearTimeout(endTimer);
+  if (advancing || video.hidden || video.seeking) return;
+  const end = endTime();
+  if (!Number.isFinite(end)) return;
+  const remaining = end - video.currentTime;
+  if (remaining <= 0.025) advanceFromPlayback();
+  else if (!video.paused && video.playbackRate > 0) {
+    endTimer = setTimeout(checkPlaybackEnd, Math.max(20, 1000 * remaining / video.playbackRate));
+  }
+}
 
 function updateControls() {
   const playing = !video.paused && !video.ended;
@@ -1165,8 +1191,8 @@ function updateControls() {
   mute.querySelector('path').setAttribute('d', 'M3 9v6h4l5 4V5L7 9H3' + (silent ? 'm13 1 5 5m0-5-5 5' : 'm3 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12'));
 }
 
-function showCover(i) {
-  const restoreFocus = stage.contains(document.activeElement);
+function showCover(i, restoreFocus = stage.contains(document.activeElement)) {
+  clearTimeout(endTimer);
   index = (i + reels.length) % reels.length;
   const reel = reels[index];
   video.pause();
@@ -1187,14 +1213,15 @@ function showCover(i) {
   if (restoreFocus) cover.focus({preventScroll:true});
 }
 
-function startVideo() {
+function startVideo(focus = true) {
+  advancing = false;
   const reel = reels[index];
   cover.hidden = error.hidden = true;
   video.hidden = bar.hidden = false;
   video.poster = image.src;
   video.src = './reel-' + reel.cover + '.mp4';
   video.play().catch(() => {});
-  toggle.focus({preventScroll:true});
+  if (focus) toggle.focus({preventScroll:true});
 }
 
 function togglePlayback() {
@@ -1202,8 +1229,8 @@ function togglePlayback() {
   else video.pause();
 }
 
-cover.addEventListener('click', startVideo);
-retry.addEventListener('click', startVideo);
+cover.addEventListener('click', () => startVideo());
+retry.addEventListener('click', () => startVideo());
 toggle.addEventListener('click', togglePlayback);
 video.addEventListener('click', togglePlayback);
 mute.addEventListener('click', () => {
@@ -1220,12 +1247,18 @@ document.addEventListener('fullscreenchange', () => {
   full.setAttribute('aria-label', document.fullscreenElement === stage ? 'Salir de pantalla completa' : 'Pantalla completa');
 });
 ['play','pause','ended','volumechange'].forEach(event => video.addEventListener(event, updateControls));
-['loadedmetadata','durationchange','timeupdate'].forEach(event => video.addEventListener(event, () => {
-  progress.disabled = !Number.isFinite(video.duration) || video.duration <= 0;
-  if (!progress.disabled) progress.value = 100 * video.currentTime / video.duration;
+['loadedmetadata','durationchange','timeupdate','seeked'].forEach(event => video.addEventListener(event, () => {
+  const end = endTime();
+  progress.disabled = !Number.isFinite(end) || end <= 0;
+  if (!progress.disabled) progress.value = Math.min(100, 100 * video.currentTime / end);
 }));
+['playing','timeupdate','seeked','ratechange'].forEach(event => video.addEventListener(event, checkPlaybackEnd));
+['pause','waiting','seeking','emptied'].forEach(event => video.addEventListener(event, () => clearTimeout(endTimer)));
+video.addEventListener('ended', () => {
+  if (video.ended) advanceFromPlayback();
+});
 progress.addEventListener('input', () => {
-  if (!progress.disabled) video.currentTime = Number(progress.value) * video.duration / 100;
+  if (!progress.disabled) video.currentTime = Number(progress.value) * endTime() / 100;
 });
 video.addEventListener('error', () => {
   if (!video.hasAttribute('src')) return;

@@ -1121,9 +1121,37 @@ const direct=new URL(location.href).searchParams.get('modelo')||location.pathnam
   const section=document.getElementById('instagram'), dialog=document.getElementById('ln-reels-viewer');
   if(!section||!dialog||!dialog.showModal)return;
   // Add new public Instagram Reel links here; the first three come from the existing covers.
-  const extraReels=[];
+  const extraReels=[
+    "https://www.instagram.com/reel/DbYbpBJqio8/",
+    "https://www.instagram.com/reel/DayjHSDiI5H/",
+    "https://www.instagram.com/reel/DaEhc2wMJ16/",
+    "https://www.instagram.com/reel/DYNXXQHCHNB/",
+    "https://www.instagram.com/reel/DXSL6h7Ak_A/",
+    "https://www.instagram.com/reel/DVbwWycglAE/",
+    "https://www.instagram.com/reel/DSF4wX8j29t/",
+    "https://www.instagram.com/reel/DRGE7SqDSdA/",
+    "https://www.instagram.com/reel/DOHrQczjN5M/",
+    "https://www.instagram.com/reel/DOGzaORjTiv/",
+    "https://www.instagram.com/reel/DNMWCQ6JCN1/",
+    "https://www.instagram.com/reel/DMJdVQBpS3t/",
+    "https://www.instagram.com/reel/DK3QleGsUQH/",
+    "https://www.instagram.com/reel/DJ2dwyYplx7/",
+    "https://www.instagram.com/reel/DJAhCX8J8PM/",
+    "https://www.instagram.com/reel/DIATzjiJwQt/",
+    "https://www.instagram.com/reel/DGTjXY7plOa/",
+    "https://www.instagram.com/reel/DFQil9ApQxt/",
+    "https://www.instagram.com/reel/DFQgo6hpTBz/",
+    "https://www.instagram.com/reel/DFGQaPtpemC/",
+    "https://www.instagram.com/reel/DEkXGNXJEl4/",
+    "https://www.instagram.com/reel/C-YekS6J21Z/",
+    "https://www.instagram.com/reel/C8f_lGZstz6/",
+    "https://www.instagram.com/reel/CpizLKhIfq1/",
+    "https://www.instagram.com/reel/CpfsJUbjYzK/",
+    "https://www.instagram.com/reel/Cpfr-9ZjI9I/",
+    "https://www.instagram.com/reel/CpfrkpoDp1o/"
+];
   const covers=Array.from(section.querySelectorAll('.reel-thumb'));
-  const reels=[...covers.map(a=>a.href),...extraReels].filter((url,i,all)=>all.indexOf(url)===i);
+  const reels=[...extraReels,...covers.map(a=>a.href)].filter((url,i,all)=>all.indexOf(url)===i);
   const stage=dialog.querySelector('[data-rv-stage]'),prev=dialog.querySelector('[data-rv-prev]'),next=dialog.querySelector('[data-rv-next]');
   let index=0, lastWheel=0, touchStart=null, oldOverflow='', opener=null;
   function render(i){
@@ -1148,7 +1176,7 @@ const direct=new URL(location.href).searchParams.get('modelo')||location.pathnam
     opener=trigger;oldOverflow=document.body.style.overflow;
     dialog.showModal();document.body.style.overflow='hidden';render(i);
   }
-  covers.forEach((a,i)=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();open(i,a)}));
+  covers.forEach((a,i)=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();open(reels.indexOf(a.href),a)}));
   section.querySelector('.ln-reels-open').addEventListener('click',e=>open(0,e.currentTarget));
   dialog.querySelector('[data-rv-close]').onclick=()=>dialog.close();
   prev.onclick=()=>render(index-1);next.onclick=()=>render(index+1);

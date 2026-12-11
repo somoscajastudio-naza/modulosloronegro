@@ -636,6 +636,23 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 #ln-share-popup .ln-share-options{display:grid;gap:10px;margin-top:16px}
 #ln-share-popup a,#ln-share-popup button{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:5px;background:white;color:#292c25;text-decoration:none;cursor:pointer;text-align:center}
 #ln-share-popup input{width:100%;font:inherit;margin-top:12px;padding:8px;border:1px solid var(--line)}
+
+  /* Preguntas interactivas del proceso */
+  #sistema .process-step{display:flex;flex-direction:column;background:#fff;}
+  #sistema .process-step .num{color:var(--rust);}
+  #sistema .process-step h3{color:var(--cream);}
+  #sistema .process-step p{color:var(--concrete);}
+  #sistema .process-faq{margin-top:22px;border-top:1px solid var(--line);}
+  #sistema .process-faq details{border-bottom:1px solid var(--line);}
+  #sistema .process-faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;cursor:pointer;list-style:none;color:var(--cream);font:500 .88rem/1.4 var(--font-body);min-height:44px;}
+  #sistema .process-faq summary::-webkit-details-marker{display:none;}
+  #sistema .process-faq summary::after{content:"+";color:var(--rust);font-size:1.25rem;line-height:1;flex:none;}
+  #sistema .process-faq details[open] summary::after{content:"−";}
+  #sistema .process-faq summary:hover,#sistema .process-faq details[open] summary{color:var(--rust);}
+  #sistema .process-faq summary:focus-visible{outline:2px solid var(--rust);outline-offset:3px;}
+  #sistema .process-faq details p{font-size:.86rem;line-height:1.55;margin:0;padding:0 18px 14px 0;}
+  @media(max-width:540px){#sistema .process-grid{grid-template-columns:1fr;}#sistema .process-step{border-right:0;border-bottom:1px solid var(--line);padding:24px 18px;}#sistema .process-step:last-child{border-bottom:0;}}
+
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap">
 </head>
@@ -763,21 +780,40 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
           <span class="num">01</span>
           <h3>Elegimos y acordamos</h3>
           <p>Definimos el módulo, sus características y terminaciones. Con el proyecto acordado, firmamos el contrato y ponemos todo en marcha.</p>
+          <div class="process-faq">
+            <details><summary>¿Puedo personalizar mi módulo?</summary><p>Contamos con diseños estándar y también desarrollamos proyectos personalizados.</p></details>
+            <details><summary>¿Puedo visitar el taller?</summary><p>Sí, podés coordinar una visita para conocer cómo trabajamos.</p></details>
+            <details><summary>¿Cómo son las formas de pago?</summary><p>Trabajamos con un anticipo del 70% y el 30% restante contraentrega. Para los modelos de vivienda estándar podemos evaluar alternativas de financiación.</p></details>
+          </div>
         </div>
         <div class="process-step">
           <span class="num">02</span>
           <h3>Comenzamos a trabajar en tu módulo</h3>
           <p>Con todo lo acordado y definido, comenzamos a trabajar en la fabricación de tu módulo.</p>
+          <div class="process-faq">
+            <details><summary>¿Cuánto demora la fabricación?</summary><p>El plazo habitual es de uno a dos meses, según el modelo y la complejidad del proyecto. Lo acordamos antes de comenzar.</p></details>
+            <details><summary>¿Qué sistema constructivo utilizan?</summary><p>Construimos mediante el sistema Wood Frame, con la madera como protagonista de nuestros espacios.</p></details>
+          </div>
         </div>
         <div class="process-step">
           <span class="num">03</span>
           <h3>Prepará tu terreno</h3>
           <p>Te compartimos una guía con todo lo que necesitás tener en cuenta para preparar el terreno y dejar listos los servicios antes de la llegada de tu módulo.</p>
+          <div class="process-faq">
+            <details><summary>¿Qué fundaciones necesito?</summary><p>Los módulos se apoyan sobre pilotes. Su definición depende de las características del terreno y del proyecto.</p></details>
+            <details><summary>¿Qué servicios debo preparar?</summary><p>Las conexiones de agua, electricidad y el sistema de desagües correspondiente.</p></details>
+            <details><summary>¿Qué acceso debe tener mi terreno?</summary><p>Evaluamos las condiciones de acceso necesarias para el traslado y la colocación de tu módulo.</p></details>
+          </div>
         </div>
         <div class="process-step">
           <span class="num">04</span>
           <h3>Traslado, colocación y listo</h3>
           <p>Coordinamos la logística, llevamos el módulo y lo colocamos en su lugar. Con todo preparado de antemano, queda listo para usar ese mismo día.</p>
+          <div class="process-faq">
+            <details><summary>¿Realizan envíos a todo el país?</summary><p>Sí. Cotizamos el traslado según la distancia y el modelo elegido. Una vez firmado el contrato, coordinamos la logística.</p></details>
+            <details><summary>¿Cómo se coloca el módulo?</summary><p>Coordinamos la descarga y la instalación sobre las fundaciones previamente preparadas.</p></details>
+            <details><summary>¿Cuentan con garantía?</summary><p>Contamos con una garantía de ocho meses, según las condiciones establecidas en el contrato.</p></details>
+          </div>
         </div>
       </div>
       <p class="scroll-hint">Un proceso organizado para llegar al día de la colocación con todo preparado.</p>

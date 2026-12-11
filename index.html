@@ -558,14 +558,14 @@ nav{gap:24px}.nav-links{display:flex;align-items:center;justify-content:flex-end
 
 /* Menú hamburguesa en escritorio y celular */
 header nav{position:relative;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px}
-.ln-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:60px;height:46px;padding:8px;background:transparent;border:1px solid currentColor;color:var(--cream);cursor:pointer;flex-shrink:0}
-.ln-menu-toggle:hover,.ln-menu-toggle:focus-visible{background:rgba(128,128,128,.12)}
+.ln-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;padding:8px;background:transparent;border:0;border-radius:50%;color:var(--cream);cursor:pointer;flex-shrink:0;transition:background .2s ease}
+.ln-menu-toggle:hover,.ln-menu-toggle:focus-visible,.ln-menu-toggle[aria-expanded="true"]{background:rgba(128,128,128,.17)}
 header .nav-links[hidden]{display:none!important}
 header .nav-links{position:absolute;top:100%;right:24px;display:flex;flex-direction:column;align-items:stretch;gap:0;width:min(310px,calc(100vw - 32px));padding:8px 18px;background:var(--charcoal);color:var(--cream);border:1px solid var(--line);box-shadow:0 12px 30px #0003;z-index:100;overflow:auto;max-height:70vh}
 header .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:.95rem;white-space:normal}
 header .nav-links a:last-child{border-bottom:0}
 html{scroll-padding-top:100px}
-@media(max-width:1000px){header nav{padding:10px 14px}.hero.hero-banner{padding-top:78px}header .nav-links{right:14px}.ln-menu-toggle{width:52px;height:42px}html{scroll-padding-top:80px}}
+@media(max-width:1000px){header nav{padding:10px 14px}.hero.hero-banner{padding-top:78px}header .nav-links{right:14px}.ln-menu-toggle{width:42px;height:42px}html{scroll-padding-top:80px}}
 
 /* Gorro navideño sobre la última O del logotipo, sin modificar el archivo original */
 header .brand{position:relative;overflow:visible}
@@ -668,8 +668,6 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 #ln-inline-reels svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #ln-inline-reels .ln-ir-bar input{width:100%;margin:0;accent-color:#fff;cursor:pointer}
 #ln-inline-reels [data-ir-count]{font-size:.75rem;white-space:nowrap}
-#ln-inline-reels .ln-ir-foot{display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:flex-end;margin:14px auto 0;max-width:446px;font-size:.875rem}
-#ln-inline-reels .ln-ir-foot a{color:#fff;text-decoration:underline}
 #ln-inline-reels .ln-ir-error{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:20px;background:#252522}
 #ln-inline-reels .ln-ir-error button{justify-self:center;color:#fff;background:transparent;border:1px solid currentColor;border-radius:999px;padding:8px 14px;cursor:pointer}
 @media(max-width:700px){#ln-inline-reels .ln-ir-main{grid-template-columns:minmax(0,384px) 44px;gap:8px}}
@@ -720,6 +718,53 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 #ln-model-finish-cover:focus-visible{outline:3px solid #fbf6ef;outline-offset:-5px}
 #ln-model-finish-more{display:table;margin:12px auto 2px;padding:8px 16px;text-transform:uppercase;letter-spacing:.04em;border:1px solid #74754b;border-radius:999px;color:#373a22;font-weight:700;text-decoration:none}
 #ln-model-finish-more:hover,#ln-model-finish-more:focus-visible{background:#f0eddf}
+#ln-inline-reels .ln-ir-foot{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 10px;margin:14px auto 0;max-width:446px;font-size:.875rem}
+#ln-inline-reels .ln-ir-profile{grid-row:span 2;display:block;place-self:center;width:42px;height:42px;border-radius:50%;background:#fff;overflow:hidden}
+#ln-inline-reels .ln-ir-profile img{display:block;width:100%;height:100%;object-fit:cover}
+#ln-inline-reels .ln-ir-featured-title{color:#fff;font:700 1rem/1.3 var(--font-display)}
+#ln-inline-reels [data-ir-link]{justify-self:start;color:#fff;text-decoration:underline}
+.ln-reel-browse{margin-top:clamp(24px,5vw,54px)}
+.ln-reel-browse-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.ln-reel-browse-head h3{color:#fff;font-size:1.2rem;font-weight:800;letter-spacing:0}
+.ln-reel-browse-actions{display:flex;gap:8px}
+.ln-reel-browse-actions button{display:grid;place-items:center;width:38px;height:38px;border:1px solid #fff9;border-radius:50%;background:transparent;color:#fff;font:inherit;font-size:1.1rem;cursor:pointer}
+.ln-reel-browse-actions button:disabled{opacity:.45;cursor:default}
+.ln-reel-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 56px)/5);gap:14px;padding:6px 4px 13px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-color:#fff9 transparent;scrollbar-width:thin}
+.ln-reel-tile{display:grid;grid-template-rows:auto 1fr;align-items:start;gap:7px;min-width:0;padding:0;border:0;background:transparent;text-align:left;color:#fff;font:700 .9rem/1.3 var(--font-body);cursor:pointer;scroll-snap-align:start;scroll-margin-inline:4px}
+.ln-reel-tile .ln-reel-thumb{position:relative;display:block;aspect-ratio:9/16;border:2px solid #fff8;border-radius:14px;overflow:hidden;background:#27281a;isolation:isolate}
+.ln-reel-tile[aria-current="true"] .ln-reel-thumb{border-color:#fff}
+.ln-reel-tile .ln-reel-thumb img,.ln-reel-tile .ln-reel-thumb video{display:block;width:100%;height:100%;object-fit:cover}
+.ln-reel-tile .ln-reel-thumb video{position:absolute;inset:0;pointer-events:none;opacity:0}
+.ln-reel-tile .ln-reel-thumb video[data-ready="true"]{opacity:1}
+.ln-reel-tile .ln-reel-thumb::after{content:"";position:absolute;z-index:1;left:10px;bottom:10px;width:29px;height:29px;border-radius:50%;background:#fbf6ef;clip-path:circle(50%)}
+.ln-reel-tile .ln-reel-play{position:absolute;z-index:2;left:21px;bottom:19px;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #313420}
+.ln-reel-tile:focus-visible,.ln-reel-browse-actions button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:900px){.ln-reel-rail{grid-auto-columns:calc((100% - 42px)/4)}}
+@media(max-width:700px){.ln-reel-rail{grid-auto-columns:44%;gap:10px}.ln-reel-tile{font-size:.82rem}}
+
+#instagram .ln-ir-heading h2{display:flex;align-items:center;gap:.2em}
+#instagram .ln-reels-icon{width:.78em;height:.78em;display:block;flex:none}
+#ln-inline-reels .ln-ir-controls [data-ir-share]{margin-top:12px}
+#ln-inline-reels .ln-ir-whatsapp{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.55);color:#fff;text-decoration:none}
+#ln-inline-reels .ln-ir-whatsapp:hover,#ln-inline-reels [data-ir-share]:hover{background:rgba(255,255,255,.14)}
+.ln-ir-share-status{margin:7px auto 0;max-width:446px;color:#fff;font-size:.85rem;overflow-wrap:anywhere}
+.ln-ir-share-status:empty{display:none}
+@media(prefers-reduced-motion: no-preference){
+  header #ln-section-menu:not([hidden]){animation:ln-menu-slide 230ms ease-out both}
+}
+@keyframes ln-menu-slide{from{transform:translateY(-9px);opacity:0}to{transform:translateY(0);opacity:1}}
+#instagram .ln-reel-feature{display:grid;grid-template-columns:minmax(0,260px) minmax(0,446px);justify-content:center;align-items:center;gap:clamp(34px,7vw,100px)}
+#instagram .ln-ir-heading{margin:0}
+#instagram #ln-inline-reels{width:100%;min-width:0;max-width:446px}
+@media(max-width:700px){
+  #instagram{padding:22px 0 40px}
+  #instagram>.wrap{padding:0 12px}
+  #instagram .ln-reel-feature{grid-template-columns:1fr;gap:12px;min-height:calc(100svh - 108px);align-content:center}
+  #instagram .ln-ir-heading{width:min(100%,calc(42svh + 52px));margin:0 auto}
+  #instagram .ln-ir-heading h2{font-size:clamp(1.8rem,8vw,2.4rem)}
+  #instagram #ln-inline-reels{width:min(100%,calc(42svh + 52px))}
+  #instagram .ln-reel-browse{margin-top:28px}
+}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap">
 </head>
@@ -915,14 +960,15 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 
   <section class="instagram-section" id="instagram">
     <div class="wrap">
+      <div class="ln-reel-feature">
       <div class="ln-ir-heading">
-        <h2>Reels</h2>
+        <h2><svg class="ln-reels-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 6.5 17.6 3a2 2 0 0 1 2.6 1.2l.9 2.7"/><rect x="5" y="7" width="18" height="18" rx="5"/><path d="m12 12 5 4-5 4z" fill="currentColor" stroke="none"/></svg>Reels</h2>
         <p>La vida detrás de cada proyecto</p>
       </div>
       <div id="ln-inline-reels" aria-label="Reels de Loro Negro">
         <div class="ln-ir-main">
           <div class="ln-ir-stage" data-ir-stage>
-            <button class="ln-ir-cover" type="button" aria-label="Reproducir: Atardeceres distintos">
+            <button class="ln-ir-cover" type="button" aria-label="Reproducir: Cómo cambia un deck al caer el sol">
               <img src="./portada%20atardecer.webp" alt="" width="864" height="1536" loading="lazy">
               <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg> Reproducir</span>
             </button>
@@ -939,9 +985,27 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
             <button type="button" data-ir-prev aria-label="Reel anterior">↑</button>
             <button type="button" data-ir-next aria-label="Siguiente Reel">↓</button>
             <span data-ir-count aria-live="polite">1 / 16</span>
+            <button type="button" data-ir-share aria-label="Compartir Reel" title="Compartir Reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2m0 0L8 6m4-4 4 4M12 2v12M6 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1"/></svg></button>
+            <a class="ln-ir-whatsapp" href="https://wa.me/5493548611303?text=Hola%2C%20vi%20los%20Reels%20de%20Loro%20Negro%20y%20quiero%20consultar%20por%20un%20m%C3%B3dulo" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp" title="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8.8 8.8 0 0 0-7.6 13.2L3 21l4.9-1.3A8.8 8.8 0 1 0 12 3Z"/><path d="M9 8.2c-.7-.4-1.2.3-1.2 1.1 0 2.6 3.2 5.8 5.9 6.3.9.2 2-.5 2-1.3 0-.3-.4-.5-.8-.7l-1.5-.7-.8 1c-1.5-.6-2.5-1.6-3.1-3.1l.6-.7-.6-1.5c-.1-.2-.3-.4-.5-.4Z" fill="currentColor" stroke="none"/></svg></a>
           </div>
         </div>
-        <div class="ln-ir-foot"><a data-ir-link href="https://www.instagram.com/reel/DRGE7SqDSdA/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div>
+        <div class="ln-ir-foot">
+          <a class="ln-ir-profile" href="https://www.instagram.com/loronegro.lc/" target="_blank" rel="noopener" aria-label="Abrir el perfil de Loro Negro en Instagram"><img src="data:image/webp;base64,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" alt="" width="128" height="128"></a>
+          <p class="ln-ir-featured-title" data-ir-featured-title>Cómo cambia un deck al caer el sol</p>
+          <a data-ir-link href="https://www.instagram.com/reel/DRGE7SqDSdA/" target="_blank" rel="noopener">Ver en Instagram ↗</a>
+        </div>
+        <p class="ln-ir-share-status" data-ir-share-status role="status"></p>
+      </div>
+      </div>
+      <div class="ln-reel-browse">
+        <div class="ln-reel-browse-head">
+          <h3>Elegí un Reel</h3>
+          <div class="ln-reel-browse-actions">
+            <button type="button" data-ir-browse-prev aria-label="Ver miniaturas anteriores">←</button>
+            <button type="button" data-ir-browse-next aria-label="Ver más miniaturas">→</button>
+          </div>
+        </div>
+        <div class="ln-reel-rail" data-ir-thumbnails></div>
       </div>
     </div>
   </section>
@@ -954,7 +1018,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
       </div>
       <div class="contact-grid">
         <a class="contact-card" href="https://wa.me/5493548611303?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20m%C3%B3dulos%20habitacionales" target="_blank" rel="noopener">
-          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="#A8432E" stroke-width="1.5"><path d="M12 3a9 9 0 0 0-7.6 13.8L3 21l4.3-1.4A9 9 0 1 0 12 3Z"/><path d="M8.5 8.7c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.4.2.5.7 1.6.7 1.8.1.1.1.3 0 .4-.1.2-.2.3-.3.4-.1.2-.3.3-.4.5-.1.1-.3.3-.1.6.2.4.9 1.5 2 2.4 1.4 1.1 2.5 1.5 2.8 1.6.3.1.5.1.7-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.6.7 1.8.8.2.1.4.2.4.3.1.2.1.9-.2 1.7-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.2-4.3-.9-3.6-1.4-5.9-5.1-6.1-5.4-.2-.2-1.4-1.9-1.4-3.6 0-1.7.9-2.6 1.2-2.9Z" fill="#A8432E" stroke="none"/></svg>
+          <svg class="contact-icon" fill="none" stroke="#A8432E" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" style="color:#A8432E" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8.8 8.8 0 0 0-7.6 13.2L3 21l4.9-1.3A8.8 8.8 0 1 0 12 3Z"/><path d="M9 8.2c-.7-.4-1.2.3-1.2 1.1 0 2.6 3.2 5.8 5.9 6.3.9.2 2-.5 2-1.3 0-.3-.4-.5-.8-.7l-1.5-.7-.8 1c-1.5-.6-2.5-1.6-3.1-3.1l.6-.7-.6-1.5c-.1-.2-.3-.4-.5-.4Z" fill="currentColor" stroke="none"/></svg>
           <h3>WhatsApp</h3>
           <p>Escribinos para consultar por los modelos, las adaptaciones posibles y una cotización</p>
           <p class="contact-number">+54 9 3548 61-1303</p>
@@ -1216,22 +1280,22 @@ const direct=new URL(location.href).searchParams.get('modelo')||location.pathnam
 const viewer = document.getElementById('ln-inline-reels');
 if (!viewer) return;
 const reels = [
-  {"id": "DRGE7SqDSdA", "title": "Atardeceres distintos", "cover": "atardecer", "endAt": 17.0},
-  {"id": "DSF4wX8j29t", "title": "Preparate, que estamos llegando", "cover": "estamos-llegando", "endAt": 7.3},
-  {"id": "DbYbpBJqio8", "title": "Restauramos aberturas vintage", "cover": "aberturas", "endAt": 53.4},
-  {"id": "DayjHSDiI5H", "title": "Refugio serrano con galerías", "cover": "refugio-serrano", "endAt": 42.2},
-  {"id": "DOHrQczjN5M", "title": "Un interior desde el taller", "cover": "may-interior-taller", "endAt": 41.4},
-  {"id": "DOGzaORjTiv", "title": "Preparando un envío", "cover": "preparando-envio", "endAt": 3.57},
-  {"id": "DNMWCQ6JCN1", "title": "Terminaciones a pedido", "cover": "terminaciones-a-pedido", "endAt": 25.2},
-  {"id": "DMJdVQBpS3t", "title": "Montaje", "cover": "montaje", "endAt": 45.83},
-  {"id": "DK3QleGsUQH", "title": "Módulo Ceniza", "cover": "modulo-ceniza", "endAt": 41.57},
-  {"id": "DJ2dwyYplx7", "title": "Las sierras de fondo", "cover": "sierras-de-fondo", "endAt": 21.5},
-  {"id": "DJAhCX8J8PM", "title": "Para contactarte con nosotros", "cover": "contacto", "endAt": 34.25},
-  {"id": "DGTjXY7plOa", "title": "Colores para perderse en la naturaleza", "cover": "colores-naturaleza", "endAt": 43.23},
-  {"id": "DFQil9ApQxt", "title": "Studio de 94 m²", "cover": "studio-94m2", "endAt": 32.7},
-  {"id": "DFQgo6hpTBz", "title": "Y vienen con galería", "cover": "galeria", "endAt": 23.03},
-  {"id": "DEkXGNXJEl4", "title": "Cada detalle cuenta", "cover": "cada-detalle-cuenta", "endAt": 4.93},
-  {"id": "C-YekS6J21Z", "title": "Módulos transportables", "cover": "modulos-transportables", "endAt": 33.2}
+  {"id": "DRGE7SqDSdA", "title": "Cómo cambia un deck al caer el sol", "cover": "atardecer", "endAt": 17.0},
+  {"id": "DSF4wX8j29t", "title": "Así viaja un módulo listo para instalar", "cover": "estamos-llegando", "endAt": 7.3},
+  {"id": "DbYbpBJqio8", "title": "Una segunda vida para las aberturas de madera", "cover": "aberturas", "endAt": 53.4},
+  {"id": "DayjHSDiI5H", "title": "Un refugio de madera, de la galería al baño", "cover": "refugio-serrano", "endAt": 42.2},
+  {"id": "DOHrQczjN5M", "title": "Así queda un interior de madera desde el taller", "cover": "may-interior-taller", "endAt": 41.4},
+  {"id": "DOGzaORjTiv", "title": "La última maniobra antes de que salga un módulo", "cover": "preparando-envio", "endAt": 3.57},
+  {"id": "DNMWCQ6JCN1", "title": "Cómo combinamos chapa y madera en un módulo", "cover": "terminaciones-a-pedido", "endAt": 25.2},
+  {"id": "DMJdVQBpS3t", "title": "Del camión al terreno con una grúa", "cover": "montaje", "endAt": 45.83},
+  {"id": "DK3QleGsUQH", "title": "Una mini casa de 30 m² con vista a las sierras", "cover": "modulo-ceniza", "endAt": 41.57},
+  {"id": "DJ2dwyYplx7", "title": "Un módulo entre las sierras, por fuera y por dentro", "cover": "sierras-de-fondo", "endAt": 21.5},
+  {"id": "DJAhCX8J8PM", "title": "Una ventana que cambia toda la fachada", "cover": "contacto", "endAt": 34.25},
+  {"id": "DGTjXY7plOa", "title": "Un módulo de madera entre árboles y piedras", "cover": "colores-naturaleza", "endAt": 43.23},
+  {"id": "DFQil9ApQxt", "title": "Qué entra en un estudio de 94 m²", "cover": "studio-94m2", "endAt": 32.7},
+  {"id": "DFQgo6hpTBz", "title": "Cómo queda una galería junto al estar", "cover": "galeria", "endAt": 23.03},
+  {"id": "DEkXGNXJEl4", "title": "Una mirada de cerca a un módulo terminado", "cover": "cada-detalle-cuenta", "endAt": 4.93},
+  {"id": "C-YekS6J21Z", "title": "Cómo es por dentro un módulo transportable", "cover": "modulos-transportables", "endAt": 33.2}
 ];
 const stage = viewer.querySelector('[data-ir-stage]');
 const cover = stage.querySelector('.ln-ir-cover');
@@ -1248,6 +1312,9 @@ const prev = viewer.querySelector('[data-ir-prev]');
 const next = viewer.querySelector('[data-ir-next]');
 const counter = viewer.querySelector('[data-ir-count]');
 const link = viewer.querySelector('[data-ir-link]');
+const featuredTitle = viewer.querySelector('[data-ir-featured-title]');
+const share = viewer.querySelector('[data-ir-share]');
+const shareStatus = viewer.querySelector('[data-ir-share-status]');
 let index = 0;
 let endTimer;
 let advancing = false;
@@ -1303,6 +1370,12 @@ function showCover(i, restoreFocus = stage.contains(document.activeElement)) {
   video.setAttribute('aria-label', reel.title);
   counter.textContent = (index + 1) + ' / ' + reels.length;
   link.href = 'https://www.instagram.com/reel/' + reel.id + '/';
+  featuredTitle.textContent = reel.title;
+  shareStatus.textContent = '';
+  Array.from(thumbnails.children).forEach((tile, j) => {
+    if (j === index) tile.setAttribute('aria-current', 'true');
+    else tile.removeAttribute('aria-current');
+  });
   if (restoreFocus) cover.focus({preventScroll:true});
 }
 
@@ -1373,6 +1446,115 @@ viewer.addEventListener('keydown', event => {
   if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
   event.preventDefault();
   showCover(index + (event.key === 'ArrowDown' ? 1 : -1));
+});
+const thumbnails = document.querySelector('[data-ir-thumbnails]');
+const browse = thumbnails.closest('.ln-reel-browse');
+const browsePrev = browse.querySelector('[data-ir-browse-prev]');
+const browseNext = browse.querySelector('[data-ir-browse-next]');
+const allowPreview = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+const preview = document.createElement('video');
+preview.muted = preview.defaultMuted = true;
+preview.playsInline = true;
+preview.preload = 'none';
+preview.setAttribute('aria-hidden', 'true');
+let previewTimer;
+let previewEnd;
+
+function stopPreview() {
+  clearTimeout(previewTimer);
+  if (!preview.parentElement) return;
+  preview.pause();
+  preview.remove();
+  preview.removeAttribute('data-ready');
+  preview.removeAttribute('src');
+  preview.load();
+}
+
+function updateBrowseButtons() {
+  browsePrev.disabled = thumbnails.scrollLeft <= 2;
+  browseNext.disabled = thumbnails.scrollLeft + thumbnails.clientWidth >= thumbnails.scrollWidth - 2;
+}
+
+function browseBy(direction) {
+  thumbnails.scrollBy({
+    left: direction * thumbnails.clientWidth * .8,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  });
+}
+
+function makeThumbnail(reel, position) {
+  const tile = document.createElement('button');
+  tile.type = 'button';
+  tile.className = 'ln-reel-tile';
+  const media = document.createElement('span');
+  media.className = 'ln-reel-thumb';
+  const poster = document.createElement('img');
+  poster.src = './portada%20' + reel.cover + '.webp';
+  poster.alt = '';
+  poster.width = 864;
+  poster.height = 1536;
+  poster.loading = 'lazy';
+  const play = document.createElement('span');
+  play.className = 'ln-reel-play';
+  play.setAttribute('aria-hidden', 'true');
+  media.append(poster, play);
+  const label = document.createElement('span');
+  label.textContent = reel.title;
+  tile.append(media, label);
+  tile.addEventListener('pointerenter', () => {
+    if (!allowPreview.matches) return;
+    stopPreview();
+    previewTimer = setTimeout(() => {
+      previewEnd = Math.min(reel.endAt, 4);
+      media.append(preview);
+      preview.src = './reel-' + reel.cover + '.mp4#t=0,' + previewEnd;
+      preview.play().catch(() => {
+        if (preview.parentElement === media) stopPreview();
+      });
+    }, 180);
+  });
+  tile.addEventListener('pointerleave', stopPreview);
+  tile.addEventListener('click', () => {
+    stopPreview();
+    showCover(position, false);
+    stage.scrollIntoView({block:'center'});
+    startVideo();
+  });
+  return tile;
+}
+
+preview.addEventListener('playing', () => {
+  if (preview.parentElement) preview.dataset.ready = 'true';
+});
+preview.addEventListener('timeupdate', () => {
+  if (preview.currentTime >= previewEnd - .04) preview.pause();
+});
+browsePrev.addEventListener('click', () => browseBy(-1));
+browseNext.addEventListener('click', () => browseBy(1));
+thumbnails.addEventListener('scroll', updateBrowseButtons, {passive:true});
+window.addEventListener('resize', updateBrowseButtons);
+allowPreview.addEventListener('change', stopPreview);
+thumbnails.append(...reels.map(makeThumbnail));
+updateBrowseButtons();
+
+share.addEventListener('click', async () => {
+  const url = link.href;
+  const title = reels[index].title;
+  shareStatus.textContent = '';
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({title, url});
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    shareStatus.textContent = 'Enlace de Instagram copiado';
+  } catch {
+    shareStatus.textContent = url;
+  }
 });
 updateControls();
 showCover(0);

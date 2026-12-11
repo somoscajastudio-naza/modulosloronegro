@@ -385,19 +385,10 @@ gtag('config', 'G-JYNCCFJQFB');
   .instagram-section{position:relative;overflow:hidden;background:#90915C;color:#fff;}
   .instagram-section::before{content:none;display:none}
   .instagram-section .wrap{position:relative;z-index:1}
-  .instagram-heading{display:grid;grid-template-columns:1fr auto;align-items:end;gap:18px 32px;max-width:none;margin:0 0 34px;text-align:left}
-  .instagram-heading .eyebrow-plain{grid-column:1/-1;color:rgba(255,255,255,.82);margin-bottom:-5px}
-  .instagram-eyebrow-link{display:inline-block;width:max-content;text-decoration:none;transition:opacity .2s ease}
-  .instagram-eyebrow-link:hover{opacity:.72}
-  .instagram-heading h2{max-width:12ch;color:#fff;font-size:clamp(2.2rem,5vw,4.3rem);line-height:.98;letter-spacing:-.045em}
-  .instagram-title-row{display:flex;align-items:center;gap:18px;min-width:0}
-  .instagram-title-row h2{margin:0}
   .instagram-icon-link{flex:0 0 auto;width:28px;height:28px;padding:0;margin:0;justify-content:center;border:0;border-radius:0;background:transparent;box-shadow:none}
   .instagram-icon-link:hover{background:transparent;color:inherit}
   .instagram-icon-link svg{width:24px;height:24px}
   .instagram-icon-link svg{width:22px;height:22px}
-  .instagram-intro{max-width:34ch;margin:0 0 4px;color:rgba(255,255,255,.86);line-height:1.7}
-  .instagram-heading>.instagram-intro{max-width:34ch;margin:0 0 4px;color:rgba(255,255,255,.86);line-height:1.7}
   .instagram-follow{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:13px 19px;border:1px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;transition:background .2s ease,color .2s ease}
   .instagram-follow:hover{background:#fff;color:#40302F}
   .instagram-follow svg{width:17px;height:17px}
@@ -405,7 +396,7 @@ gtag('config', 'G-JYNCCFJQFB');
   .reel-card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.24);border-radius:18px;padding:8px;background:rgba(255,255,255,.12);box-shadow:0 12px 30px rgba(42,43,25,.08)}
   .reel-card blockquote.instagram-media{min-width:0!important;width:100%!important;margin:0 auto!important;border-radius:12px!important;overflow:hidden}
   .reel-card .instagram-media iframe{border:0}
-  @media(max-width:700px){.instagram-heading{grid-template-columns:1fr;gap:14px}.instagram-title-row h2{max-width:13ch}.instagram-heading>.instagram-intro{max-width:44ch}.reels-grid{grid-template-columns:1fr;gap:14px}.reel-card{padding:8px;border-radius:16px}.reel-card blockquote.instagram-media{max-width:540px!important}}
+  @media(max-width:700px){.reels-grid{grid-template-columns:1fr;gap:14px}.reel-card{padding:8px;border-radius:16px}.reel-card blockquote.instagram-media{max-width:540px!important}}
   @media(prefers-reduced-motion:reduce){.instagram-follow{transition:none}}
   .module-photo{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:3/2;background:#fff;border-bottom:1px solid var(--line);}
   .terms-section{background:#40302F;color:#F7F2EC;padding:82px 0;}
@@ -657,13 +648,16 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 /* Vertical video player */
 #ln-inline-reels{max-width:520px;margin:0 auto;color:#fff}
 #ln-inline-reels .ln-ir-main{display:grid;grid-template-columns:minmax(0,384px) 48px;gap:14px;align-items:center;justify-content:center}
-#ln-inline-reels .ln-ir-stage{position:relative;isolation:isolate;aspect-ratio:9/16;background:#181815;border:1px solid rgba(251,246,239,.65);border-radius:18px;overflow:hidden;min-width:0}
+#ln-inline-reels .ln-ir-heading{grid-column:1;grid-row:1;text-align:center;margin-bottom:8px}
+#ln-inline-reels .ln-ir-heading h2{color:#fff;font-size:clamp(2.2rem,5vw,4.3rem);line-height:1;letter-spacing:-.045em}
+#ln-inline-reels .ln-ir-heading p{color:#fff;margin-top:6px}
+#ln-inline-reels .ln-ir-stage{grid-column:1;grid-row:2;position:relative;isolation:isolate;aspect-ratio:9/16;background:#181815;border:1px solid rgba(251,246,239,.65);border-radius:18px;overflow:hidden;min-width:0}
 #ln-inline-reels [hidden]{display:none!important}
 #ln-inline-reels .ln-ir-cover,#ln-inline-reels video{display:block;width:100%;height:100%;object-fit:contain;background:#181815}
 #ln-inline-reels .ln-ir-cover{position:absolute;inset:0;padding:0;border:0;cursor:pointer}
 #ln-inline-reels .ln-ir-cover img{width:100%;height:100%;object-fit:contain}
 #ln-inline-reels .ln-ir-cover span{position:absolute;inset:auto auto 18px 16px;display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;color:#fff;background:rgba(25,25,21,.88);font:600 .875rem var(--font-body)}
-#ln-inline-reels .ln-ir-controls{display:flex;flex-direction:column;align-items:center;gap:12px}
+#ln-inline-reels .ln-ir-controls{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:center;gap:12px}
 #ln-inline-reels .ln-ir-controls button,#ln-inline-reels .ln-ir-bar button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.55);color:#fff;background:transparent;font:inherit;cursor:pointer}
 #ln-inline-reels .ln-ir-controls button{font-size:23px}
 #ln-inline-reels button:focus-visible,#ln-inline-reels input:focus-visible,#ln-inline-reels a:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -673,7 +667,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 #ln-inline-reels svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #ln-inline-reels .ln-ir-bar input{width:100%;margin:0;accent-color:#fff;cursor:pointer}
 #ln-inline-reels [data-ir-count]{font-size:.75rem;white-space:nowrap}
-#ln-inline-reels .ln-ir-foot{display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:space-between;margin:14px auto 0;max-width:446px;font-size:.875rem}
+#ln-inline-reels .ln-ir-foot{display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:flex-end;margin:14px auto 0;max-width:446px;font-size:.875rem}
 #ln-inline-reels .ln-ir-foot a{color:#fff;text-decoration:underline}
 #ln-inline-reels .ln-ir-error{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:20px;background:#252522}
 #ln-inline-reels .ln-ir-error button{justify-self:center;color:#fff;background:transparent;border:1px solid currentColor;border-radius:999px;padding:8px 14px;cursor:pointer}
@@ -921,15 +915,12 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 
   <section class="instagram-section" id="instagram">
     <div class="wrap">
-      <div class="instagram-heading">
-        <a class="eyebrow-plain instagram-eyebrow-link" href="https://instagram.com/loronegro.lc" target="_blank" rel="noopener">Loro Negro · Instagram</a>
-        <div class="instagram-title-row">
-          <h2>La vida detrás de cada proyecto.</h2>
-        </div>
-        <p class="instagram-intro">Ideas, procesos y espacios reales desde nuestro taller. Seguinos para ver cómo toman forma.</p>
-      </div>
       <div id="ln-inline-reels" aria-label="Reels de Loro Negro">
         <div class="ln-ir-main">
+          <div class="ln-ir-heading">
+            <h2>Reels</h2>
+            <p>La vida detrás de cada proyecto</p>
+          </div>
           <div class="ln-ir-stage" data-ir-stage>
             <button class="ln-ir-cover" type="button" aria-label="Reproducir: Atardeceres distintos">
               <img src="./portada%20atardecer.webp" alt="" width="864" height="1536" loading="lazy">
@@ -950,7 +941,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
             <span data-ir-count aria-live="polite">1 / 16</span>
           </div>
         </div>
-        <div class="ln-ir-foot"><span data-ir-title aria-live="polite">Atardeceres distintos</span><a data-ir-link href="https://www.instagram.com/reel/DRGE7SqDSdA/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div>
+        <div class="ln-ir-foot"><a data-ir-link href="https://www.instagram.com/reel/DRGE7SqDSdA/" target="_blank" rel="noopener">Ver en Instagram ↗</a></div>
       </div>
     </div>
   </section>
@@ -1256,7 +1247,6 @@ const progress = bar.querySelector('input');
 const prev = viewer.querySelector('[data-ir-prev]');
 const next = viewer.querySelector('[data-ir-next]');
 const counter = viewer.querySelector('[data-ir-count]');
-const title = viewer.querySelector('[data-ir-title]');
 const link = viewer.querySelector('[data-ir-link]');
 let index = 0;
 let endTimer;
@@ -1311,7 +1301,6 @@ function showCover(i, restoreFocus = stage.contains(document.activeElement)) {
   image.src = './portada%20' + reel.cover + '.webp';
   cover.setAttribute('aria-label', 'Reproducir: ' + reel.title);
   video.setAttribute('aria-label', reel.title);
-  title.textContent = reel.title;
   counter.textContent = (index + 1) + ' / ' + reels.length;
   link.href = 'https://www.instagram.com/reel/' + reel.id + '/';
   if (restoreFocus) cover.focus({preventScroll:true});

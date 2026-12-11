@@ -403,9 +403,9 @@ gtag('config', 'G-JYNCCFJQFB');
   .instagram-follow svg{width:17px;height:17px}
   .reels-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vw,22px);align-items:start}
   .reel-card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.24);border-radius:18px;padding:8px;background:rgba(255,255,255,.12);box-shadow:0 12px 30px rgba(42,43,25,.08)}
-  .reel-card .instagram-media{min-width:0!important;width:100%!important;margin:0 auto!important;border-radius:12px!important;overflow:hidden}
-  .reel-card .instagram-media iframe{max-width:100%!important}
-  @media(max-width:700px){.instagram-heading{grid-template-columns:1fr;gap:14px}.instagram-title-row h2{max-width:13ch}.instagram-heading>.instagram-intro{max-width:44ch}.reels-grid{grid-template-columns:1fr;gap:14px}.reel-card{padding:8px;border-radius:16px}.reel-card .instagram-media{max-width:540px!important}}
+  .reel-card blockquote.instagram-media{min-width:0!important;width:100%!important;margin:0 auto!important;border-radius:12px!important;overflow:hidden}
+  .reel-card .instagram-media iframe{border:0}
+  @media(max-width:700px){.instagram-heading{grid-template-columns:1fr;gap:14px}.instagram-title-row h2{max-width:13ch}.instagram-heading>.instagram-intro{max-width:44ch}.reels-grid{grid-template-columns:1fr;gap:14px}.reel-card{padding:8px;border-radius:16px}.reel-card blockquote.instagram-media{max-width:540px!important}}
   @media(prefers-reduced-motion:reduce){.instagram-follow{transition:none}}
   .module-photo{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:3/2;background:#fff;border-bottom:1px solid var(--line);}
   .terms-section{background:#40302F;color:#F7F2EC;padding:82px 0;}
@@ -654,14 +654,14 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
   @media(max-width:540px){#sistema .process-grid{grid-template-columns:1fr;}#sistema .process-step{border-right:0;border-bottom:1px solid var(--line);padding:24px 18px;}#sistema .process-step:last-child{border-bottom:0;}}
 
 
-  /* Instagram: keep native embed proportions, cap card width and reserve preview space. */
-  #instagram .reels-grid{justify-items:center;align-items:start;}
+  /* Instagram: retain the embed's native width; scale both axes together on narrow cards. */
+  #instagram .reels-grid{justify-items:center;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));}
   #instagram .reel-card{width:100%;max-width:380px;min-width:0;align-self:start;}
-  #instagram .reel-card>.instagram-media{display:block;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;}
-  #instagram .reel-card>iframe{display:block;width:100%!important;max-width:100%!important;min-width:0!important;border:0;}
+  #instagram .reel-card>blockquote.instagram-media{display:block;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;}
+  #instagram .reel-card iframe{display:block;border:0;transform-origin:top left;}
   #instagram .reel-preview-fallback{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;width:100%;aspect-ratio:4/5;background:#f5f3ed;color:#40302F;text-decoration:none;font-size:.9rem;text-align:center;padding:14px;}
   #instagram .reel-preview-fallback span{font-size:2rem;color:var(--rust);}
-  @media(max-width:700px){#instagram .reel-card{max-width:340px;}}
+  @media(max-width:700px){#instagram .reel-card{max-width:380px;}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap">
 <link rel="preconnect" href="https://www.instagram.com">
@@ -1012,6 +1012,27 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
   (function(){
     const section=document.getElementById('instagram');
     if(!section)return;
+    const cards=Array.from(section.querySelectorAll('.reel-card'));
+    function fit(card){
+      const frame=card.querySelector('iframe');
+      if(!frame)return;
+      const available=card.clientWidth-16;
+      const nativeWidth=Math.max(326,available);
+      const scale=Math.min(1,available/nativeWidth);
+      frame.style.setProperty('width',nativeWidth+'px','important');
+      frame.style.setProperty('min-width',nativeWidth+'px','important');
+      frame.style.setProperty('max-width','none','important');
+      frame.style.transform='scale('+scale+')';
+      frame.style.margin='0';
+      if(!frame.dataset.lnFitObserved && 'ResizeObserver' in window){frame.dataset.lnFitObserved='1';new ResizeObserver(()=>fit(card)).observe(frame);}
+      const height=frame.offsetHeight;
+      if(height)card.style.height=(height*scale+18)+'px';
+    }
+    cards.forEach(card=>{
+      new MutationObserver(()=>fit(card)).observe(card,{childList:true,subtree:true});
+      if('ResizeObserver' in window)new ResizeObserver(()=>fit(card)).observe(card);
+    });
+    section.addEventListener('load',event=>{if(event.target.tagName==='IFRAME')fit(event.target.closest('.reel-card'));},true);
     let loaded=false;
     function loadInstagramEmbeds(){
       if(loaded)return;loaded=true;

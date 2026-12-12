@@ -565,7 +565,7 @@ header .nav-links{position:absolute;top:100%;right:24px;display:flex;flex-direct
 header .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:.95rem;white-space:normal}
 header .nav-links a:last-child{border-bottom:0}
 html{scroll-padding-top:100px}
-@media(max-width:1000px){header nav{padding:10px 14px}.hero.hero-banner{padding-top:78px}header .nav-links{right:14px}.ln-menu-toggle{width:42px;height:42px}html{scroll-padding-top:80px}}
+@media(max-width:1000px){header nav{padding:10px 14px}.hero.hero-banner{padding-top:78px}header .nav-links{right:14px}.ln-menu-toggle{width:42px;height:42px}html{scroll-padding-top:92px}}
 
 /* Gorro navideño sobre la última O del logotipo, sin modificar el archivo original */
 header .brand{position:relative;overflow:visible}
@@ -573,11 +573,11 @@ header .brand .ln-logo-hat{position:absolute;width:19px;height:17px;left:calc(50
 @media(max-width:1000px){header .brand .ln-logo-hat{width:14px;height:12px;left:calc(50% + 39px);top:calc(50% - 16px)}}
 
 /* Logotipo ligeramente ampliado y gorrito apoyado sobre la última O */
-header .brand{width:282px;height:78px;flex:0 0 282px}
+header .brand{width:310px;height:90px;flex:0 0 310px}
 header .header-banner{width:282px;height:78px;flex-basis:282px}
 header .brand .ln-logo-hat{width:24px;height:21px;left:calc(50% + 58px);top:calc(50% - 22px)}
-.hero.hero-banner{padding-top:108px}
-@media(max-width:1000px){header .brand{width:204px;height:58px;flex-basis:204px}header .header-banner{width:204px;height:58px;flex-basis:204px}header .brand .ln-logo-hat{width:19px;height:17px;left:calc(50% + 40px);top:calc(50% - 17px)}.hero.hero-banner{padding-top:80px}}
+.hero.hero-banner{padding-top:120px}
+@media(max-width:1000px){header .brand{width:clamp(185px,63vw,225px);height:68px;flex-basis:auto}header .header-banner{width:204px;height:58px;flex-basis:204px}header .brand .ln-logo-hat{width:19px;height:17px;left:calc(50% + 40px);top:calc(50% - 17px)}.hero.hero-banner{padding-top:90px}}
 
 /* Gorro anclado a la última O: ala por encima de las letras y pompón hacia fuera */
 header .brand .ln-logo-hat{width:24px;height:21px;left:calc(50% + 60px);top:calc(50% - 36px);transform:rotate(12deg);transform-origin:50% 80%;pointer-events:none}
@@ -685,7 +685,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
   display:inline-flex;align-items:center;gap:.65rem;margin-top:22px;padding:12px 20px;
   border-radius:999px;background:#fbf6ef;color:#373a22;font-weight:800;transition:background .2s ease;
 }
-.ln-video-promo-cta::before{content:"";border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid currentColor}
+.ln-video-promo-cta .ln-reels-icon{display:block;width:1.15em;height:1.15em;flex:none}
 .ln-video-promo:hover .ln-video-promo-cta{background:#f0e6cb}
 .ln-video-promo-covers{display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:7px;align-items:center;min-width:0;padding:6px 2px}
 .ln-video-promo-covers img{
@@ -705,7 +705,6 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
   .ln-video-promo p{font-size:clamp(.75rem,2.85vw,1rem);margin-top:8px;line-height:1.35}
   .ln-video-promo-covers{gap:clamp(3px,1.2vw,7px)}
   .ln-video-promo-cta{margin-top:12px;padding:8px clamp(9px,2.7vw,16px);gap:6px;font-size:clamp(.76rem,3vw,.96rem);white-space:nowrap}
-  .ln-video-promo-cta::before{border-top-width:4px;border-bottom-width:4px;border-left-width:7px}
 }
 #ln-model-finish-panel[hidden],#ln-model-finish[hidden],#ln-model-finish-cover[hidden],#ln-model-image[hidden]{display:none}
 .ln-finish-stage{position:relative;aspect-ratio:9/16;width:min(100%,320px,36vh);margin:0 auto;overflow:hidden;border-radius:18px;background:#181815}
@@ -774,7 +773,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 
 <header>
   <nav>
-    <a class="brand" href="#" aria-label="Loro Negro — inicio"><svg class="ln-brand-composite" viewBox="0 0 707 353" role="img" aria-label="Loro Negro — módulos habitacionales" xmlns="http://www.w3.org/2000/svg"><image href="./assets/branding/BANNER.png-2-removebg-preview.png?v=20261014-logo2" x="0" y="0" width="707" height="353"/><g transform="translate(634 104) rotate(10 24 35)" stroke="#182027" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 32C10 20 16 5 27 5c8 0 12 9 15 16l-9 3-6-8-4 17Z" fill="#a65348"/><path d="M7 29Q19 26 32 30L33 36Q20 40 6 36Z" fill="#fffdf9"/><circle cx="41" cy="23" r="5" fill="#fffdf9"/></g></svg></a>
+    <a class="brand" href="#" aria-label="Loro Negro — inicio"><svg class="ln-brand-composite" viewBox="0 0 707 353" role="img" aria-label="Loro Negro — módulos habitacionales" xmlns="http://www.w3.org/2000/svg"><image href="./assets/branding/BANNER.png-2-removebg-preview.png?v=20261014-logo2" x="0" y="0" width="707" height="353"/><g transform="translate(634 104) rotate(10 24 35) translate(24 35) scale(1.48) translate(-24 -35)" stroke="#182027" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 32C10 20 16 5 27 5c8 0 12 9 15 16l-9 3-6-8-4 17Z" fill="#a65348"/><path d="M7 29Q19 26 32 30L33 36Q20 40 6 36Z" fill="#fffdf9"/><circle cx="41" cy="23" r="5" fill="#fffdf9"/></g></svg></a>
     <button class="ln-menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="ln-section-menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><div class="nav-links" id="ln-section-menu" aria-label="Secciones de Loro Negro" hidden><a href="#instagram">Reels</a><a href="#modulos">Explorar módulos</a><a href="#wood-frame">¿Qué es Wood Frame?</a><a href="#sistema">Entrega</a><a href="#nosotros">Quiénes somos</a><a href="#contacto">Contacto</a></div>
   </nav>
 </header>
@@ -842,7 +841,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
     <div>
       <h2 id="ln-video-promo-title">Así toman forma nuestros módulos</h2>
       <p>Proyectos, taller y montajes en video</p>
-      <span class="ln-video-promo-cta" id="ln-video-promo-cta">Ver videos</span>
+      <span class="ln-video-promo-cta" id="ln-video-promo-cta"><svg class="ln-reels-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 6.5 17.6 3a2 2 0 0 1 2.6 1.2l.9 2.7"/><rect x="5" y="7" width="18" height="18" rx="5"/><path d="m12 12 5 4-5 4z" fill="currentColor" stroke="none"/></svg>Reels</span>
     </div>
     <div class="ln-video-promo-covers" aria-hidden="true">
       <img src="./portada%20atardecer.webp" alt="" width="864" height="1536" loading="lazy">

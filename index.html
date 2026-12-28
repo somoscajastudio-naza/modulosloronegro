@@ -1658,5 +1658,24 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 }
 })();
 </script>
+<script>
+(()=>{
+ const brand=document.querySelector('header .brand');
+ const box=brand.querySelector('.ln-box-entry');
+ function replay(){
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   for(const animation of box.getAnimations()){
+     animation.currentTime=0;
+     animation.play();
+   }
+ }
+ brand.addEventListener('click',replay);
+ window.addEventListener('pageshow',event=>{if(event.persisted)replay()});
+ const logo=brand.querySelector('image');
+ logo.addEventListener('load',()=>{
+   if(box.getAnimations().some(a=>a.currentTime>400))replay();
+ },{once:true});
+})();
+</script>
 </body>
 </html>

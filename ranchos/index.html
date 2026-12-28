@@ -44,8 +44,11 @@ nav{padding:13px 0}.wordmark{display:block;flex:none;width:clamp(136px,18vw,184p
 const img=document.querySelector('.metal img'),canvas=document.querySelector('.metal canvas'),ctx=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 if(!ctx||motion.matches)return;
 const outlines=[[[51,69],[50,169],[71,169],[71,135],[79,134],[104,170],[127,170],[128,169],[104,134],[105,131],[118,122],[124,111],[125,93],[120,81],[113,74],[99,69]],[[171,69],[134,170],[154,170],[163,151],[201,151],[210,170],[229,170],[227,160],[193,69]],[[237,69],[236,169],[257,169],[257,117],[259,116],[296,170],[315,170],[316,70],[295,70],[295,125],[293,126],[253,69]],[[367,67],[347,73],[331,88],[323,109],[323,127],[326,139],[332,151],[341,161],[357,170],[372,172],[389,168],[397,163],[408,151],[393,137],[381,146],[375,148],[364,148],[354,143],[348,136],[344,127],[343,117],[345,107],[350,98],[361,90],[380,90],[392,98],[406,85],[406,83],[390,71]],[[416,69],[415,169],[435,170],[435,131],[437,129],[471,129],[473,131],[473,170],[493,170],[493,70],[473,70],[472,105],[437,105],[435,103],[435,69]],[[544,68],[526,74],[512,87],[504,104],[502,125],[509,148],[522,163],[535,170],[553,172],[569,167],[586,151],[594,131],[595,112],[587,89],[575,76],[563,70]]];
+let frameId;
 function light(){
  if(motion.matches||!img.naturalWidth)return;
+ cancelAnimationFrame(frameId);
+ canvas.hidden=false;
  const blank=document.createElement('canvas');blank.width=640;blank.height=237;
  const b=blank.getContext('2d');
  b.drawImage(img,0,0);b.globalCompositeOperation='destination-over';
@@ -53,11 +56,11 @@ function light(){
  b.drawImage(img,38,177,570,53,38,119,570,58);
  const letters=outlines.map(points=>{
   const path=new Path2D();let len=0;const steps=[];
-  points.push(points[0]);path.moveTo(...points[0]);
+  points=[...points,points[0]];path.moveTo(...points[0]);
   for(let j=1;j<points.length;j++){const [x,y]=points[j],[u,v]=points[j-1];let d=Math.hypot(x-u,y-v);steps.push({x,y,u,v,d,at:len});len+=d;path.lineTo(x,y)}
   path.closePath();return {path,len,steps};
  });
- ctx.translate(80,80);
+ ctx.setTransform(1,0,0,1,80,80);
  const sparks=[];let start,prev=0;
  function glow(x,y,r,color){
   const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'rgba(255,130,10,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)
@@ -98,10 +101,17 @@ function light(){
    ctx.strokeStyle='rgba(255,159,38,'+(1-age/p.life)+')';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.dx*.033,p.y-p.dy*.033);ctx.stroke();
    ctx.fillStyle='#ffedaf';ctx.fillRect(p.x-1,p.y-1,2,2)
   }
-  requestAnimationFrame(frame)
+  frameId=requestAnimationFrame(frame)
  }
- requestAnimationFrame(frame)
+ frameId=requestAnimationFrame(frame)
 }
+document.querySelector('.wordmark').addEventListener('click',event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ window.scrollTo(0,0);
+ light();
+});
+window.addEventListener('pageshow',event=>{if(event.persisted)light()});
 if(img.complete)light();else img.addEventListener('load',light,{once:true});
 })();
 </script></body></html>

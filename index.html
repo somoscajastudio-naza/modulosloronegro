@@ -786,16 +786,16 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 :where(a,button,summary):focus-visible{outline:2px solid currentColor;outline-offset:3px}
 </style>
 <style>
-@media (prefers-reduced-motion:no-preference){
-  .ln-arm{transform-origin:252px 80px;animation:ln-reach 2.5s .15s both}
+
+  header .playing .ln-arm{transform-origin:252px 80px;animation:ln-reach 2.5s .15s both}
   @keyframes ln-reach{
     0%{transform:none;animation-timing-function:cubic-bezier(.42,0,.28,1)}
     28%,43%{transform:rotate(-22deg);animation-timing-function:cubic-bezier(.45,0,.18,1)}
     54%,100%{transform:none}
   }
-  .ln-rig,.ln-box-entry,.ln-cable{animation:ln-hoist 2.5s .15s both}
-  .ln-cable{transform-origin:252px 80px;animation-name:ln-unwind}
-  .ln-box-entry{transform-origin:252px 116px;animation-name:ln-swing}
+  header .playing .ln-rig,header .playing .ln-box-entry,header .playing .ln-cable{animation:ln-hoist 2.5s .15s both}
+  header .playing .ln-cable{transform-origin:252px 80px;animation-name:ln-unwind}
+  header .playing .ln-box-entry{transform-origin:252px 116px;animation-name:ln-swing}
   @keyframes ln-hoist{
     0%{transform:translateY(0);animation-timing-function:cubic-bezier(.42,0,.28,1)}
     28%,33%{transform:translateY(84px);animation-timing-function:cubic-bezier(.45,0,.18,1)}
@@ -823,7 +823,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
     90%{transform:rotate(-1deg)}
     100%{transform:none}
   }
-}
+@media(prefers-reduced-motion:reduce){header .brand.playing svg .ln-arm,header .brand.playing svg .ln-rig,header .brand.playing svg .ln-cable,header .brand.playing svg .ln-box-entry{animation-duration:2.5s!important}}
 </style>
 </head>
 <body>
@@ -1688,21 +1688,42 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 </script>
 <script>
 (()=>{
- const brand=document.querySelector('header .brand');
- const box=brand.querySelector('.ln-box-entry');
- function replay(){
-   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-   for(const animation of brand.getAnimations({subtree:true})){
-     animation.currentTime=0;
-     animation.play();
-   }
+ const logo=document.querySelector('header .brand, header .wordmark');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let timer, visible=false, ready=false;
+ function play(manual=false){
+   clearTimeout(timer);
+   if(document.hidden || (!manual && reduced.matches)) return;
+   logo.classList.remove('playing');
+   void logo.offsetWidth;
+   logo.classList.add('playing');
  }
- brand.addEventListener('click',replay);
- window.addEventListener('pageshow',event=>{if(event.persisted)replay()});
- const logo=brand.querySelector('image');
- logo.addEventListener('load',()=>{
-   if(box.getAnimations().some(a=>a.currentTime>400))replay();
- },{once:true});
+ function schedule(){
+   clearTimeout(timer);
+   if(visible && ready && !document.hidden && !reduced.matches)
+     timer=setTimeout(()=>play(),250);
+ }
+ function check(){
+   const rect=logo.getBoundingClientRect();
+   visible=rect.bottom>0 && rect.top<innerHeight;
+   schedule();
+ }
+ if('IntersectionObserver' in window){
+   new IntersectionObserver(([entry])=>{
+     const shown=entry.intersectionRatio>=.6;
+     if(visible!==shown){visible=shown;schedule()}
+   },{threshold:.6}).observe(logo);
+ }
+ document.addEventListener('visibilitychange',check);
+ window.addEventListener('pageshow',event=>{if(event.persisted)check()});
+ logo.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   
+   play(true);
+ });
+ const source=new Image();
+ source.onload=()=>{ready=true;check()};
+ source.src=logo.querySelector('image').getAttribute('href');
 })();
 </script>
 </body>

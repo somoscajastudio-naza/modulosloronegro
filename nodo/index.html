@@ -229,9 +229,9 @@ gtag('config', 'G-JYNCCFJQFB');
 .nodo-type{position:relative;font-size:1.2em}
 .nodo-d{transform-origin:0 55%}
 .nodo-o{transform-origin:50% 65%}
-@media(prefers-reduced-motion:no-preference){
- .nodo-o{animation:nodo-roll 1.85s .35s both}
- .nodo-d{animation:nodo-impact 1.85s .35s both}
+
+ header .playing .nodo-o{animation:nodo-roll 1.85s .35s both}
+ header .playing .nodo-d{animation:nodo-impact 1.85s .35s both}
  @keyframes nodo-roll{
   0%{opacity:0;transform:translateX(2em) rotate(320deg);animation-timing-function:linear}
   8%{opacity:1;transform:translateX(1.65em) rotate(260deg);animation-timing-function:cubic-bezier(.42,0,.86,.56)}
@@ -250,7 +250,6 @@ gtag('config', 'G-JYNCCFJQFB');
   75%{transform:scale(.95,1.025)}
   100%{transform:none}
  }
-}
 </style>
 <style>
 #renders{scroll-margin-top:36px}
@@ -809,18 +808,44 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 })();
 </script>
 <script>
-const nodoLogo = document.querySelector('header .wordmark');
-function replayLogo(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  for(const animation of nodoLogo.getAnimations({subtree:true})){
-    animation.currentTime = 0;
-    animation.play();
-  }
-}
-nodoLogo.addEventListener('click',replayLogo);
-nodoLogo.addEventListener('pointerenter',event=>{
-  if(event.pointerType==='mouse' && !nodoLogo.getAnimations({subtree:true}).some(a=>a.playState==='running')) replayLogo();
-});
-window.addEventListener('pageshow',event=>{if(event.persisted) replayLogo()});
+(()=>{
+ const logo=document.querySelector('header .brand, header .wordmark');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let timer, visible=false, ready=false;
+ function play(manual=false){
+   clearTimeout(timer);
+   if(document.hidden || (!manual && reduced.matches)) return;
+   logo.classList.remove('playing');
+   void logo.offsetWidth;
+   logo.classList.add('playing');
+ }
+ function schedule(){
+   clearTimeout(timer);
+   if(visible && ready && !document.hidden && !reduced.matches)
+     timer=setTimeout(()=>play(),250);
+ }
+ function check(){
+   const rect=logo.getBoundingClientRect();
+   visible=rect.bottom>0 && rect.top<innerHeight;
+   schedule();
+ }
+ if('IntersectionObserver' in window){
+   new IntersectionObserver(([entry])=>{
+     const shown=entry.intersectionRatio>=.6;
+     if(visible!==shown){visible=shown;schedule()}
+   },{threshold:.6}).observe(logo);
+ }
+ document.addEventListener('visibilitychange',check);
+ window.addEventListener('pageshow',event=>{if(event.persisted)check()});
+ logo.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   
+   play(true);
+ });
+ Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,1200))]).then(()=>{ready=true;check()});
+ logo.addEventListener('pointerenter',event=>{
+   if(event.pointerType==='mouse' && ready && !logo.getAnimations?.({subtree:true})?.some(a=>a.playState==='running'))play();
+ });
+})();
 </script>
 </body></html>

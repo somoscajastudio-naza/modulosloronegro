@@ -14,7 +14,7 @@
 <style>
 :root{--paper:#f5f3ed;--rust:#98583b;--ink:#49392d;--muted:#756c62}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;min-height:100svh}a{color:inherit;text-decoration:none}header{border-bottom:1px solid #49392d29}nav{max-width:1320px;width:calc(100% - 64px);margin:auto;min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}.wordmark{display:inline-block;color:var(--rust);font:800 29px/1 'Manrope',Arial,sans-serif;letter-spacing:-.06em;white-space:nowrap}.wordmark small{display:block;font:500 9px/1 'DM Sans',Arial,sans-serif;letter-spacing:.23em;margin-top:7px}.back{font-size:13px;border-bottom:1px solid currentColor;padding-bottom:4px}.wrap{width:min(1050px,calc(100% - 64px));margin:auto}main{min-height:calc(100svh - 89px);display:grid;align-items:center;padding:80px 0}.hero-mark{font:800 clamp(56px,14vw,184px)/.95 'Manrope',Arial,sans-serif;letter-spacing:-.06em;color:var(--rust);margin:0}.hero-mark small{display:block;font:500 clamp(10px,1.6vw,19px)/1.2 'DM Sans',Arial,sans-serif;letter-spacing:.23em;margin-top:20px}.intro{margin:42px 0 0;max-width:620px;font-size:clamp(18px,2.5vw,25px);line-height:1.6;color:var(--muted)}@media(max-width:600px){nav,.wrap{width:calc(100% - 40px)}nav{min-height:76px;gap:14px}.wordmark{font-size:25px}.wordmark small{font-size:7px}.back{font-size:11px;text-align:right}main{min-height:calc(100svh - 77px);padding:65px 0}.hero-mark small{margin-top:12px}.intro{margin-top:30px}}
 nav{padding:13px 0}.wordmark{display:block;flex:none;width:clamp(136px,18vw,184px);text-align:center}.wordmark img{display:block;width:100%;height:auto}.wordmark small{font-size:clamp(9px,1vw,11px);margin-top:5px;letter-spacing:.22em}.wordmark:focus-visible{outline:2px solid var(--rust);outline-offset:4px}body{display:flex;flex-direction:column}main{flex:1;min-height:0}
-.metal{position:relative;display:block}.metal canvas{position:absolute;left:-12.5%;top:-33.755%;width:125%;height:167.51%;pointer-events:none}.metal img{visibility:visible}@media(prefers-reduced-motion:reduce){.metal canvas{display:none}}</style>
+.metal{position:relative;display:block}.metal canvas{position:absolute;left:-12.5%;top:-33.755%;width:125%;height:167.51%;pointer-events:none}.metal img{visibility:visible}</style>
 <style>
 .ln-interiors{display:block;background:#383b25;color:#fbf6ef;text-decoration:none}
 .ln-interiors .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:clamp(24px,3vw,42px)}
@@ -33,7 +33,7 @@ nav{padding:13px 0}.wordmark{display:block;flex:none;width:clamp(136px,18vw,184p
 </style>
 </head>
 <body>
-<header><nav><a href="/ranchos/" class="wordmark" aria-label="Rancho por Loro Negro"><span class="metal"><img src="placa-rancho.webp" width="640" height="237" alt="RANCHO"><canvas aria-hidden="true" width="800" height="397"></canvas></span><small>POR LORO NEGRO</small></a><a class="back" href="/">Volver a Loro Negro</a></nav></header>
+<header><nav><a href="/ranchos/" class="wordmark" aria-label="Rancho por Loro Negro"><span class="metal"><img src="placa-rancho.webp" width="640" height="237" alt="RANCHO"><canvas hidden aria-hidden="true" width="800" height="397"></canvas></span><small>POR LORO NEGRO</small></a><a class="back" href="/">Volver a Loro Negro</a></nav></header>
 <main><div class="wrap"><h1 class="hero-mark">RANCHO<small>POR LORO NEGRO</small></h1><p class="intro">Construimos espacios nuevos con materiales que tienen historia. Wood Frame, aberturas restauradas y una identidad propia.</p></div>  <a class="ln-interiors" href="/#instagram"><div class="wrap"><h2>Descubrí los interiores de Loro Negro</h2><span><svg class="ln-reels-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 6.5 17.6 3a2 2 0 0 1 2.6 1.2l.9 2.7"/><rect x="5" y="7" width="18" height="18" rx="5"/><path d="m12 12 5 4-5 4z" fill="currentColor" stroke="none"/></svg>Ver Reels</span></div></a>
 </main>
 
@@ -42,11 +42,11 @@ nav{padding:13px 0}.wordmark{display:block;flex:none;width:clamp(136px,18vw,184p
 <script>
 (()=>{
 const img=document.querySelector('.metal img'),canvas=document.querySelector('.metal canvas'),ctx=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)');
-if(!ctx||motion.matches)return;
+if(!ctx)return;
 const outlines=[[[51,69],[50,169],[71,169],[71,135],[79,134],[104,170],[127,170],[128,169],[104,134],[105,131],[118,122],[124,111],[125,93],[120,81],[113,74],[99,69]],[[171,69],[134,170],[154,170],[163,151],[201,151],[210,170],[229,170],[227,160],[193,69]],[[237,69],[236,169],[257,169],[257,117],[259,116],[296,170],[315,170],[316,70],[295,70],[295,125],[293,126],[253,69]],[[367,67],[347,73],[331,88],[323,109],[323,127],[326,139],[332,151],[341,161],[357,170],[372,172],[389,168],[397,163],[408,151],[393,137],[381,146],[375,148],[364,148],[354,143],[348,136],[344,127],[343,117],[345,107],[350,98],[361,90],[380,90],[392,98],[406,85],[406,83],[390,71]],[[416,69],[415,169],[435,170],[435,131],[437,129],[471,129],[473,131],[473,170],[493,170],[493,70],[473,70],[472,105],[437,105],[435,103],[435,69]],[[544,68],[526,74],[512,87],[504,104],[502,125],[509,148],[522,163],[535,170],[553,172],[569,167],[586,151],[594,131],[595,112],[587,89],[575,76],[563,70]]];
 let frameId;
-function light(){
- if(motion.matches||!img.naturalWidth)return;
+function light(manual){
+ if(!img.naturalWidth)return;
  cancelAnimationFrame(frameId);
  canvas.hidden=false;
  const blank=document.createElement('canvas');blank.width=640;blank.height=237;
@@ -69,7 +69,7 @@ function light(){
   if(start===undefined)start=now;
   const t=(now-start)/1000, dt=Math.min(.045,t-prev);prev=t;
   ctx.clearRect(-80,-80,800,397);
-  if(motion.matches||t>3.45){canvas.hidden=true;return}
+  if((motion.matches&&!manual)||t>3.45){canvas.hidden=true;return}
   ctx.globalCompositeOperation='source-over';ctx.drawImage(blank,0,0);
   let tip;
   letters.forEach(({path,len,steps},i)=>{
@@ -105,13 +105,39 @@ function light(){
  }
  frameId=requestAnimationFrame(frame)
 }
-document.querySelector('.wordmark').addEventListener('click',event=>{
- if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
- event.preventDefault();
- window.scrollTo(0,0);
- light();
-});
-window.addEventListener('pageshow',event=>{if(event.persisted)light()});
-if(img.complete)light();else img.addEventListener('load',light,{once:true});
+
+ const logo=document.querySelector('header .brand, header .wordmark');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let timer, visible=false, ready=false;
+ function play(manual=false){
+   clearTimeout(timer);
+   if(document.hidden || (!manual && reduced.matches)) return;
+   light(manual);
+ }
+ function schedule(){
+   clearTimeout(timer);
+   if(visible && ready && !document.hidden && !reduced.matches)
+     timer=setTimeout(()=>play(),250);
+ }
+ function check(){
+   const rect=logo.getBoundingClientRect();
+   visible=rect.bottom>0 && rect.top<innerHeight;
+   schedule();
+ }
+ if('IntersectionObserver' in window){
+   new IntersectionObserver(([entry])=>{
+     const shown=entry.intersectionRatio>=.6;
+     if(visible!==shown){visible=shown;schedule()}
+   },{threshold:.6}).observe(logo);
+ }
+ document.addEventListener('visibilitychange',check);
+ window.addEventListener('pageshow',event=>{if(event.persisted)check()});
+ logo.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();window.scrollTo(0,0);
+   play(true);
+ });
+ function loaded(){ready=true;check()}
+ if(img.complete)loaded();else img.addEventListener('load',loaded,{once:true});
 })();
 </script></body></html>

@@ -15,10 +15,22 @@
 :root{--paper:#f5f3ed;--rust:#98583b;--ink:#49392d;--muted:#756c62}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;min-height:100svh}a{color:inherit;text-decoration:none}header{border-bottom:1px solid #49392d29}nav{max-width:1320px;width:calc(100% - 64px);margin:auto;min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}.wordmark{display:inline-block;color:var(--rust);font:800 29px/1 'Manrope',Arial,sans-serif;letter-spacing:-.06em;white-space:nowrap}.wordmark small{display:block;font:500 9px/1 'DM Sans',Arial,sans-serif;letter-spacing:.23em;margin-top:7px}.back{font-size:13px;border-bottom:1px solid currentColor;padding-bottom:4px}.wrap{width:min(1050px,calc(100% - 64px));margin:auto}main{min-height:calc(100svh - 89px);display:grid;align-items:center;padding:80px 0}.hero-mark{font:800 clamp(56px,14vw,184px)/.95 'Manrope',Arial,sans-serif;letter-spacing:-.06em;color:var(--rust);margin:0}.hero-mark small{display:block;font:500 clamp(10px,1.6vw,19px)/1.2 'DM Sans',Arial,sans-serif;letter-spacing:.23em;margin-top:20px}.intro{margin:42px 0 0;max-width:620px;font-size:clamp(18px,2.5vw,25px);line-height:1.6;color:var(--muted)}@media(max-width:600px){nav,.wrap{width:calc(100% - 40px)}nav{min-height:76px;gap:14px}.wordmark{font-size:25px}.wordmark small{font-size:7px}.back{font-size:11px;text-align:right}main{min-height:calc(100svh - 77px);padding:65px 0}.hero-mark small{margin-top:12px}.intro{margin-top:30px}}
 nav{padding:13px 0}.wordmark{display:block;flex:none;width:clamp(136px,18vw,184px);text-align:center}.wordmark img{display:block;width:100%;height:auto}.wordmark small{font-size:clamp(9px,1vw,11px);margin-top:5px;letter-spacing:.22em}.wordmark:focus-visible{outline:2px solid var(--rust);outline-offset:4px}body{display:flex;flex-direction:column}main{flex:1;min-height:0}
 .metal{position:relative;display:block}.metal canvas{position:absolute;left:-12.5%;top:-33.755%;width:125%;height:167.51%;pointer-events:none}.metal img{visibility:visible}@media(prefers-reduced-motion:reduce){.metal canvas{display:none}}</style>
+<style>
+.ln-interiors{display:block;background:#383b25;color:#fbf6ef;text-decoration:none}
+.ln-interiors .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:clamp(24px,3vw,42px)}
+.ln-interiors h2{color:inherit;font-size:clamp(1.45rem,2.55vw,2.35rem);line-height:1.15;text-wrap:balance}
+.ln-interiors span{display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;border-radius:99px;padding:13px 23px;background:#fbf6ef;color:#383b25;font-weight:700;min-height:46px}
+.ln-interiors svg{width:22px;height:22px}
+.ln-interiors:hover span,.ln-interiors:focus-visible span{background:#f0e6cb}
+.ln-interiors:focus-visible{outline:3px solid #fbf6ef;outline-offset:-6px}
+@media(max-width:700px){.ln-interiors .wrap{flex-direction:column;text-align:center;gap:16px}.ln-interiors h2{max-width:25ch}.ln-interiors span{padding:10px 20px}}
+.ln-interiors h2{margin:0}
+</style>
 </head>
 <body>
 <header><nav><a href="/ranchos/" class="wordmark" aria-label="Rancho por Loro Negro"><span class="metal"><img src="placa-rancho.webp" width="640" height="237" alt="RANCHO"><canvas aria-hidden="true" width="800" height="397"></canvas></span><small>POR LORO NEGRO</small></a><a class="back" href="/">Volver a Loro Negro</a></nav></header>
-<main><div class="wrap"><h1 class="hero-mark">RANCHO<small>POR LORO NEGRO</small></h1><p class="intro">Construimos espacios nuevos con materiales que tienen historia. Wood Frame, aberturas restauradas y una identidad propia.</p></div></main>
+<main><div class="wrap"><h1 class="hero-mark">RANCHO<small>POR LORO NEGRO</small></h1><p class="intro">Construimos espacios nuevos con materiales que tienen historia. Wood Frame, aberturas restauradas y una identidad propia.</p></div>  <a class="ln-interiors" href="/#instagram"><div class="wrap"><h2>Descubrí los interiores de Loro Negro</h2><span><svg class="ln-reels-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 6.5 17.6 3a2 2 0 0 1 2.6 1.2l.9 2.7"/><rect x="5" y="7" width="18" height="18" rx="5"/><path d="m12 12 5 4-5 4z" fill="currentColor" stroke="none"/></svg>Ver Reels</span></div></a>
+</main>
 
 
 <!-- weld -->

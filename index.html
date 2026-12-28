@@ -548,18 +548,33 @@ nav{gap:24px}.nav-links{display:flex;align-items:center;justify-content:flex-end
 .nodo-launch-cta{border-radius:0;justify-content:center;min-width:clamp(190px,28vw,340px);padding:clamp(14px,2.2vw,30px) 22px;font-size:clamp(.9rem,1.4vw,1.15rem);margin-top:clamp(20px,3vw,40px)}
 @media(max-width:700px){.hero-banner .nodo-launch>img{height:clamp(510px,125vw,650px);object-position:58% center}.nodo-launch::after{background:linear-gradient(0deg,rgba(15,19,14,.72),rgba(15,19,14,.27) 72%,rgba(15,19,14,.08))}.nodo-launch-content{left:18px;right:18px;top:auto;bottom:30px;width:auto;transform:none}.hero-banner .nodo-launch-content h1{font-size:clamp(3rem,12vw,5rem)}.nodo-launch-rule{margin:18px 0 14px}.nodo-launch-description{font-size:1rem}.nodo-launch-cta{margin-top:20px;padding:14px 22px}}
 
-/* Menú hamburguesa en escritorio y celular */
-header nav{position:relative;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px}
-.ln-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;padding:8px;background:transparent;border:0;border-radius:50%;color:var(--cream);cursor:pointer;flex-shrink:0;transition:background .2s ease}
-.ln-menu-toggle:hover,.ln-menu-toggle:focus-visible,.ln-menu-toggle[aria-expanded="true"]{background:rgba(128,128,128,.17)}
-header .nav-links[hidden]{display:none!important}
-header .nav-links{position:absolute;top:100%;right:24px;display:flex;flex-direction:column;align-items:stretch;gap:0;width:min(310px,calc(100vw - 32px));padding:8px 18px;background:var(--charcoal);color:var(--cream);border:1px solid var(--line);box-shadow:0 12px 30px #0003;z-index:100;overflow:auto;max-height:70vh}
-header .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:.95rem;white-space:normal}
-header .nav-links a:last-child{border-bottom:0}
-html{scroll-padding-top:165px}
-@media(max-width:1000px){header nav{padding:10px 14px}.hero.hero-banner{padding-top:78px}header .nav-links{right:14px}.ln-menu-toggle{width:42px;height:42px}html{scroll-padding-top:126px}}
-
-
+header nav{position:relative;flex-wrap:nowrap;justify-content:space-between}
+.ln-nav{display:flex;align-items:center;gap:clamp(16px,2vw,32px);font-size:15px;font-weight:600}
+.ln-nav a,.ln-nav summary{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;cursor:pointer;list-style:none}
+.ln-nav summary::-webkit-details-marker{display:none}
+.ln-nav summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:translateY(-2px) rotate(45deg);margin-left:9px}
+.ln-nav details[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.ln-nav details{position:relative}
+.ln-nav details div{box-sizing:border-box;position:absolute;top:100%;left:-16px;width:265px;padding:8px 16px;background:#fffdf9;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #191b111c;max-height:60dvh;overflow:auto}
+.ln-nav a:hover,.ln-nav summary:hover{text-decoration:underline;text-underline-offset:5px}
+.ln-nav :focus-visible{outline:2px solid #575e35;outline-offset:2px}
+.ln-nav .compact{display:none}
+html{scroll-padding-top:175px}
+@media(max-width:1000px){
+ header nav{padding:10px 14px;gap:10px}
+ .hero.hero-banner{padding-top:78px}
+ .ln-nav .wide{display:none}
+ .ln-nav .compact{display:flex}
+ .ln-nav details{position:static}
+ .ln-nav details div{left:auto;right:12px;width:min(310px,calc(100vw - 24px));max-height:calc(100dvh - 145px)}
+ html{scroll-padding-top:130px}
+}
+@media(max-width:700px){
+ header nav .brand{width:clamp(94px,33vw,190px);height:68px;flex:1 1 auto;max-width:190px}
+ .ln-nav{font-size:14px;gap:14px}
+ html{scroll-padding-top:96px}
+}
+@media(max-width:420px){.ln-nav>.contact-link{display:none}}
 header .brand{position:relative;overflow:visible}
 
 
@@ -741,7 +756,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 .ln-ir-share-status{margin:7px auto 0;max-width:446px;color:#fff;font-size:.85rem;overflow-wrap:anywhere}
 .ln-ir-share-status:empty{display:none}
 @media(prefers-reduced-motion: no-preference){
-  header #ln-section-menu:not([hidden]){animation:ln-menu-slide 230ms ease-out both}
+  .ln-nav details[open] div{animation:ln-menu-slide 230ms ease-out both}
 }
 @keyframes ln-menu-slide{from{transform:translateY(-9px);opacity:0}to{transform:translateY(0);opacity:1}}
 #instagram .ln-reel-feature{display:grid;grid-template-columns:minmax(0,260px) minmax(0,446px);justify-content:center;align-items:center;gap:clamp(34px,7vw,100px)}
@@ -775,7 +790,23 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 <header>
   <nav>
     <a class="brand" href="#" aria-label="Loro Negro — inicio"><svg class="ln-brand-composite" viewBox="0 0 707 353" role="img" aria-label="Loro Negro — módulos habitacionales" xmlns="http://www.w3.org/2000/svg"><image href="./assets/branding/BANNER.png-2-removebg-preview.png?v=20261014-logo2" x="0" y="0" width="707" height="353"/></svg></a>
-    <button class="ln-menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="ln-section-menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><div class="nav-links" id="ln-section-menu" aria-label="Secciones de Loro Negro" hidden><a href="#instagram">Reels</a><a href="#modulos">Explorar módulos</a><a href="#wood-frame">¿Qué es Wood Frame?</a><a href="#sistema">Entrega</a><a href="#nosotros">Quiénes somos</a><a href="#contacto">Contacto</a></div>
+    <div class="ln-nav">
+      <details><summary>Módulos</summary><div>
+        <a href="#modulos">Módulos estándar</a>
+        <a href="/nodo/index.html">NODO</a>
+        <a href="#proyectos">Finales de obra y terminaciones</a>
+      </div></details>
+      <details><summary>Info</summary><div>
+        <a class="compact" href="#condiciones">Condiciones de contratación</a>
+        <a href="#wood-frame">¿Qué es Wood Frame?</a>
+        <a href="#sistema">Entrega</a>
+        <a href="#nosotros">Quiénes somos</a>
+        <a href="#contacto">Contacto</a>
+      </div></details>
+      <a class="wide" href="#condiciones">Condiciones de contratación</a>
+      <a href="#instagram">Reels</a>
+      <a class="contact-link" href="#contacto">Contacto</a>
+    </div>
   </nav>
 </header>
 
@@ -846,7 +877,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
       <span class="ln-video-promo-cta" id="ln-video-promo-cta"><svg class="ln-reels-icon" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 6.5 17.6 3a2 2 0 0 1 2.6 1.2l.9 2.7"/><rect x="5" y="7" width="18" height="18" rx="5"/><path d="m12 12 5 4-5 4z" fill="currentColor" stroke="none"/></svg>Reels</span>
     </div>
     <div class="ln-video-promo-covers" aria-hidden="true">
-      <img src="./portada%20atardecer.webp" alt="" width="864" height="1536" loading="lazy">
+      <img src="./portada%20la-calera.webp" alt="" width="864" height="1536" loading="lazy">
       <img src="./portada%20refugio-serrano.webp" alt="" width="864" height="1536" loading="lazy">
       <img src="./portada%20montaje.webp" alt="" width="864" height="1536" loading="lazy">
     </div>
@@ -856,24 +887,17 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow-plain">Proyectos realizados</p>
-        <h2>Módulos personalizados</h2>
-        <p>Una selección de nuestros trabajos personalizados para que puedas inspirarte</p>
+        <h2>Finales de obra y terminaciones</h2>
+        <p>La Calera · Revestimientos y detalles del baño</p>
       </div>
       <div class="gallery-controls" aria-label="Controles de la galería">
         <button class="gallery-scroll-btn gallery-scroll-prev" type="button" aria-label="Desplazar fotografías hacia la izquierda" title="Fotos anteriores"><span aria-hidden="true">←</span></button>
         <button class="gallery-scroll-btn gallery-scroll-next" type="button" aria-label="Desplazar fotografías hacia la derecha" title="Fotos siguientes"><span aria-hidden="true">→</span></button>
       </div>
-      <div class="gallery-grid" aria-label="Galería de fachadas y proyectos exteriores">
-        <button class="gallery-item" type="button" data-gallery-index="0" aria-label="Ampliar fotografía: Módulo habitacional exterior, proyecto realizado"><img src="./assets/galeria/WhatsApp%20Image%202026-10-14%20at%205.04.50%20PM-2.jpeg" alt="Módulo habitacional exterior, proyecto realizado" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-gallery-index="1" aria-label="Ampliar fotografía: Exterior de un módulo Loro Negro"><img src="./assets/galeria/WhatsApp%20Image%202026-10-14%20at%205.04.50%20PM.jpeg" alt="Exterior de un módulo Loro Negro" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-gallery-index="2" aria-label="Ampliar fotografía: Vista exterior de módulo habitacional"><img src="./assets/galeria/WhatsApp%20Image%202026-10-14%20at%205.04.50%20PM-3.jpeg" alt="Vista exterior de módulo habitacional" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-gallery-index="3" aria-label="Ampliar fotografía: Casa de 30 m², vista exterior"><img src="./assets/modelos/casa%2030mts.jpeg" alt="Casa de 30 m², vista exterior" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-gallery-index="4" aria-label="Ampliar fotografía: Interior del módulo"><img src="./assets/galeria/WhatsApp%20Image%202026-10-14%20at%203.40.31%20PM.jpeg" alt="Interior del módulo" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-gallery-index="5" aria-label="Ampliar fotografía: Vista interior"><img src="./assets/galeria/WhatsApp%20Image%202026-10-14%20at%203.40.34%20PM.jpeg" alt="Vista interior" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-gallery-index="6" aria-label="Ampliar fotografía: Detalle interior"><img src="./assets/galeria/WhatsApp%20Image%202026-10-14%20at%203.40.55%20PM.jpeg" alt="Detalle interior" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-gallery-index="7" aria-label="Ampliar fotografía: Interior y terminaciones"><img src="./assets/galeria/WhatsApp%20Image%202026-10-14%20at%204.06.46%20PM.jpeg" alt="Interior y terminaciones" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-gallery-index="8" aria-label="Ampliar fotografía: Interior del módulo habitacional"><img src="./assets/galeria/WhatsApp%20Image%202026-10-14%20at%204.12.52%20PM.jpeg" alt="Interior del módulo habitacional" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-gallery-index="9" aria-label="Ampliar fotografía: Vista interior adicional"><img src="./assets/galeria/WhatsApp%20Image%202026-10-14%20at%204.12.52%20PM-2.jpeg" alt="Vista interior adicional" loading="lazy" decoding="async"></button>
+      <div class="gallery-grid" aria-label="Terminaciones de baño en La Calera">
+        <button class="gallery-item" type="button" data-gallery-index="0" aria-label="Ampliar fotografía de La Calera, Vanitory de madera y bacha blanca"><img src="./calera-bano-3.webp" alt="Vanitory de madera y bacha blanca" loading="lazy"></button>
+        <button class="gallery-item" type="button" data-gallery-index="1" aria-label="Ampliar fotografía de La Calera, Ducha y revestimientos del baño"><img src="./calera-bano-2.webp" alt="Ducha y revestimientos del baño" loading="lazy"></button>
+        <button class="gallery-item" type="button" data-gallery-index="2" aria-label="Ampliar fotografía de La Calera, Ventana y cielorraso de madera"><img src="./calera-bano-4.webp" alt="Ventana y cielorraso de madera" loading="lazy"></button>
       </div>
     </div>
   </section>
@@ -969,8 +993,8 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
       <div id="ln-inline-reels" aria-label="Reels de Loro Negro">
         <div class="ln-ir-main">
           <div class="ln-ir-stage" data-ir-stage>
-            <button class="ln-ir-cover" type="button" aria-label="Reproducir: Cómo cambia un deck al caer el sol">
-              <img src="./portada%20atardecer.webp" alt="" width="864" height="1536" loading="lazy">
+            <button class="ln-ir-cover" type="button" aria-label="Reproducir: La Calera · Final de obra">
+              <img src="./portada%20la-calera.webp" alt="" width="864" height="1536" loading="lazy">
               <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg> Reproducir</span>
             </button>
             <video playsinline preload="none" hidden></video>
@@ -985,15 +1009,15 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
           <div class="ln-ir-controls" aria-label="Navegación de Reels">
             <button type="button" data-ir-prev aria-label="Reel anterior">↑</button>
             <button type="button" data-ir-next aria-label="Siguiente Reel">↓</button>
-            <span data-ir-count aria-live="polite">1 / 16</span>
+            <span data-ir-count aria-live="polite">1 / 17</span>
             <button type="button" data-ir-share aria-label="Compartir Reel" title="Compartir Reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2m0 0L8 6m4-4 4 4M12 2v12M6 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1"/></svg></button>
             <a class="ln-ir-whatsapp" href="https://wa.me/5493548611303?text=Hola%2C%20vi%20los%20Reels%20de%20Loro%20Negro%20y%20quiero%20consultar%20por%20un%20m%C3%B3dulo" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp" title="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8.8 8.8 0 0 0-7.6 13.2L3 21l4.9-1.3A8.8 8.8 0 1 0 12 3Z"/><path d="M9 8.2c-.7-.4-1.2.3-1.2 1.1 0 2.6 3.2 5.8 5.9 6.3.9.2 2-.5 2-1.3 0-.3-.4-.5-.8-.7l-1.5-.7-.8 1c-1.5-.6-2.5-1.6-3.1-3.1l.6-.7-.6-1.5c-.1-.2-.3-.4-.5-.4Z" fill="currentColor" stroke="none"/></svg></a>
           </div>
         </div>
         <div class="ln-ir-foot">
           <a class="ln-ir-profile" href="https://www.instagram.com/loronegro.lc/" target="_blank" rel="noopener" aria-label="Abrir el perfil de Loro Negro en Instagram"><img src="data:image/webp;base64,UklGRn4JAABXRUJQVlA4IHIJAABwLgCdASqAAIAAPkUgjESioiETTO0EKAREsqI7kMbjswAO/flX+q+hXsB9oG8Kear0AP2Q3w7/HdRbvJ37iftH7GGaX9df9z/Gnzd8Mnfv18/nf/h9xD9075nO/+q9Dv5F9d/vP9T/ZL8xvhn+q+Bvpp/ID3D/41/Y/51+xn5ecavXv0AvSz5n/gPzc/unot/sHoP8wHuAfyb+h/4r8veZFoAfzn+vf9j+2+6z/J/8r/M+db86/v3/P/wnwDfyj+l/7r++/u5/lP//9Xnsb/dD2fP3EKXgWpSJenq+xv0tSQ3PhqbeezD15Oh3cTWtBkm3ymoPq4cGcrdy89tcNQjaClrnsCX1Z6oUERouRVKCH8o3etvnMvnSXCEioAL1enyYVoBFtPeTeNCkB//gUeCLWb1YL3D5Q7l6qXHefAt5dqmucirs7MjlnnZHSa1fHOSm/MEiQcsnqDUD6WYfw+ESOzQwWUuszFY3DCLi7/YD0Gh1XIttrfgl6e+QgAD+/k3gAAIJmh3hy1xuL+Phrsap3bsYhyQL2n3oNcP4WIhExmZOGk2thlP5PP2YHXDlifnvSaoKj1/D+VWc26nuyPfzVkd2NkAkoJbL+/m+w8hCZXT5txZ6mF8E1l/g5aYlGzq9FmoVaFkTdWYlbxnw/g730aIWeW1Ch/ua7tASbZljadvmzcmk3Eg9zeS39clBXwpzCPetZKcP08CH708w3U48oPYV0E5OATADX3bUCK4vCXv3PA1c/egs9rZaXWT7tI07mSV8IKH6BYfZ9b40O3W71v5IriRW0lRfFDT+Gj46pIZD/CtN3/izc9YbvTddn8bM/t/qtjq1nXPG+LcV5H9armFlbpDxMFJyOSD24Hzfs6mYW0LvxzWuGo5b813j3C4nXii2t+NRUrmBBn8FMXxPKKg284aj8C/iJydLcUxIv96r/CTKMLb1iy/HXtWpAYgv059AGtWYfpwmyEMmqQWVpCJ/daygeaoM/cTNDWA9S9vKnt6oXHShSPnXwcs4r52qVxRPcONDb2wSmb/cJb3mMkLuyoL3ULo6gKqV+8ZZdnLE0bP53Pq/xkp/Awb+yVRqWBKdNctqPCYAXocE6pSYgwaweqlcdq0aE4LMucJGWWNMJJQX3x1CFMty+mNnQ5G2g9WV+VWyQR0pqd9V1UfTo/xc3vLoHTrMj++QIaQaKMD60XByGP8j3rGDKhXKOsrxXBhFCQaIKfMQwGMrir9qdDjm2Cx7N1axU4fnDaAmPi5jpUG8QOncdrNlvqSX/+keeDHxARP/8NJoo4rErw/nccPMv+3xe8d3E+CfhrT8U8HgY0LEKmUXIv/8QXhggIi4fxlynVIOKBXquAsnP9AmU1bHxvZsKmvyuMgTEFAXj3B/0e66VfJLWKjn1c2f8dv69GGwr7j5b7/a1vxxr3ferlWhsP+eI36bz+01yXhsSIBp3t/9SB/SKI1DqWwShHCtIabUQXwkB8oC66OnEKCqwYJ3WGFKUOAWljlFkG96noET7lgHB5Es9RzhanP+CcY1wktcw3vSKY0+13dFK9X/K1i4ET347hnbVLyR1Xlqe/8bDwK2kvgroU4X1Yt5501sHYIRvK382egAG24wNILG2aUV+yVI0fLt+EijnFAx7c2IULazu6UpDPFleyvH064Wnb7M1mp747+q/8UcHrFIAwtiMtWDPipfng6vz88L68QmASnK30noPMT05LENsRx4B9V8l2sH3YAY0vM35k5prr0jlWDsZa5Q7CjZFCQvSypqO37yBCCH/8+QVW3HbDXlvgzMyAfiV8RRF8Bj1U8P61VRp1DHdAe3dOKj+lg9IVG+3a8DuKQFaOU+/jTYw78wy26tnik469+5+2913bNT/HvP7Rou43q5VmCToNcg8Gp/gvsJYeK9LxpXGyciY7qSbvkkegi8e4zkxQ6MLrEaetKMELVkHpfQdSyhSNPFfa/DsJGgqxijlN5tVDJSv0sv4ICZ++QwI5I9gFyqT3mA/kbXlWW7J5SUC3tm8++FI121febTye8POBV1log0uOvfwzDBL3ZkYZ10H2Op/+uv6aLT/E3UztoDWSiXRjBkAB7z4S8BjDQL74sOTMX7yxT/+69D7u68O7/WqRj+Fj7Umdwm/huOlym77frJCBf76P8Nz7cno37D4/4LWz2gJokuFm65qRu6XCLk3QUwN2BDOK6vC+aHTrGgGTYalKAAGKfznZ3NcrGBYyKhF0ErsJHhXYd957smewJ3murbCHsgqPY8HkaVooDOWOasmppurVm8O0tMqxo+869beglfgaLV/j3DPAO+NP4NOjdInXBYwCH0DVkEGRK71HFINDrhNoxAfEVYakK92OXfq9hbgDlm6zE/skRLyhf0Xi/YL13I0/4Zhq1fvW23C0kMGtwNbISx0zjgNqqDwqTcWuEzqUUlivy7jtC0fiELkAVltnVPSyI+1yvvS0HD/52N2aS2guyT5GdCbzseYMwjZbMYfo6QlBy6CeOAe9HQjpYJ5BgtdJTuDvXrAdNZysseFJQTOGYsUdAofFe3TNgClDhiRY5S1iMxJYrx6Y/AkXRVzkxrRTvHqtk/sQ4ACJQTyEvrQ2/2xQofr2gceFjHOd2R+yMntl5MhlJV0jCWM1cCYlLr8zKqqtDF4R/LQlbKP/jn5rcah6a1xwrGWMBgNmzEJ9OAqbCrgk7XO2k7td/LaBli6YQGXz+S6Te+iPGN+FcAs49qfLX6LmJ6QHFgudL4J8asR7sZktTBSOj+zjNoXmdVg5OWNSOMqAke4hHxG5wlu0G2l72Mmr5Lu+wRj8q09ZSV//oxexQcRlGzh1XxAMtyBXYAU57gSa+lN+2PvG2Ro84tpSt0hhfq7Jp3QQfECp0WHaK9/nlZ4RVdx5kuIC2zc5o4E+cVM8YEolYczjphWn8P+ux0yagqt0BYfw2/Xsi/qXJKxXwYCH+XAqUml4IHeeOrUJx2/OC555RUJf08/58BqGpUjm9NThGBzJPCMzXfWSV2D476fsFf6fjuKfA0g4i6UjXI9JW/zUKOoDzcMuRA6ojn/a/MDbkXenXpyNQsdvuEEDE5A5zcQlAG31URnxd8eapyZBhyI40hNPYbPgzokYa34QNmStVPyJY2z+xNz2MrMW6MEFg4U1O+/z2SHARYKgYOOENyfOhLAy8dQj93nrH95HNPs7IUuiUuCu0va/ub3MIoHXhBXlqiAAAAAAA=" alt="" width="128" height="128"></a>
-          <p class="ln-ir-featured-title" data-ir-featured-title>Cómo cambia un deck al caer el sol</p>
-          <a data-ir-link href="https://www.instagram.com/reel/DRGE7SqDSdA/" target="_blank" rel="noopener">Ver en Instagram ↗</a>
+          <p class="ln-ir-featured-title" data-ir-featured-title>La Calera · Final de obra</p>
+          <a data-ir-link hidden href="/#instagram" target="_blank" rel="noopener">Ver en Instagram ↗</a>
         </div>
         <p class="ln-ir-share-status" data-ir-share-status role="status"></p>
       </div>
@@ -1047,7 +1071,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 <section class="terms-section" id="condiciones">
   <div class="wrap">
     <div class="footer-terms">
-      <h3>Condiciones y respaldo</h3>
+      <h3>Condiciones de contratación</h3>
       <p>Trabajamos para que cada proyecto quede definido con claridad antes de comenzar su fabricación</p>
       <p>Una vez acordado el diseño y las condiciones del proyecto, se formalizará un contrato firmado ante escribanía, en el que quedarán establecidos los principales aspectos acordados entre las partes</p>
       <p>El contrato detallará, entre otros puntos:</p>
@@ -1117,7 +1141,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
   const closeButton=modal.querySelector('.gallery-close');
   const prevButton=modal.querySelector('.gallery-prev');
   const nextButton=modal.querySelector('.gallery-next');
-  // Las miniaturas visibles son solo las cuatro fachadas; el visor incluye además interiores.
+
   const gallery=items.map(item=>({src:item.querySelector('img').src,alt:item.querySelector('img').alt}));
   let index=0,startX=0,startY=0;
   function show(n){
@@ -1226,7 +1250,25 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
   })();
 </script>
 <script>
-(()=>{const button=document.querySelector('.ln-menu-toggle'),menu=document.getElementById('ln-section-menu');if(!button||!menu)return;function setOpen(open){menu.hidden=!open;button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');}button.addEventListener('click',()=>setOpen(menu.hidden));menu.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!button.contains(e.target))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setOpen(false);button.focus()}})})();
+(()=>{
+  const nav=document.querySelector('.ln-nav');
+  const groups=nav.querySelectorAll('details');
+  function closeExcept(target){
+    for(const group of groups) if(!group.contains(target)) group.open=false;
+  }
+  for(const group of groups) group.addEventListener('toggle',()=>{
+    if(group.open) closeExcept(group);
+  });
+  document.addEventListener('click',e=>closeExcept(e.target.closest('a') ? null : e.target));
+  document.addEventListener('focusin',e=>closeExcept(e.target));
+  document.addEventListener('keydown',e=>{
+    const active=nav.querySelector('details[open]');
+    if(e.key==='Escape' && active){
+      active.open=false;
+      active.querySelector('summary').focus();
+    }
+  });
+})();
 </script><dialog id="ln-model-dialog" aria-labelledby="ln-model-title"><div class="ln-dialog-head"><h2 id="ln-model-title"></h2><button id="ln-model-close" type="button" aria-label="Cerrar ficha">×</button></div><div class="ln-dialog-body"><div class="ln-model-tabs" role="group" aria-label="Vistas del modelo"></div><img id="ln-model-image" alt=""><div id="ln-model-finish-panel" hidden><div class="ln-finish-stage"><button id="ln-model-finish-cover" type="button" aria-label="Reproducir las terminaciones de La Calera"><img src="/terminaciones-la-calera.webp" width="540" height="960" alt="" loading="lazy"><span>Reproducir</span></button><video id="ln-model-finish" aria-label="Terminaciones en madera del proyecto La Calera" controls playsinline preload="none" poster="/terminaciones-la-calera.webp" hidden></video></div><a id="ln-model-finish-more" href="/#instagram">Ver más <span aria-hidden="true">→</span></a></div><p id="ln-model-caption"></p><div id="ln-model-details"></div><div class="ln-share-actions"><button id="ln-model-share" type="button">Compartir modelo</button><a id="ln-model-wa" target="_blank" rel="noopener">COTIZAR</a><span id="ln-share-status" role="status"></span></div></div></dialog>
 <script>
 (()=>{const dialog=document.getElementById('ln-model-dialog'),title=document.getElementById('ln-model-title'),tabs=dialog.querySelector('.ln-model-tabs'),img=document.getElementById('ln-model-image'),caption=document.getElementById('ln-model-caption'),finish=document.getElementById('ln-model-finish'),finishPanel=document.getElementById('ln-model-finish-panel'),finishCover=document.getElementById('ln-model-finish-cover'),details=document.getElementById('ln-model-details'),status=document.getElementById('ln-share-status');let trigger,activeModel=null;
@@ -1289,6 +1331,7 @@ const direct=new URL(location.href).searchParams.get('modelo')||location.pathnam
 const viewer = document.getElementById('ln-inline-reels');
 if (!viewer) return;
 const reels = [
+  {title: "La Calera · Final de obra", cover: "la-calera", endAt: Infinity},
   {"id": "DRGE7SqDSdA", "title": "Cómo cambia un deck al caer el sol", "cover": "atardecer", "endAt": 17.0},
   {"id": "DSF4wX8j29t", "title": "Así viaja un módulo listo para instalar", "cover": "estamos-llegando", "endAt": 7.3},
   {"id": "DbYbpBJqio8", "title": "Una segunda vida para las aberturas de madera", "cover": "aberturas", "endAt": 53.4},
@@ -1378,7 +1421,8 @@ function showCover(i, restoreFocus = stage.contains(document.activeElement)) {
   cover.setAttribute('aria-label', 'Reproducir: ' + reel.title);
   video.setAttribute('aria-label', reel.title);
   counter.textContent = (index + 1) + ' / ' + reels.length;
-  link.href = 'https://www.instagram.com/reel/' + reel.id + '/';
+  link.hidden = !reel.id;
+  link.href = reel.id ? 'https://www.instagram.com/reel/' + reel.id + '/' : '/#instagram';
   featuredTitle.textContent = reel.title;
   shareStatus.textContent = '';
   Array.from(thumbnails.children).forEach((tile, j) => {

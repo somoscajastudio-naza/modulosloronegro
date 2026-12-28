@@ -113,6 +113,7 @@ gtag('config', 'G-JYNCCFJQFB');
   .terms-section .footer-terms p:nth-last-of-type(2){border-left:2px solid #A4482A;padding-left:16px;}
   .terms-section .footer-terms p:last-child{font-weight:500;color:#F7F2EC;margin-top:18px;}
 .gallery-section{background:#f8f7f3}
+@media(min-width:901px){.gallery-grid{gap:18px}.gallery-grid .gallery-item{flex:0 0 calc((100% - 36px)/3);width:calc((100% - 36px)/3);aspect-ratio:4/5}}
   .gallery-controls{display:flex;justify-content:flex-end;gap:10px;margin:-26px 0 14px}
   .gallery-scroll-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--cream);cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
   .gallery-scroll-btn:hover{background:#f5f3ef;border-color:var(--rust);transform:translateY(-1px)}
@@ -225,25 +226,25 @@ gtag('config', 'G-JYNCCFJQFB');
  #instagram .wrap{width:100%}
 }
 .nodo-type,.nodo-d,.nodo-o{display:inline-block}
-.nodo-type{position:relative}
+.nodo-type{position:relative;font-size:1.2em}
 .nodo-d{transform-origin:0 55%}
 .nodo-o{transform-origin:50% 65%}
 @media(prefers-reduced-motion:no-preference){
- .nodo-o{animation:nodo-roll 1.25s .12s both}
- .nodo-d{animation:nodo-impact 1.25s .12s both}
+ .nodo-o{animation:nodo-roll 1.85s .35s both}
+ .nodo-d{animation:nodo-impact 1.85s .35s both}
  @keyframes nodo-roll{
   0%{opacity:0;transform:translateX(2em) rotate(320deg);animation-timing-function:linear}
   8%{opacity:1;transform:translateX(1.65em) rotate(260deg);animation-timing-function:cubic-bezier(.42,0,.86,.56)}
   35%{transform:none}
-  40%{transform:translateX(-.22em) scale(.87,1.09);animation-timing-function:ease-out}
-  58%{transform:translate(.42em,-.15em) rotate(46deg);animation-timing-function:ease-in}
+  40%{transform:translateX(-.29em) scale(.87,1.09);animation-timing-function:ease-out}
+  58%{transform:translate(.59em,-.19em) rotate(46deg);animation-timing-function:ease-in}
   75%{transform:translateX(-.04em) scale(.97,1.03)}
   86%{transform:translateX(.07em) rotate(7deg)}
   100%{transform:none}
  }
  @keyframes nodo-impact{
   0%,35%{transform:none}
-  40%{transform:scale(.74,1.14) skewX(-6deg)}
+  40%{transform:scale(.64,1.19) skewX(-6deg)}
   51%{transform:scale(1.06,.97)}
   64%{transform:none}
   75%{transform:scale(.95,1.025)}
@@ -280,14 +281,14 @@ gtag('config', 'G-JYNCCFJQFB');
         <button class="gallery-scroll-btn gallery-scroll-next" type="button" aria-label="Desplazar fotografías hacia la derecha" title="Fotos siguientes"><span aria-hidden="true">→</span></button>
       </div>
       <div class="gallery-grid" aria-label="Terminaciones de obra en La Calera">
-        <button class="gallery-item" type="button" data-gallery-index="0" aria-label="Ampliar fotografía de La Calera, Vanitory de madera y bacha blanca"><img src="/calera-bano-3.webp" alt="Vanitory de madera y bacha blanca" loading="lazy"></button>
-        <button class="gallery-item" type="button" data-gallery-index="1" aria-label="Ampliar fotografía de La Calera, Ducha y revestimientos del baño"><img src="/calera-bano-2.webp" alt="Ducha y revestimientos del baño" loading="lazy"></button>
-        <button class="gallery-item" type="button" data-gallery-index="2" aria-label="Ampliar fotografía de La Calera, Ventana y cielorraso de madera"><img src="/calera-bano-4.webp" alt="Ventana y cielorraso de madera" loading="lazy"></button>
-        <button class="gallery-item" type="button" data-gallery-index="3" aria-label="Ampliar fotografía, Interior revestido en madera"><img src="/obra-14.webp" alt="Interior revestido en madera" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-gallery-index="4" aria-label="Ampliar fotografía, Deck bajo la pérgola"><img src="/obra-24.webp" alt="Deck bajo la pérgola" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-gallery-index="5" aria-label="Ampliar fotografía, Baranda de la escalera"><img src="/obra-16.webp" alt="Baranda de la escalera" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-gallery-index="6" aria-label="Ampliar fotografía, Deck con vista a las sierras"><img src="/obra-6.webp" alt="Deck con vista a las sierras" loading="lazy" decoding="async"></button>
-        <button class="gallery-item" type="button" data-gallery-index="7" aria-label="Ampliar fotografía, Fachada elevada entre árboles"><img src="/obra-23.webp" alt="Fachada elevada entre árboles" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-gallery-index="0" aria-label="Ampliar fotografía, Fachada elevada entre árboles"><img src="/obra-23.webp" alt="Fachada elevada entre árboles" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-gallery-index="1" aria-label="Ampliar fotografía, Interior revestido en madera"><img src="/obra-14.webp" alt="Interior revestido en madera" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-gallery-index="2" aria-label="Ampliar fotografía de La Calera, Ducha y revestimientos del baño"><img src="/calera-bano-2.webp" alt="Ducha y revestimientos del baño" loading="lazy"></button>
+        <button class="gallery-item" type="button" data-gallery-index="3" aria-label="Ampliar fotografía de La Calera, Vanitory de madera y bacha blanca"><img src="/calera-bano-3.webp" alt="Vanitory de madera y bacha blanca" loading="lazy"></button>
+        <button class="gallery-item" type="button" data-gallery-index="4" aria-label="Ampliar fotografía de La Calera, Ventana y cielorraso de madera"><img src="/calera-bano-4.webp" alt="Ventana y cielorraso de madera" loading="lazy"></button>
+        <button class="gallery-item" type="button" data-gallery-index="5" aria-label="Ampliar fotografía, Deck bajo la pérgola"><img src="/obra-24.webp" alt="Deck bajo la pérgola" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-gallery-index="6" aria-label="Ampliar fotografía, Baranda de la escalera"><img src="/obra-16.webp" alt="Baranda de la escalera" loading="lazy" decoding="async"></button>
+        <button class="gallery-item" type="button" data-gallery-index="7" aria-label="Ampliar fotografía, Deck con vista a las sierras"><img src="/obra-6.webp" alt="Deck con vista a las sierras" loading="lazy" decoding="async"></button>
         <button class="gallery-item" type="button" data-gallery-index="8" aria-label="Ampliar fotografía, Baño de madera y chapa"><img src="/obra-8.webp" alt="Baño de madera y chapa" loading="lazy" decoding="async"></button>
         <button class="gallery-item" type="button" data-gallery-index="9" aria-label="Ampliar fotografía, Cielorraso exterior"><img src="/obra-4.webp" alt="Cielorraso exterior" loading="lazy" decoding="async"></button>
         <button class="gallery-item" type="button" data-gallery-index="10" aria-label="Ampliar fotografía, Pasillo de madera"><img src="/obra-22.webp" alt="Pasillo de madera" loading="lazy" decoding="async"></button>
@@ -782,5 +783,20 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   observer.observe(stage);
 }
 })();
+</script>
+<script>
+const nodoLogo = document.querySelector('header .wordmark');
+function replayLogo(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for(const animation of nodoLogo.getAnimations({subtree:true})){
+    animation.currentTime = 0;
+    animation.play();
+  }
+}
+nodoLogo.addEventListener('click',replayLogo);
+nodoLogo.addEventListener('pointerenter',event=>{
+  if(event.pointerType==='mouse' && !nodoLogo.getAnimations({subtree:true}).some(a=>a.playState==='running')) replayLogo();
+});
+window.addEventListener('pageshow',event=>{if(event.persisted) replayLogo()});
 </script>
 </body></html>

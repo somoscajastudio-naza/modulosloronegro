@@ -484,15 +484,6 @@ gtag('config', 'G-JYNCCFJQFB');
 
   #modulos .module-photo{aspect-ratio:3/2;object-fit:cover;object-position:center 68%;padding:0;cursor:default;}
 
-/* Navidad: decoración temporal, recursos originales de Celeste Álvarez */
-.hero-banner .hero-copy{padding-top:clamp(90px,10vw,126px)}
-.hero-banner .hero-copy>.xmas-garland{display:block;position:absolute;top:0;left:0;width:100%;height:clamp(48px,7vw,88px);pointer-events:none;z-index:1}
-.ln-xmas-cta{position:relative;overflow:visible}
-.ln-xmas-cta>.santa-hat{position:absolute;width:34px;height:30px;left:8px;top:-22px;transform:rotate(-18deg);pointer-events:none;filter:drop-shadow(0 1px 1px #0002)}
-.module-cta.ln-xmas-cta{margin-top:22px}
-.ln-xmas-tree{display:inline-block;width:.85em;height:1em;vertical-align:-.08em;margin-right:.24em}
-@media(max-width:520px){.hero-banner .hero-copy{padding-top:clamp(47px,15vw,78px)}.hero-banner .hero-copy>.xmas-garland{height:auto}.ln-xmas-cta>.santa-hat{width:28px;height:25px;top:-18px;left:5px}}
-
 /* Campaña NODO y navegación por secciones */
 nav{gap:24px}.nav-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2vw,24px);font-size:.85rem;flex:1;min-width:0}.nav-links a{white-space:nowrap}
 .hero-banner .hero-visual{max-width:none}
@@ -568,21 +559,21 @@ header .nav-links a:last-child{border-bottom:0}
 html{scroll-padding-top:165px}
 @media(max-width:1000px){header nav{padding:10px 14px}.hero.hero-banner{padding-top:78px}header .nav-links{right:14px}.ln-menu-toggle{width:42px;height:42px}html{scroll-padding-top:126px}}
 
-/* Gorro navideño sobre la última O del logotipo, sin modificar el archivo original */
-header .brand{position:relative;overflow:visible}
-header .brand .ln-logo-hat{position:absolute;width:19px;height:17px;left:calc(50% + 55px);top:calc(50% - 23px);transform:rotate(12deg);pointer-events:none;filter:drop-shadow(0 1px 1px #0002)}
-@media(max-width:1000px){header .brand .ln-logo-hat{width:14px;height:12px;left:calc(50% + 39px);top:calc(50% - 16px)}}
 
-/* Logotipo ligeramente ampliado y gorrito apoyado sobre la última O */
+header .brand{position:relative;overflow:visible}
+
+
+
+
 header .brand{width:310px;height:135px;flex:0 0 310px}
 header .header-banner{width:282px;height:78px;flex-basis:282px}
-header .brand .ln-logo-hat{width:24px;height:21px;left:calc(50% + 58px);top:calc(50% - 22px)}
-.hero.hero-banner{padding-top:165px}
-@media(max-width:1000px){header .brand{width:clamp(205px,63vw,245px);height:102px;flex-basis:auto}header .header-banner{width:204px;height:58px;flex-basis:204px}header .brand .ln-logo-hat{width:19px;height:17px;left:calc(50% + 40px);top:calc(50% - 17px)}.hero.hero-banner{padding-top:124px}}
 
-/* Gorro anclado a la última O: ala por encima de las letras y pompón hacia fuera */
-header .brand .ln-logo-hat{width:24px;height:21px;left:calc(50% + 60px);top:calc(50% - 36px);transform:rotate(12deg);transform-origin:50% 80%;pointer-events:none}
-@media(max-width:1000px){header .brand .ln-logo-hat{width:19px;height:17px;left:calc(50% + 43px);top:calc(50% - 28px)}}
+.hero.hero-banner{padding-top:165px}
+@media(max-width:1000px){header .brand{width:clamp(205px,63vw,245px);height:102px;flex-basis:auto}header .header-banner{width:204px;height:58px;flex-basis:204px}.hero.hero-banner{padding-top:124px}}
+
+
+
+
  
 /* Visor de modelos en la misma página, estilo NODO */
 #modulos .ln-model-open{display:block;position:relative;width:100%;border:0;padding:0;background:none;cursor:pointer;overflow:hidden}
@@ -604,24 +595,24 @@ header .brand .ln-logo-hat{width:24px;height:21px;left:calc(50% + 60px);top:calc
 #ln-model-details h3{font-size:1.2rem;margin:0 0 12px}#ln-model-details ul{padding-left:20px;line-height:1.7}#ln-model-details p{margin:8px 0}
 @media(max-width:600px){#ln-model-dialog .ln-dialog-head{padding:14px 16px}.ln-dialog-body{padding:16px}.ln-model-tabs button{padding:8px 13px;font-size:.85rem}}
 
-/* Apoyar el ala del gorrito exactamente sobre la última O. */
-header .brand .ln-logo-hat{width:24px;height:21px;left:calc(50% + 54px);top:calc(50% - 23px);transform:rotate(12deg);transform-origin:50% 80%}
-@media(max-width:1000px){header .brand .ln-logo-hat{width:19px;height:17px;left:calc(50% + 39px);top:calc(50% - 18px)}}
 
-/* Separación mínima sobre la O, sin cubrir el trazo superior */
-header .brand .ln-logo-hat{top:calc(50% - 29px);left:calc(50% + 54px);transform:rotate(12deg)}
-@media(max-width:1000px){header .brand .ln-logo-hat{top:calc(50% - 23px);left:calc(50% + 39px)}}
 
-/* Logo y gorro comparten coordenadas del arte original: no hay desplazamiento responsive independiente. */
+
+
+
+
+
+
+
 header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:visible}
 
-/* Gorros apoyados en la esquina superior derecha de los botones. */
-.ln-xmas-cta>.santa-hat{left:100%;right:auto;top:0;width:34px;height:30px;transform-origin:0 0;transform:translate(-44%,-90%) rotate(14deg)}
-@media(max-width:520px){.ln-xmas-cta>.santa-hat{left:100%;right:auto;top:0;width:28px;height:25px;transform:translate(-44%,-90%) rotate(14deg)}}
+
+
+
 .ln-share-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:24px}.ln-share-actions button,.ln-share-actions a{font:inherit;padding:10px 16px;border:1px solid #a4482a;border-radius:5px;cursor:pointer;text-decoration:none}.ln-share-actions button{color:#a4482a;background:transparent}.ln-share-actions a{background:#a4482a;color:white}#ln-share-status{font-size:.85rem;overflow-wrap:anywhere}
 
 .ln-card-actions{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;margin-top:22px}
-.ln-card-actions .module-cta.ln-xmas-cta{margin-top:0;align-self:center;min-width:0}
+.ln-card-actions .module-cta{margin-top:0;align-self:center;min-width:0}
 .ln-card-share{display:inline-flex;justify-content:center;align-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--cream);cursor:pointer;margin-left:8px}
 .ln-card-share:hover,.ln-card-share:focus-visible{background:var(--pine);color:white}
 #ln-share-popup{border:1px solid var(--line);border-radius:12px;background:white;color:#292c25;padding:22px;width:min(340px,90vw);box-shadow:0 15px 50px #0003}
@@ -774,7 +765,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 
 <header>
   <nav>
-    <a class="brand" href="#" aria-label="Loro Negro — inicio"><svg class="ln-brand-composite" viewBox="0 0 707 353" role="img" aria-label="Loro Negro — módulos habitacionales" xmlns="http://www.w3.org/2000/svg"><image href="./assets/branding/BANNER.png-2-removebg-preview.png?v=20261014-logo2" x="0" y="0" width="707" height="353"/><g transform="translate(634 104) rotate(10 24 35) translate(24 35) scale(1.48) translate(-24 -35)" stroke="#182027" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 32C10 20 16 5 27 5c8 0 12 9 15 16l-9 3-6-8-4 17Z" fill="#a65348"/><path d="M7 29Q19 26 32 30L33 36Q20 40 6 36Z" fill="#fffdf9"/><circle cx="41" cy="23" r="5" fill="#fffdf9"/></g></svg></a>
+    <a class="brand" href="#" aria-label="Loro Negro — inicio"><svg class="ln-brand-composite" viewBox="0 0 707 353" role="img" aria-label="Loro Negro — módulos habitacionales" xmlns="http://www.w3.org/2000/svg"><image href="./assets/branding/BANNER.png-2-removebg-preview.png?v=20261014-logo2" x="0" y="0" width="707" height="353"/></svg></a>
     <button class="ln-menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="ln-section-menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><div class="nav-links" id="ln-section-menu" aria-label="Secciones de Loro Negro" hidden><a href="#instagram">Reels</a><a href="#modulos">Explorar módulos</a><a href="#wood-frame">¿Qué es Wood Frame?</a><a href="#sistema">Entrega</a><a href="#nosotros">Quiénes somos</a><a href="#contacto">Contacto</a></div>
   </nav>
 </header>
@@ -808,7 +799,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
           <div class="module-body">
             <p class="module-meta">18 m² · Monoambiente + baño</p>
             <p>Todo lo necesario para tu primera vivienda</p>
-            <div class="ln-card-actions"><a class="module-cta ln-xmas-cta" href="https://wa.me/5493548611303?text=Hola%2C%20quiero%20cotizar%20el%20modelo%20Refugio" target="_blank" rel="noopener"><svg class="santa-hat" viewBox="0 0 48 42" aria-hidden="true" stroke="#182027" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 32C10 20 16 5 27 5c8 0 12 9 15 16l-9 3-6-8-4 17Z" fill="#a65348"/><path d="M7 29Q19 26 32 30L33 36Q20 40 6 36Z" fill="#fffdf9"/><circle cx="41" cy="23" r="5" fill="#fffdf9"/></svg>COTIZAR</a><button type="button" class="ln-card-share" data-share-model="refugio" aria-label="Compartir modelo refugio" title="Compartir modelo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></button></div>
+            <div class="ln-card-actions"><a class="module-cta" href="https://wa.me/5493548611303?text=Hola%2C%20quiero%20cotizar%20el%20modelo%20Refugio" target="_blank" rel="noopener">COTIZAR</a><button type="button" class="ln-card-share" data-share-model="refugio" aria-label="Compartir modelo refugio" title="Compartir modelo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></button></div>
           </div>
         </article>
         <article class="module-card">
@@ -817,7 +808,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
           <div class="module-body">
             <p class="module-meta">24 m² · Sector de descanso + estar/cocina + baño</p>
             <p>Un ambiente separado del estar y la cocina, conectado por un pasillo abierto, para darle el uso que necesites</p>
-            <div class="ln-card-actions"><a class="module-cta ln-xmas-cta" href="https://wa.me/5493548611303?text=Hola%2C%20quiero%20cotizar%20el%20modelo%20Sierra" target="_blank" rel="noopener"><svg class="santa-hat" viewBox="0 0 48 42" aria-hidden="true" stroke="#182027" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 32C10 20 16 5 27 5c8 0 12 9 15 16l-9 3-6-8-4 17Z" fill="#a65348"/><path d="M7 29Q19 26 32 30L33 36Q20 40 6 36Z" fill="#fffdf9"/><circle cx="41" cy="23" r="5" fill="#fffdf9"/></svg>COTIZAR</a><button type="button" class="ln-card-share" data-share-model="sierra" aria-label="Compartir modelo sierra" title="Compartir modelo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></button></div>
+            <div class="ln-card-actions"><a class="module-cta" href="https://wa.me/5493548611303?text=Hola%2C%20quiero%20cotizar%20el%20modelo%20Sierra" target="_blank" rel="noopener">COTIZAR</a><button type="button" class="ln-card-share" data-share-model="sierra" aria-label="Compartir modelo sierra" title="Compartir modelo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></button></div>
           </div>
         </article>
         <article class="module-card">
@@ -826,7 +817,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
           <div class="module-body">
             <p class="module-meta">30 m² · 1 dorm + estar/cocina + baño + deck</p>
             <p>Dormitorio independiente y acceso exterior a través de un deck</p>
-            <div class="ln-card-actions"><a class="module-cta ln-xmas-cta" href="https://wa.me/5493548611303?text=Hola%2C%20quiero%20cotizar%20el%20modelo%20Cumbre" target="_blank" rel="noopener"><svg class="santa-hat" viewBox="0 0 48 42" aria-hidden="true" stroke="#182027" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 32C10 20 16 5 27 5c8 0 12 9 15 16l-9 3-6-8-4 17Z" fill="#a65348"/><path d="M7 29Q19 26 32 30L33 36Q20 40 6 36Z" fill="#fffdf9"/><circle cx="41" cy="23" r="5" fill="#fffdf9"/></svg>COTIZAR</a><button type="button" class="ln-card-share" data-share-model="cumbre" aria-label="Compartir modelo cumbre" title="Compartir modelo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></button></div>
+            <div class="ln-card-actions"><a class="module-cta" href="https://wa.me/5493548611303?text=Hola%2C%20quiero%20cotizar%20el%20modelo%20Cumbre" target="_blank" rel="noopener">COTIZAR</a><button type="button" class="ln-card-share" data-share-model="cumbre" aria-label="Compartir modelo cumbre" title="Compartir modelo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg></button></div>
           </div>
         </article>
       </div>
@@ -855,7 +846,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow-plain">Proyectos realizados</p>
-        <h2><svg class="ln-xmas-tree" viewBox="0 0 36 42" aria-hidden="true"><path d="M18 2 7 17h6L3 29h12v10h6V29h12L23 17h6Z" fill="#647253"/><path d="M18 0l1.5 4.5H24l-3.6 2.7 1.4 4.3L18 9l-3.8 2.5 1.4-4.3L12 4.5h4.5Z" fill="#b69a62"/><g fill="#a65348"><circle cx="13" cy="19" r="2"/><circle cx="23" cy="25" r="2"/></g></svg>Módulos personalizados</h2>
+        <h2>Módulos personalizados</h2>
         <p>Una selección de nuestros trabajos personalizados para que puedas inspirarte</p>
       </div>
       <div class="gallery-controls" aria-label="Controles de la galería">
@@ -887,7 +878,7 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
         <p>Desde la primera idea hasta el montaje, combinamos el trabajo artesanal del taller con planificación y precisión técnica. Así creamos espacios pensados para acompañarte, con la posibilidad de crecer y transformarse con vos</p>
       </div>
       <div class="hero-ctas">
-        <a class="btn btn-primary ln-xmas-cta" href="https://wa.me/5493548611303?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20los%20m%C3%B3dulos%20Loro%20Negro" target="_blank" rel="noopener"><svg class="santa-hat" viewBox="0 0 48 42" aria-hidden="true" stroke="#182027" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 32C10 20 16 5 27 5c8 0 12 9 15 16l-9 3-6-8-4 17Z" fill="#a65348"/><path d="M7 29Q19 26 32 30L33 36Q20 40 6 36Z" fill="#fffdf9"/><circle cx="41" cy="23" r="5" fill="#fffdf9"/></svg>Hablemos de tu proyecto</a>
+        <a class="btn btn-primary" href="https://wa.me/5493548611303?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20los%20m%C3%B3dulos%20Loro%20Negro" target="_blank" rel="noopener">Hablemos de tu proyecto</a>
       </div>
     </div>
   </section>

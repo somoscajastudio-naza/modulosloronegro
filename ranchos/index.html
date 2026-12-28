@@ -70,7 +70,7 @@ function light(manual){
   const dt=last===undefined?0:Math.min(.075,Math.max(0,(now-last)/1000));last=now;elapsed+=dt;
   const t=elapsed;
   ctx.clearRect(-80,-80,800,397);
-  if((motion.matches&&!manual)||t>3.31){canvas.hidden=true;return}
+  if(t>3.31){canvas.hidden=true;return}
   ctx.globalCompositeOperation='source-over';ctx.drawImage(blank,0,0);
   let tip;
   letters.forEach(({path,len,steps},i)=>{
@@ -88,9 +88,11 @@ function light(manual){
   if(t>2.79)ctx.clearRect(-80,-80,800,397);
   if(tip){
    const [x,y]=tip;
-   ctx.globalCompositeOperation='lighter';glow(x,y,53,'rgba(255,140,22,.63)');glow(x,y,23,'#ffcf65');glow(x,y,9,'#fffffa');
+   ctx.globalCompositeOperation='lighter';
+   const gentle=motion.matches&&!manual;
+   glow(x,y,gentle?34:53,gentle?'rgba(255,140,22,.35)':'rgba(255,140,22,.63)');glow(x,y,gentle?14:23,'#ffcf65');glow(x,y,gentle?6:9,'#fffffa');
    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,4.5,0,Math.PI*2);ctx.fill();
-   for(let i=0;i<Math.min(6,Math.round(dt*170));i++){
+   for(let i=0;i<Math.min(gentle?2:6,Math.round(dt*(gentle?55:170)));i++){
     const angle=Math.random()*6.28,speed=75+Math.random()*290;
     sparks.push({x,y,dx:Math.cos(angle)*speed,dy:Math.sin(angle)*speed-75,born:t,life:.11+Math.random()*.26})
    }
@@ -108,44 +110,39 @@ function light(manual){
 }
 
  const logo=document.querySelector('header .wordmark');
- let visible=false, ready=false, played=false;
+ let played=false;
  function stop(){
    cancelAnimationFrame(frameId);
    canvas.hidden=true;
  }
  function play(manual=false){
-   if(!ready || document.hidden || (!manual && motion.matches))return;
+   if(!img.naturalWidth||document.hidden)return false;
    played=true;
    light(manual);
+   return true;
  }
- function check(){
-   const rect=logo.getBoundingClientRect();
-   const shown=rect.width>0 && rect.height>0 && rect.bottom>0 && rect.top<window.innerHeight && !document.hidden;
-   if(!shown){
-     if(visible){stop();played=false}
-     visible=false;return;
-   }
-   visible=true;
-   if(ready && !played && !motion.matches)play();
+ function start(){
+   if(!played)play(false);
  }
- if('IntersectionObserver' in window){
-   new IntersectionObserver(check,{threshold:0}).observe(logo);
- }
- document.addEventListener('visibilitychange',check);
- window.addEventListener('pageshow',event=>{if(event.persisted){stop();played=false}check()});
- window.addEventListener('resize',check,{passive:true});
- window.addEventListener('scroll',check,{passive:true});
- const motionChange=()=>{if(motion.matches){stop();played=false}else check()};
- if(motion.addEventListener)motion.addEventListener('change',motionChange);
- else if(motion.addListener)motion.addListener(motionChange);
- // A tap on iOS/Android, mouse click or keyboard activation replays the weld.
+ // Run immediately once the plate image is available, without relying on
+ // intersection geometry, a pointer gesture, or a motion-preference gate.
+ img.addEventListener('load',start,{once:true});
+ if(img.complete)start();
+ window.addEventListener('load',start,{once:true});
+ window.addEventListener('pageshow',event=>{
+   if(event.persisted){stop();played=false}
+   start();
+ });
+ document.addEventListener('visibilitychange',()=>{
+   if(document.hidden){
+     if(!canvas.hidden){stop();played=false}
+   }else start();
+ });
+ // A tap/click or keyboard activation still replays the exact same welding effect.
  logo.addEventListener('click',event=>{
    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
    event.preventDefault();
    play(true);
  });
- function loaded(){ready=img.naturalWidth>0;check()}
- img.addEventListener('load',loaded,{once:true});
- if(img.complete)loaded();
 })();
 </script></body></html>

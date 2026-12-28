@@ -70,11 +70,11 @@ function light(manual){
   const dt=last===undefined?0:Math.min(.075,Math.max(0,(now-last)/1000));last=now;elapsed+=dt;
   const t=elapsed;
   ctx.clearRect(-80,-80,800,397);
-  if(t>3.31){canvas.hidden=true;return}
+  if(t>4.85){canvas.hidden=true;return}
   ctx.globalCompositeOperation='source-over';ctx.drawImage(blank,0,0);
   let tip;
   letters.forEach(({path,len,steps},i)=>{
-   const f=Math.min(1,Math.max(0,(t-i*.465)/.455));if(!f)return;
+   const f=Math.min(1,Math.max(0,(t-.35-i*.66)/.65));if(!f)return;
    ctx.save();ctx.clip(path);ctx.globalCompositeOperation='destination-out';
    if(f===1)ctx.fillRect(0,0,640,237);
    else {
@@ -85,7 +85,7 @@ function light(manual){
    }
    ctx.restore()
   });
-  if(t>2.79)ctx.clearRect(-80,-80,800,397);
+  if(t>4.32)ctx.clearRect(-80,-80,800,397);
   if(tip){
    const [x,y]=tip;
    ctx.globalCompositeOperation='lighter';
@@ -110,39 +110,48 @@ function light(manual){
 }
 
  const logo=document.querySelector('header .wordmark');
- let played=false;
+ let played=false, pageShown=document.readyState==='complete', pending, pendingFrame, startedAt=0, focusedOnce=false;
  function stop(){
-   cancelAnimationFrame(frameId);
+   clearTimeout(pending);cancelAnimationFrame(pendingFrame);cancelAnimationFrame(frameId);
    canvas.hidden=true;
  }
  function play(manual=false){
-   if(!img.naturalWidth||document.hidden)return false;
-   played=true;
-   light(manual);
-   return true;
+   if(!img.naturalWidth || document.hidden)return false;
+   stop();played=true;startedAt=performance.now();light(manual);return true;
  }
- function start(){
-   if(!played)play(false);
+ function queueEntry(restart=false){
+   if(restart){stop();played=false}
+   if(played || !pageShown || !img.naturalWidth || document.hidden)return;
+   clearTimeout(pending);cancelAnimationFrame(pendingFrame);
+   // Let the webview present the page before welding, not while it is preloading.
+   pendingFrame=requestAnimationFrame(()=>{
+     pendingFrame=requestAnimationFrame(()=>{
+       if(!played && !document.hidden)play();
+     });
+   });
  }
- // Run immediately once the plate image is available, without relying on
- // intersection geometry, a pointer gesture, or a motion-preference gate.
- img.addEventListener('load',start,{once:true});
- if(img.complete)start();
- window.addEventListener('load',start,{once:true});
- window.addEventListener('pageshow',event=>{
-   if(event.persisted){stop();played=false}
-   start();
+ img.addEventListener('load',()=>queueEntry(),{once:true});
+ window.addEventListener('pageshow',()=>{
+   pageShown=true;focusedOnce=false;queueEntry(true);
  });
+ window.addEventListener('load',()=>{
+   // Fallback for webviews that do not dispatch pageshow.
+   pending=setTimeout(()=>{if(!pageShown){pageShown=true;queueEntry()}},500);
+ },{once:true});
+ if(pageShown)queueEntry();
  document.addEventListener('visibilitychange',()=>{
-   if(document.hidden){
-     if(!canvas.hidden){stop();played=false}
-   }else start();
+   if(document.hidden){stop();played=false}
+   else{pageShown=true;queueEntry(true)}
  });
- // A tap/click or keyboard activation still replays the exact same welding effect.
+ window.addEventListener('focus',()=>{
+   if(focusedOnce || document.hidden)return;
+   focusedOnce=true;pageShown=true;
+   // iOS in-app browsers may finish loading before giving the page focus.
+   if(!played || performance.now()-startedAt>750)queueEntry(true);
+ });
  logo.addEventListener('click',event=>{
    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-   event.preventDefault();
-   play(true);
+   event.preventDefault();focusedOnce=true;play(true);
  });
 })();
 </script></body></html>

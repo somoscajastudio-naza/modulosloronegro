@@ -787,15 +787,40 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 </style>
 <style>
 @media (prefers-reduced-motion:no-preference){
-  .ln-box-entry{transform-origin:252px 116px;animation:ln-arrive 2.65s .12s ease-in-out both}
-  @keyframes ln-arrive{
-    0%{opacity:0;transform:translate(120px,115px) rotate(10deg)}
-    14%{opacity:1;transform:translate(85px,94px) rotate(-7deg);animation-timing-function:ease-out}
-    34%{transform:translate(0,0) rotate(17deg)}
-    50%{transform:rotate(-12deg)}
-    65%{transform:rotate(7deg)}
-    78%{transform:rotate(-3.5deg)}
-    90%{transform:rotate(1.5deg)}
+  .ln-arm{transform-origin:252px 80px;animation:ln-reach 2.5s .15s both}
+  @keyframes ln-reach{
+    0%{transform:none;animation-timing-function:cubic-bezier(.42,0,.28,1)}
+    28%,43%{transform:rotate(-22deg);animation-timing-function:cubic-bezier(.45,0,.18,1)}
+    54%,100%{transform:none}
+  }
+  .ln-rig,.ln-box-entry,.ln-cable{animation:ln-hoist 2.5s .15s both}
+  .ln-cable{transform-origin:252px 80px;animation-name:ln-unwind}
+  .ln-box-entry{transform-origin:252px 116px;animation-name:ln-swing}
+  @keyframes ln-hoist{
+    0%{transform:translateY(0);animation-timing-function:cubic-bezier(.42,0,.28,1)}
+    28%,33%{transform:translateY(84px);animation-timing-function:cubic-bezier(.45,0,.18,1)}
+    54%{transform:translateY(-6px);animation-timing-function:ease-in-out}
+    65%{transform:translateY(2px)}
+    76%,100%{transform:none}
+  }
+  @keyframes ln-unwind{
+    0%{transform:scaleY(1);animation-timing-function:cubic-bezier(.42,0,.28,1)}
+    28%,33%{transform:scaleY(5.2);animation-timing-function:cubic-bezier(.45,0,.18,1)}
+    54%{transform:scaleY(.7);animation-timing-function:ease-in-out}
+    65%{transform:scaleY(1.1)}
+    76%,100%{transform:scaleY(1)}
+  }
+  @keyframes ln-swing{
+    0%,5%{opacity:0;transform:translate(305px,76px) rotate(5deg)}
+    11%{opacity:1;transform:translate(210px,68px) rotate(13deg);animation-timing-function:cubic-bezier(.2,.62,.26,1)}
+    28%{transform:translateX(0) rotate(18deg)}
+    35%{transform:rotate(27deg)}
+    44%{transform:rotate(17deg)}
+    51%{transform:rotate(-7deg)}
+    58%{transform:rotate(9deg)}
+    69%{transform:rotate(-5deg)}
+    80%{transform:rotate(2.8deg)}
+    90%{transform:rotate(-1deg)}
     100%{transform:none}
   }
 }
@@ -808,11 +833,14 @@ header .brand .ln-brand-composite{display:block;width:100%;height:100%;overflow:
 <header>
   <nav>
     <a class="brand" href="#" aria-label="Loro Negro — inicio"><svg class="ln-brand-composite" viewBox="0 0 707 353" role="img" aria-label="Loro Negro — módulos habitacionales" xmlns="http://www.w3.org/2000/svg"><defs>
-          <clipPath id="ln-base"><path clip-rule="evenodd" d="M0 0H707V353H0ZM197 139L252 115 308 139V150H298V192H209V187H205V150H197Z"/></clipPath>
-          <clipPath id="ln-box"><path d="M197 139L252 115 308 139V150H298V192H209V187H205V150H197Z"/></clipPath>
+          <clipPath id="ln-base"><path clip-rule="evenodd" d="M0 0H707V353H0ZM242 81H263V115H242ZM197 136L249 115H255L308 136V150H298V192H209V187H205V150H197Z"/></clipPath>
+          <clipPath id="ln-hook"><rect x="242" y="98" width="21" height="17"/></clipPath>
+          <clipPath id="ln-box"><path d="M197 136L249 115H255L308 136V150H298V192H209V187H205V150H197Z"/></clipPath>
         </defs>
         <g clip-path="url(#ln-base)"><image href="./assets/branding/BANNER.png-2-removebg-preview.png?v=20261014-logo2" x="0" y="0" width="707" height="353"/></g>
-        <g class="ln-box-entry"><g clip-path="url(#ln-box)"><image href="./assets/branding/BANNER.png-2-removebg-preview.png?v=20261014-logo2" x="0" y="0" width="707" height="353"/></g></g></svg></a>
+        <g class="ln-arm"><path class="ln-cable" d="M252 80V100" stroke="#14212a" stroke-width="4"/>
+        <g class="ln-rig"><g clip-path="url(#ln-hook)"><image href="./assets/branding/BANNER.png-2-removebg-preview.png?v=20261014-logo2" x="0" y="0" width="707" height="353"/></g>
+        <g class="ln-box-entry"><g clip-path="url(#ln-box)"><image href="./assets/branding/BANNER.png-2-removebg-preview.png?v=20261014-logo2" x="0" y="0" width="707" height="353"/></g></g></g></g></svg></a>
     <div class="ln-nav">
       <details><summary>Módulos</summary><div>
         <a href="#modulos">Módulos estándar</a>
@@ -1664,7 +1692,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
  const box=brand.querySelector('.ln-box-entry');
  function replay(){
    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-   for(const animation of box.getAnimations()){
+   for(const animation of brand.getAnimations({subtree:true})){
      animation.currentTime=0;
      animation.play();
    }
